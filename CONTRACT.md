@@ -2,7 +2,7 @@
 
 **Team:** Jana · Habiba · Nada  **Deadline:** 7 January 2027
 
-All three of us agree to this file. Changing it needs a PR that all three approve.
+All three of us agree to this file. If you want to change it, tell the others first.
 
 ---
 
@@ -29,7 +29,7 @@ Every member gets the same four kinds of work. So everyone has a model with accu
 
 Labelling the 250 reviews takes Habiba and Nada about 2–3 hours each. This balances Jana's longer model training (DistilBERT on Colab) and her deadline as the blocker.
 
-**Shared files.** These change only through a PR that **another member approves**:
+**Shared files.** Everyone depends on these, so **tell the others before you change them**:
 `src/mi/common/`, `configs/config.yaml`, `requirements.txt`, `README.md`, `CONTRACT.md`, `pyproject.toml`.
 
 Tests: each member writes tests for their own module in `tests/test_<module>.py`.
@@ -84,7 +84,7 @@ Every model is evaluated with `evaluate()`. That way all accuracy, F1 and confus
 
 ## 4. Git rules (to avoid merge conflicts)
 
-1. **Never push to `main`.** It is protected, so every change goes through a Pull Request with **1 approval**.
+1. **Don't work directly on `main`.** Work on your own branch. When a task is done, open a Pull Request and merge it yourself (no approval needed).
 2. **Branch per task**, named `<name>/<task>`, for example `jana/bilstm`, `habiba/bertopic`, `nada/dashboard-overview`.
 3. **Start every day with**
    ```bash
@@ -100,7 +100,7 @@ Every model is evaluated with `evaluate()`. That way all accuracy, F1 and confus
 6. **Never commit** data, model weights or `kaggle.json`. `.gitignore` already blocks them, so don't force-add them.
 7. **Commit messages:** `module: what changed`, for example `sentiment: add BiLSTM training loop`.
 8. **Adding a library:** open a small PR that only touches `requirements.txt`, then tell the others to `pip install -r requirements.txt`.
-9. **Reviewing:** review a teammate's PR within 24 hours. Check that it runs and respects sections 2 and 3.
+9. **Optional review:** if you want a second pair of eyes, ask a teammate to look at your PR before you merge it.
 
 ---
 
