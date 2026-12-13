@@ -51,9 +51,12 @@ Tests: each member writes tests for their own module in `tests/test_<module>.py`
 
 Everyone uses the same processed files. **Nobody re-cleans or re-splits on their own.**
 
-- `data/processed/clean.csv`: all usable reviews
+- `data/processed/clean.csv`: 146,675 unique reviews from 22 brands (out of 413,840 raw rows). The cleaning rules:
+  - Amazon copies one review onto every colour/version listing, so **each review text is kept once**. Otherwise the same review would land in both train and test and inflate accuracy.
+  - An empty brand is filled from the product name ("Apple iPhone 6…" gives Apple), and brand spellings are merged ("LG Electronics" becomes LG). The rules are in `configs/config.yaml`.
+  - Brands with fewer than 500 reviews, and reviews under 5 characters, are dropped.
 - `data/processed/train.csv` / `test.csv`: stratified **80/20**, `random_seed = 42`
-- `data/sample/sample.csv`: ~1000 real rows with the same columns, committed to the repo
+- `data/sample/sample.csv`: 999 real reviews (333 per sentiment class), with the same columns, committed to the repo. Habiba and Nada pick their 250 reviews to hand-label from this file.
 
 The columns, in this order (defined in `src/mi/common/schemas.py`):
 
@@ -61,7 +64,7 @@ The columns, in this order (defined in `src/mi/common/schemas.py`):
 |---|---|
 | `review_id` | unique int, the key used to join every result file |
 | `product_name` | phone model |
-| `brand` | brand name, title case |
+| `brand` | one name per brand (e.g. `LG`, `BLU`, `Samsung`) |
 | `price` | float, may be empty |
 | `rating` | 1–5 stars |
 | `review_text` | original text (use for transformers) |

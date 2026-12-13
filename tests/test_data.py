@@ -42,6 +42,33 @@ def test_build_clean_schema_and_filters():
     assert df["review_text"].notna().all()
 
 
+def test_normalise_brands():
+    from mi.data.preprocess import normalise_brands
+
+    brand = pd.Series(["LG Electronics", " samsung korea ltd", None, None, "Amazon.com, LLC *** KEEP PORules ACTIVE ***", "Foo"])
+    product = pd.Series(["x", "y", "Apple iPhone 6 Gold", "Unknownbrand Phone", "z", "Foo One"])
+    # "apple" is filled only because it exists as a brand elsewhere in the data
+    brand2 = pd.concat([brand, pd.Series(["Apple"])], ignore_index=True)
+    product2 = pd.concat([product, pd.Series(["Apple iPhone 7"])], ignore_index=True)
+    out = normalise_brands(brand2, product2)
+    assert out[0] == "LG"
+    assert out[1] == "Samsung"
+    assert out[2] == "Apple"
+    assert pd.isna(out[3])          # unknown first word stays empty -> row dropped
+    assert pd.isna(out[4])          # junk brand dropped
+    assert out[5] == "Foo"
+
+
+def test_copied_reviews_cannot_leak_into_test():
+    raw = _raw()
+    copy = raw.copy()
+    copy["Product Name"] = copy["Product Name"] + " (Gold)"   # same reviews on another listing
+    df = build_clean(pd.concat([raw, copy], ignore_index=True))
+    assert df["review_clean"].is_unique
+    tr, te = split(df)
+    assert set(tr["review_clean"]).isdisjoint(te["review_clean"])
+
+
 def test_split_is_stratified_and_reproducible():
     df = build_clean(_raw())
     tr1, te1 = split(df)

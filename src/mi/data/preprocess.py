@@ -32,22 +32,38 @@ def rating_to_sentiment(rating: int) -> str:
     return load_config()["labels"][int(rating)]
 
 
+def normalise_brands(brand: pd.Series, product_name: pd.Series) -> pd.Series:
+    """One name per brand; fill empty brands from the product name when possible."""
+    pre = load_config()["preprocessing"]
+    aliases = {k.lower(): v for k, v in pre.get("brand_aliases", {}).items()}
+    drop = {b.lower() for b in pre.get("drop_brands", [])}
+
+    raw = brand.astype("string").str.strip().str.lower()
+    if pre.get("brand_from_product_name", False):
+        known = set(raw.dropna()) - drop
+        first_word = product_name.astype("string").str.split().str[0].str.lower()
+        raw = raw.fillna(first_word.where(first_word.isin(known)))
+
+    raw = raw.where(~raw.isin(drop))
+    return raw.map(lambda b: aliases.get(b, b.title()) if isinstance(b, str) else pd.NA)
+
+
 def build_clean(raw: pd.DataFrame) -> pd.DataFrame:
     cfg = load_config()
     df = raw.rename(columns=cfg["dataset"]["columns"])
     df = df[list(cfg["dataset"]["columns"].values())].copy()
 
+    df["brand"] = normalise_brands(df["brand"], df["product_name"])
     df = df.dropna(subset=["review_text", "rating", "brand"])
     df["rating"] = df["rating"].astype(int)
     df = df[df["rating"].between(1, 5)]
-    df["brand"] = df["brand"].astype(str).str.strip().str.title()
     df["price"] = pd.to_numeric(df["price"], errors="coerce")
     df["review_text"] = df["review_text"].astype(str).str.strip()
     df["review_clean"] = df["review_text"].map(clean_text)
 
     pre = cfg["preprocessing"]
     df = df[df["review_clean"].str.len() >= pre["min_review_chars"]]
-    df = df.drop_duplicates(subset=["product_name", "review_clean"])
+    df = df.drop_duplicates(subset=[pre.get("dedupe_on", "review_clean")])
 
     counts = df["brand"].value_counts()
     df = df[df["brand"].isin(counts[counts >= pre["min_reviews_per_brand"]].index)]
