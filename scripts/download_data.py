@@ -1,11 +1,16 @@
 """Download the Amazon Unlocked Mobile Phones reviews from Kaggle into data/raw/.
 
-One-time setup (each team member):
-  1. kaggle.com -> your profile picture -> Settings -> API -> "Create New Token".
-  2. Move the downloaded kaggle.json to  C:\\Users\\<you>\\.kaggle\\kaggle.json
-     (Mac/Linux: ~/.kaggle/kaggle.json). Never commit this file.
+One-time setup (each team member), with the project's .venv activated.
+Easiest: log in through the browser (no token file to manage):
+    kaggle auth login
+Or, on kaggle.com -> profile picture -> Settings -> API:
+  A) "Generate New Token" (text starting with KGAT_):
+     save only that text in  C:\\Users\\<you>\\.kaggle\\access_token
+  B) Legacy API key (downloads kaggle.json):
+     move it to  C:\\Users\\<you>\\.kaggle\\kaggle.json   (Mac/Linux: ~/.kaggle/)
+Never commit a token.
 Then run from the repo root:
-  python scripts/download_data.py
+    python scripts/download_data.py
 """
 import sys
 from pathlib import Path
@@ -17,15 +22,14 @@ from mi.common import load_config, path  # noqa: E402
 
 
 def main() -> None:
-    token = Path.home() / ".kaggle" / "kaggle.json"
-    if not token.exists():
+    try:
+        from kaggle.api.kaggle_api_extended import KaggleApi
+
+        api = KaggleApi()
+        api.authenticate()
+    except (Exception, SystemExit) as e:  # the kaggle package exits when it finds no credentials
         print(__doc__)
-        raise SystemExit(f"Kaggle token not found at {token}")
-
-    from kaggle.api.kaggle_api_extended import KaggleApi
-
-    api = KaggleApi()
-    api.authenticate()
+        raise SystemExit(f"Kaggle login failed: {e}") from None
 
     slug = load_config()["dataset"]["kaggle_slug"]
     raw_dir = path("raw_dir")

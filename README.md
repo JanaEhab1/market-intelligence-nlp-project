@@ -34,8 +34,12 @@ pip install -e .                  # makes `import mi` work everywhere
 ```
 
 ### Get the data (once per laptop)
-1. On kaggle.com, open your profile picture → **Settings** → **API** → **Create New Token**.
-2. Put the downloaded `kaggle.json` in `C:\Users\<you>\.kaggle\` (Mac/Linux: `~/.kaggle/`). **Never commit it.**
+1. Make a Kaggle account, then log in from the terminal (with `.venv` activated):
+   ```bash
+   kaggle auth login
+   ```
+   This opens the browser, where you click **Allow**. If that doesn't work, go to kaggle.com → profile picture → **Settings** → **API** → **Generate New Token**, and save only the token text in a file named `access_token` in `C:\Users\<you>\.kaggle\` (Mac/Linux: `~/.kaggle/`).
+2. **Never commit or share your token** (see CONTRACT.md, section 2).
 3. Run:
 ```bash
 python scripts/download_data.py      # -> data/raw/

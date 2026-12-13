@@ -38,6 +38,17 @@ Tests: each member writes tests for their own module in `tests/test_<module>.py`
 
 ## 2. Data contract (fixed)
 
+### Getting the dataset: Kaggle API
+
+- **Dataset:** [Amazon Reviews: Unlocked Mobile Phones](https://www.kaggle.com/datasets/PromptCloudHQ/amazon-reviews-unlocked-mobile-phones) (PromptCloud, Kaggle). The slug `PromptCloudHQ/amazon-reviews-unlocked-mobile-phones` is set in `configs/config.yaml`.
+- **Everyone downloads it the same way**, with the Kaggle API: `python scripts/download_data.py`, which puts it in `data/raw/`. So all three of us have byte-identical raw data.
+- **Each member uses their own Kaggle account.** Log in once per laptop with `kaggle auth login`, or with an API token. The steps are in the README, under "Get the data".
+- **The data never goes on GitHub, and nobody shares the files by hand** (WhatsApp, Drive, …). `data/raw/` and `data/processed/` are git-ignored. If your data looks different, re-run the script; don't copy someone else's files.
+- **Your Kaggle token is like a password.** Keep it only in `C:\Users\<you>\.kaggle\`, and never commit it, paste it in chat, or put it in a notebook. `.gitignore` blocks `kaggle.json` and `access_token`.
+- After downloading, run `python -m mi.data.preprocess` to get the processed files below. That produces the same split on every laptop.
+
+### Processed files
+
 Everyone uses the same processed files. **Nobody re-cleans or re-splits on their own.**
 
 - `data/processed/clean.csv`: all usable reviews
@@ -99,7 +110,7 @@ Every model is evaluated with `evaluate()`. That way all accuracy, F1 and confus
    - Never edit another person's notebook.
    - **Clear all outputs before committing** (Kernel → Restart & Clear Output).
    - Reusable code moves from notebooks into `src/`.
-6. **Never commit** data, model weights or `kaggle.json`. `.gitignore` already blocks them, so don't force-add them.
+6. **Never commit** data, model weights or Kaggle tokens (`kaggle.json`, `access_token`). `.gitignore` already blocks them, so don't force-add them.
 7. **Commit messages:** `module: what changed`, for example `sentiment: add BiLSTM training loop`.
 8. **Adding a library:** open a small PR that only touches `requirements.txt`, then tell the others to `pip install -r requirements.txt`.
 9. **Reviews:** Jana reviews PRs within 24 hours. If she asks for changes, push them to the same branch and the PR updates by itself.
