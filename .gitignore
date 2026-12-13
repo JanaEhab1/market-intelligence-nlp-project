@@ -12,6 +12,7 @@ models/*
 
 # Secrets
 kaggle.json
+access_token
 .env
 
 # Python

@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import pandas as pd  # noqa: E402
 
-from mi.common import load_config, path  # noqa: E402
+from mi.common import PROCESSED_COLUMNS, load_config, path  # noqa: E402
 
 
 def main() -> None:
@@ -21,11 +21,13 @@ def main() -> None:
     df = pd.read_csv(clean)
     n = load_config()["sample"]["n_rows"]
     seed = load_config()["split"]["random_seed"]
+    # Same number of reviews per sentiment class, so the rarer "neutral" class is
+    # well represented for hand-labelling. Columns are checked against the contract.
     per_class = n // df["sentiment_label"].nunique()
     sample = (
-        df.groupby("sentiment_label", group_keys=False)
-        .apply(lambda g: g.sample(min(len(g), per_class), random_state=seed))
-        .sort_values("review_id")
+        df.groupby("sentiment_label")
+        .sample(n=per_class, random_state=seed)
+        .sort_values("review_id")[PROCESSED_COLUMNS]
     )
     out = path("sample_file")
     out.parent.mkdir(parents=True, exist_ok=True)

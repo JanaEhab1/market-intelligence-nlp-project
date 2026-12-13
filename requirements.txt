@@ -20,7 +20,8 @@ sentence-transformers>=2.6
 
 # App and data download
 streamlit>=1.33
-kaggle>=1.6
+kaggle>=1.7
+six  # missing dependency of the kaggle package
 
 # Testing
 pytest>=8.0

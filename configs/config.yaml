@@ -36,6 +36,36 @@ preprocessing:
   min_review_chars: 5
   # Brands with fewer reviews than this are dropped (too few to compare)
   min_reviews_per_brand: 500
+  # Amazon copies one review onto every colour/version listing of a phone.
+  # Keep each review text once, or the same review lands in train AND test.
+  dedupe_on: review_clean
+  # When "Brand Name" is empty, take the brand from the product name's first
+  # word if that word is a known brand ("Apple iPhone 6 ..." -> Apple).
+  brand_from_product_name: true
+  # Raw brand (lower case) -> one display name. Unlisted brands keep title case.
+  brand_aliases:
+    samsung: Samsung
+    samsung korea ltd: Samsung
+    blu: BLU
+    apple: Apple
+    lg: LG
+    lg electronics: LG
+    nokia: Nokia
+    blackberry: BlackBerry
+    motorola: Motorola
+    htc: HTC
+    cnpgd: CNPGD
+    sony: Sony
+    otterbox: OtterBox
+    posh mobile: Posh Mobile
+    huawei: Huawei
+    asus: ASUS
+    asus computers: ASUS
+    zte: ZTE
+    rca: RCA
+  # Not real brands
+  drop_brands:
+    - "amazon.com, llc *** keep porules active ***"
 
 sample:
   n_rows: 1000
