@@ -25,7 +25,7 @@ The results are shown in a Streamlit dashboard.
 
 ## Setup
 ```bash
-git clone https://github.com/<owner>/market-intelligence-nlp.git
+git clone https://github.com/JanaEhab1/market-intelligence-nlp.git
 cd market-intelligence-nlp
 python -m venv .venv
 .venv\Scripts\activate            # Mac/Linux: source .venv/bin/activate
