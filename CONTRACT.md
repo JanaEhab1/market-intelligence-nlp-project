@@ -2,7 +2,7 @@
 
 **Team:** Jana · Habiba · Nada  **Deadline:** 7 January 2027
 
-All three of us agree to this file. Changing it needs a PR that all three approve.
+All three of us agree to this file. If you want to change it, tell the others first.
 
 ---
 
@@ -12,11 +12,24 @@ You edit **only your own folders**. If you need something changed in someone els
 
 | Member | Owns | Delivers |
 |---|---|---|
-| **Jana** | `src/mi/data/`, `src/mi/sentiment/`, `notebooks/jana_*` | Clean data + split, BiLSTM baseline, DistilBERT, sentiment metrics & predictions |
-| **Habiba** | `src/mi/topics/`, `src/mi/keywords/`, `src/mi/intent/`, `notebooks/habiba_*` | Topics (BERTopic + LDA baseline), keywords, intent (hand-labels + zero-shot) |
-| **Nada** | `src/mi/competitors/`, `src/mi/dashboard/`, `notebooks/nada_*` | Competitor analysis, pain points & opportunities, Streamlit dashboard |
+| **Jana** | `src/mi/data/`, `src/mi/sentiment/`, `src/mi/keywords/`, `notebooks/jana_*` | Clean data + split + EDA, sentiment (BiLSTM baseline vs DistilBERT), keywords per brand |
+| **Habiba** | `src/mi/topics/`, `src/mi/competitors/`, `notebooks/habiba_*` | Topics/aspects (BERTopic vs LDA, checked on 250 hand-labelled reviews), competitor analysis (pain points, strengths, opportunities) |
+| **Nada** | `src/mi/intent/`, `src/mi/dashboard/`, `notebooks/nada_*` | Intent (zero-shot Transformer vs TF-IDF baseline, checked on 250 hand-labelled reviews), Streamlit dashboard + live demo |
 
-**Shared files.** These change only through a PR that **another member approves**:
+### Why this split is fair
+
+Every member gets the same four kinds of work. So everyone has a model with accuracy and a confusion matrix to present, as the course requires.
+
+| | Jana | Habiba | Nada |
+|---|---|---|---|
+| **Main model + baseline** (with metrics) | Sentiment: BiLSTM vs DistilBERT | Topics: BERTopic vs LDA | Intent: zero-shot Transformer vs TF-IDF + LogReg |
+| **Accuracy + confusion matrix on** | test split (~80k reviews) | 250 reviews she labels with an aspect | 250 reviews she labels with an intent |
+| **Analysis / application part** | Keywords per brand | Competitor analysis | Dashboard |
+| **Final-delivery duty** | Data pipeline (the blocker, mostly written already), merge the report, submit | Merge the slides | Live demo, clean-clone run-through |
+
+Labelling the 250 reviews takes Habiba and Nada about 2–3 hours each. This balances Jana's longer model training (DistilBERT on Colab) and her deadline as the blocker.
+
+**Shared files.** Everyone depends on these, so **tell the others before you change them**:
 `src/mi/common/`, `configs/config.yaml`, `requirements.txt`, `README.md`, `CONTRACT.md`, `pyproject.toml`.
 
 Tests: each member writes tests for their own module in `tests/test_<module>.py`.
@@ -52,12 +65,18 @@ Modules never import each other's code. They pass results **only through files i
 
 | File | Written by | Read by |
 |---|---|---|
-| `sentiment_predictions.csv` (review_id, model, sentiment, confidence) | Jana | Nada |
+| `sentiment_predictions.csv` (review_id, model, sentiment, confidence) | Jana | Habiba, Nada |
+| `keywords.json` (brand → positive/negative keyword lists) | Jana | Nada |
 | `topics.csv` (review_id, topic_id, topic_label) + `topic_info.csv` | Habiba | Nada |
-| `keywords.json` (brand → positive/negative keyword lists) | Habiba | Nada |
-| `intent_predictions.csv` (review_id, intent, confidence) | Habiba | Nada |
-| `competitor_summary.csv` | Nada | dashboard |
-| `metrics_<module>_<model>.json` | everyone, via `mi.common.evaluation.evaluate()` | dashboard, report |
+| `competitor_summary.csv` | Habiba | Nada |
+| `intent_predictions.csv` (review_id, intent, confidence) | Nada | Habiba |
+| `metrics_*.json` + `reports/figures/*.png` | everyone | Nada (dashboard), Jana (report), Habiba (slides) |
+
+Hand-labelled files are committed in `data/sample/`:
+- `aspects_labeled.csv` (review_id, aspect), by Habiba
+- `intent_labeled.csv` (review_id, intent), by Nada
+
+Both use reviews from `sample.csv`.
 
 Every model is evaluated with `evaluate()`. That way all accuracy, F1 and confusion-matrix figures look the same in the report.
 
@@ -65,7 +84,7 @@ Every model is evaluated with `evaluate()`. That way all accuracy, F1 and confus
 
 ## 4. Git rules (to avoid merge conflicts)
 
-1. **Never push to `main`.** It is protected, so every change goes through a Pull Request with **1 approval**.
+1. **Don't work directly on `main`.** Work on your own branch. When a task is done, open a Pull Request and merge it yourself (no approval needed).
 2. **Branch per task**, named `<name>/<task>`, for example `jana/bilstm`, `habiba/bertopic`, `nada/dashboard-overview`.
 3. **Start every day with**
    ```bash
@@ -81,44 +100,49 @@ Every model is evaluated with `evaluate()`. That way all accuracy, F1 and confus
 6. **Never commit** data, model weights or `kaggle.json`. `.gitignore` already blocks them, so don't force-add them.
 7. **Commit messages:** `module: what changed`, for example `sentiment: add BiLSTM training loop`.
 8. **Adding a library:** open a small PR that only touches `requirements.txt`, then tell the others to `pip install -r requirements.txt`.
-9. **Reviewing:** review a teammate's PR within 24 hours. Check that it runs and respects sections 2 and 3.
+9. **Optional review:** if you want a second pair of eyes, ask a teammate to look at your PR before you merge it.
 
 ---
 
 ## 5. Order of work: who waits for whom
 
 ```
-Jana: data/preprocess ──┬──> Jana: sentiment ─────────┐
-   (ONLY hard blocker)  ├──> Habiba: topics/keywords ─┼──> Nada: competitors (real) ──> Nada: dashboard (real data)
-                        └──> Habiba: intent ──────────┘
-Nada: dashboard shell + competitor code on MOCK results  (starts day 1, waits for nobody)
+Jana: data + sample.csv ──┬──> Jana: sentiment, keywords ──┐
+   (ONLY hard blocker)    ├──> Habiba: topics ─────────────┼──> Habiba: competitors (real) ──> Nada: dashboard (real data)
+                          └──> Nada: intent ───────────────┘
+Day 1, waits for nobody: Habiba & Nada hand-label · Nada builds dashboard on MOCK files · Habiba writes competitor code on MOCK files
 ```
 
-- **The one hard blocker is the processed data.** Jana delivers it first, by **16 Dec**. `src/mi/data/preprocess.py` is already written, so it only needs to be run and checked.
-- **Nobody sits idle meanwhile.** From day 1 everyone develops on `data/sample/sample.csv`. Nada builds the dashboard and competitor code on **mock** result files that follow section 3 exactly. Once the real files exist, it just works.
-- **The competitor analysis** needs the real sentiment + topic results (and intent if ready) from **24 Dec**.
+- **The one hard blocker is `sample.csv` and the processed data.** Jana delivers them first, by **16 Dec**. `src/mi/data/preprocess.py` is already written, so it only needs to be run and checked.
+- **Nobody sits idle meanwhile.**
+  - From 16 Dec, Habiba and Nada label their 250 reviews from `sample.csv`. Until then, they set up their environment and read up on their models.
+  - From day 1, Habiba writes the competitor code and Nada builds the dashboard. Both work on **mock** result files that follow section 3 exactly, so once the real files exist, it just works.
+- **The competitor analysis (Habiba)** needs the real sentiment (Jana), topics (Habiba) and intent (Nada) results by **24 Dec**.
+- **The dashboard on real data (Nada)** needs `competitor_summary.csv` (Habiba) by **28 Dec**.
 - **The report and slides** need the final metrics, from **30 Dec**.
 
 ---
 
 ## 6. Timeline
 
-| By | Milestone | Who |
-|---|---|---|
-| **16 Dec** | Dataset downloaded, cleaned, split; `sample.csv` committed; EDA notebook | Jana (others: Kaggle setup + read EDA) |
-| **20 Dec** | BiLSTM baseline + metrics · first topics · intent hand-labels (~300) · dashboard shell on mocks | all |
-| **24 Dec** | DistilBERT + metrics · final topics & keywords · zero-shot intent + metrics · all `results/` files real | Jana, Habiba |
-| **30 Dec** | Competitor insights, pain points, opportunities · dashboard on real data · integration done | Nada (+ all for fixes) |
-| **4 Jan** | Report, slides, tests passing, README run-through on a clean clone | all |
-| **6 Jan** | Rehearse presentation, final fixes, freeze `main` | all |
-| **7 Jan** | **Submit** | Jana |
+| By | Jana | Habiba | Nada |
+|---|---|---|---|
+| **16 Dec** | Data cleaned + split, `sample.csv` committed, EDA notebook | Env + Kaggle setup, aspect list agreed | Env + Kaggle setup, intent labels agreed, dashboard shell on mocks |
+| **20 Dec** | BiLSTM baseline + metrics | 250 aspect labels committed, first BERTopic + LDA | 250 intent labels committed, TF-IDF baseline + metrics |
+| **24 Dec** | DistilBERT + metrics, `sentiment_predictions.csv`, `keywords.json` | Final topics + metrics, `topics.csv`; competitor code on mocks | Zero-shot intent + metrics, `intent_predictions.csv` |
+| **28 Dec** | Report: intro, data, sentiment sections | `competitor_summary.csv` on real data | Dashboard on real data |
+| **30 Dec** | Integration check · all metrics final | Integration check | Integration check |
+| **4 Jan** | Report merged | Slides merged | Clean-clone run-through, demo script |
+| **6 Jan** | Rehearse, final fixes, freeze `main` | ← same | ← same |
+| **7 Jan** | **Submit** | | |
 
 ---
 
 ## 7. Documentation & presentation
 
 - Each member writes **their own section** of the report (`docs/`) and their own slides: method, dataset use, results, confusion matrices.
-- Jana merges the final report. Nada owns the live demo (the dashboard).
+- Jana merges the final report, Habiba merges the slides, and Nada owns the live demo (the dashboard).
+- In the presentation, each member presents their own model, its baseline comparison and its confusion matrix.
 - **Plagiarism means zero marks.** Write everything in our own words, and cite every dataset, paper, pre-trained model and tutorial we use.
 
 ---

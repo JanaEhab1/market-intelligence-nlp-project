@@ -1,4 +1,4 @@
-"""Keywords with KeyBERT (TF-IDF as baseline). Owner: Habiba.
+"""Keywords with KeyBERT (TF-IDF as baseline). Owner: Jana.
 
 Input : data/processed/clean.csv
 Output: results/keywords.json

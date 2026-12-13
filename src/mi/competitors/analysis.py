@@ -1,4 +1,4 @@
-"""Competitor analysis: joins every module's results by review_id. Owner: Nada.
+"""Competitor analysis: joins every module's results by review_id. Owner: Habiba.
 
 Input : data/processed/clean.csv
         results/sentiment_predictions.csv, topics.csv, intent_predictions.csv, keywords.json

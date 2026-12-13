@@ -16,9 +16,9 @@ The results are shown in a Streamlit dashboard.
 | Task | Models | Evaluation |
 |---|---|---|
 | Sentiment (neg / neu / pos) | BiLSTM baseline, fine-tuned DistilBERT (Transformer) | accuracy, macro-F1, confusion matrix |
-| Topics / aspects | BERTopic, LDA baseline | topic coherence, manual inspection |
+| Topics / aspects | BERTopic, LDA baseline | accuracy + confusion matrix on 250 hand-labelled reviews, topic coherence |
 | Keywords | KeyBERT, TF-IDF baseline | qualitative |
-| Intent / pain points | zero-shot Transformer, checked against ~300 hand-labelled reviews | accuracy, confusion matrix |
+| Intent / pain points | zero-shot Transformer, TF-IDF + LogReg baseline | accuracy + confusion matrix on 250 hand-labelled reviews |
 | Competitor insights | aggregation of all the above per brand | n/a |
 
 **Dataset:** [Amazon Reviews: Unlocked Mobile Phones](https://www.kaggle.com/datasets/PromptCloudHQ/amazon-reviews-unlocked-mobile-phones) (PromptCloud, Kaggle). The labels come from the star ratings: 1–2★ negative, 3★ neutral, 4–5★ positive. The data is split 80/20, stratified, with seed 42.
