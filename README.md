@@ -1,0 +1,71 @@
+# Market Intelligence NLP (Project 23)
+
+Course NLP project by **Jana, Habiba and Nada**.
+
+The system reads thousands of Amazon reviews of unlocked mobile phones and turns them into **market insights**:
+- what customers think of each brand (**sentiment**);
+- what they talk about (**topics** and **keywords**);
+- what bothers them (**pain points / intent**);
+- how brands compare with their **competitors**.
+
+The results are shown in a Streamlit dashboard.
+
+**Team rules, ownership and timeline:** see [CONTRACT.md](CONTRACT.md).
+
+## Techniques
+| Task | Models | Evaluation |
+|---|---|---|
+| Sentiment (neg / neu / pos) | BiLSTM baseline, fine-tuned DistilBERT (Transformer) | accuracy, macro-F1, confusion matrix |
+| Topics / aspects | BERTopic, LDA baseline | topic coherence, manual inspection |
+| Keywords | KeyBERT, TF-IDF baseline | qualitative |
+| Intent / pain points | zero-shot Transformer, checked against ~300 hand-labelled reviews | accuracy, confusion matrix |
+| Competitor insights | aggregation of all the above per brand | n/a |
+
+**Dataset:** [Amazon Reviews: Unlocked Mobile Phones](https://www.kaggle.com/datasets/PromptCloudHQ/amazon-reviews-unlocked-mobile-phones) (PromptCloud, Kaggle). The labels come from the star ratings: 1–2★ negative, 3★ neutral, 4–5★ positive. The data is split 80/20, stratified, with seed 42.
+
+## Setup
+```bash
+git clone https://github.com/<owner>/market-intelligence-nlp.git
+cd market-intelligence-nlp
+python -m venv .venv
+.venv\Scripts\activate            # Mac/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e .                  # makes `import mi` work everywhere
+```
+
+### Get the data (once per laptop)
+1. On kaggle.com, open your profile picture → **Settings** → **API** → **Create New Token**.
+2. Put the downloaded `kaggle.json` in `C:\Users\<you>\.kaggle\` (Mac/Linux: `~/.kaggle/`). **Never commit it.**
+3. Run:
+```bash
+python scripts/download_data.py      # -> data/raw/
+python -m mi.data.preprocess         # -> data/processed/clean.csv, train.csv, test.csv
+```
+
+## Run each stage
+```bash
+python -m mi.sentiment.lstm
+python -m mi.sentiment.transformer
+python -m mi.topics.model
+python -m mi.keywords.extract
+python -m mi.intent.classify
+python -m mi.competitors.analysis
+streamlit run src/mi/dashboard/app.py
+pytest
+```
+
+## Structure
+```
+configs/        config.yaml: paths, seed, split, label mapping (shared)
+data/raw/       Kaggle download                (git-ignored)
+data/processed/ clean/train/test CSVs          (git-ignored)
+data/sample/    small real sample + hand labels (committed)
+scripts/        download_data.py, make_sample.py
+src/mi/         common/ data/ sentiment/ topics/ keywords/ intent/ competitors/ dashboard/
+notebooks/      <owner>_<topic>.ipynb
+models/         trained weights                (git-ignored)
+results/        predictions + metrics: the hand-off files between modules
+reports/figures confusion matrices and charts
+docs/           report and presentation
+tests/          pytest
+```

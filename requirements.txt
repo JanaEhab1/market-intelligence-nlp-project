@@ -1,0 +1,26 @@
+# Shared file: change only through a reviewed PR (see CONTRACT.md).
+# Core
+pandas>=2.1
+numpy>=1.26
+pyyaml>=6.0
+scikit-learn>=1.4
+matplotlib>=3.8
+seaborn>=0.13
+
+# Deep learning / NLP
+torch>=2.2
+transformers>=4.40
+datasets>=2.18
+nltk>=3.8
+
+# Topics and keywords
+bertopic>=0.16
+keybert>=0.8
+sentence-transformers>=2.6
+
+# App and data download
+streamlit>=1.33
+kaggle>=1.6
+
+# Testing
+pytest>=8.0

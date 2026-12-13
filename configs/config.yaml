@@ -1,0 +1,41 @@
+# Shared file: change only through a reviewed PR (see CONTRACT.md).
+
+paths:
+  raw_dir: data/raw
+  raw_file: data/raw/Amazon_Unlocked_Mobile.csv
+  processed_dir: data/processed
+  sample_file: data/sample/sample.csv
+  results_dir: results
+  models_dir: models
+  figures_dir: reports/figures
+
+dataset:
+  kaggle_slug: PromptCloudHQ/amazon-reviews-unlocked-mobile-phones
+  # Raw column -> our column name
+  columns:
+    Product Name: product_name
+    Brand Name: brand
+    Price: price
+    Rating: rating
+    Reviews: review_text
+
+split:
+  test_size: 0.2
+  random_seed: 42
+  stratify_on: sentiment_label
+
+# Star rating -> sentiment label
+labels:
+  1: negative
+  2: negative
+  3: neutral
+  4: positive
+  5: positive
+
+preprocessing:
+  min_review_chars: 5
+  # Brands with fewer reviews than this are dropped (too few to compare)
+  min_reviews_per_brand: 500
+
+sample:
+  n_rows: 1000
