@@ -6,6 +6,49 @@ All three of us agree to this file. Changes to it go through a Pull Request that
 
 ---
 
+## 0. What to do now (updated 14 Dec)
+
+**Latest changes:**
+- The data is ready on `main`.
+- The BiLSTM is done.
+- The TA requires **all five** techniques, so every member now owns two models (see §1).
+- The LDA and TF-IDF baselines are dropped.
+
+**Everyone, once:**
+1. Get the latest `main` and the new library:
+   ```bash
+   git checkout main && git pull
+   git checkout <your-branch> && git merge main
+   .venv\Scripts\python.exe -m pip install -r requirements.txt   # adds hmmlearn
+   ```
+2. Read §1 (who owns which model) and §6 (the timeline). If you disagree with the split, say so in the group **now**, and we change it with a new PR.
+
+| Who | To do | By |
+|---|---|---|
+| **Jana** | Ask the TA whether the five techniques are per project or per student, and tell the group | 15 Dec |
+| | EDA notebook `notebooks/jana_eda.ipynb` | 16 Dec |
+| | **HMM** sentiment model in `src/mi/sentiment/hmm.py` + metrics | 24 Dec |
+| | `results/sentiment_predictions.csv` (best sentiment model) and `results/keywords.json` | 24 Dec |
+| **Habiba** | Agree the aspect list, then hand-label 250 reviews from `sample.csv` into `data/sample/aspects_labeled.csv` | 20 Dec |
+| | Remove LDA from the `src/mi/topics/model.py` docstring: BERTopic only | 20 Dec |
+| | First BERTopic run | 20 Dec |
+| | **GRU** sentiment model in `src/mi/sentiment/gru.py` + `tests/test_sentiment_gru.py` + metrics | 24 Dec |
+| | Final topics + metrics, `results/topics.csv` and `topic_info.csv` | 24 Dec |
+| | Competitor code (on mock files until the real ones exist) | 24 Dec |
+| **Nada** | Agree the intent labels, then hand-label 250 reviews from `sample.csv` into `data/sample/intent_labeled.csv` | 20 Dec |
+| | Remove the TF-IDF baseline from the `src/mi/intent/classify.py` docstring: zero-shot only | 20 Dec |
+| | First zero-shot run | 20 Dec |
+| | **RNN** sentiment model in `src/mi/sentiment/rnn.py` + `tests/test_sentiment_rnn.py` + metrics | 24 Dec |
+| | Zero-shot metrics + `results/intent_predictions.csv` | 24 Dec |
+| | Dashboard (on mock files), including a page comparing the four sentiment models | 24 Dec |
+
+**Tips for the GRU and RNN:**
+- The stubs (`gru.py`, `rnn.py`) say what goes in and comes out.
+- `src/mi/sentiment/lstm.py` shows one way to do it: data loading, vocabulary, class weights, early stopping and `evaluate()`. Read it to understand the steps, but **write your own code**. Don't import it or copy it.
+- Develop with a small subset first. The full run takes about 40 min on a laptop CPU.
+
+---
+
 ## 1. Who owns what
 
 You edit **only your own folders**. If you need something changed in someone else's folder, open an issue or ask them.
@@ -130,16 +173,17 @@ Every model is evaluated with `evaluate()`. That way all accuracy, F1 and confus
 ## 5. Order of work: who waits for whom
 
 ```
-Jana: data + sample.csv ──┬──> Jana: sentiment, keywords ──┐
-   (ONLY hard blocker)    ├──> Habiba: topics ─────────────┼──> Habiba: competitors (real) ──> Nada: dashboard (real data)
-                          └──> Nada: intent ───────────────┘
-Day 1, waits for nobody: Habiba & Nada hand-label · Nada builds dashboard on MOCK files · Habiba writes competitor code on MOCK files
+Jana: data + sample.csv (DONE) ──┬──> Jana: LSTM (done), HMM, keywords ─┐
+                                 ├──> Habiba: BERTopic, GRU ───────────┼──> Habiba: competitors (real) ──> Nada: dashboard (real data)
+                                 └──> Nada: zero-shot intent, RNN ─────┘
+Waits for nobody: Habiba & Nada hand-label · Nada builds dashboard on MOCK files · Habiba writes competitor code on MOCK files
 ```
 
-- **The one hard blocker is `sample.csv` and the processed data.** Jana delivers them first, by **16 Dec**. `src/mi/data/preprocess.py` is already written, so it only needs to be run and checked.
+- **The data is done** (13 Dec). `data/processed/` is made by `python -m mi.data.preprocess`, and `sample.csv` is on `main`. So nobody waits on anything to start.
 - **Nobody sits idle meanwhile.**
-  - From 16 Dec, Habiba and Nada label their 250 reviews from `sample.csv`. Until then, they set up their environment and read up on their models.
-  - From day 1, Habiba writes the competitor code and Nada builds the dashboard. Both work on **mock** result files that follow section 3 exactly, so once the real files exist, it just works.
+  - Habiba and Nada label their 250 reviews from `sample.csv` now.
+  - GRU, RNN and HMM need only `train.csv` / `test.csv`, so they can start today.
+  - Habiba writes the competitor code and Nada builds the dashboard. Both work on **mock** result files that follow section 3 exactly, so once the real files exist, it just works.
 - **The competitor analysis (Habiba)** needs the real sentiment (Jana), topics (Habiba) and intent (Nada) results by **24 Dec**.
 - **The dashboard on real data (Nada)** needs `competitor_summary.csv` (Habiba) by **28 Dec**.
 - **The report and slides** need the final metrics, from **30 Dec**.
@@ -150,7 +194,7 @@ Day 1, waits for nobody: Habiba & Nada hand-label · Nada builds dashboard on MO
 
 | By | Jana | Habiba | Nada |
 |---|---|---|---|
-| **16 Dec** | Data cleaned + split, `sample.csv` committed, EDA notebook | Env + Kaggle setup, aspect list agreed | Env + Kaggle setup, intent labels agreed, dashboard shell on mocks |
+| **16 Dec** | Data + `sample.csv` (done 13 Dec), EDA notebook | Env + Kaggle setup, aspect list agreed | Env + Kaggle setup, intent labels agreed, dashboard shell on mocks |
 | **20 Dec** | BiLSTM + metrics (done) | 250 aspect labels committed, first BERTopic | 250 intent labels committed, first zero-shot run |
 | **24 Dec** | HMM + metrics, `sentiment_predictions.csv` (best sentiment model), `keywords.json` | Final topics + metrics, `topics.csv`; **GRU + metrics**; competitor code on mocks | Zero-shot intent + metrics, `intent_predictions.csv`; **RNN + metrics** |
 | **28 Dec** | Report: intro, data, sentiment sections | `competitor_summary.csv` on real data | Dashboard on real data |
