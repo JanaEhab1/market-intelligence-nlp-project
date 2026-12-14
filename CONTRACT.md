@@ -12,27 +12,34 @@ You edit **only your own folders**. If you need something changed in someone els
 
 | Member | Owns | Delivers |
 |---|---|---|
-| **Jana** | `src/mi/data/`, `src/mi/sentiment/`, `src/mi/keywords/`, `notebooks/jana_*` | Clean data + split + EDA, sentiment (BiLSTM baseline vs DistilBERT), keywords per brand |
-| **Habiba** | `src/mi/topics/`, `src/mi/competitors/`, `notebooks/habiba_*` | Topics/aspects (BERTopic vs LDA, checked on 250 hand-labelled reviews), competitor analysis (pain points, strengths, opportunities) |
-| **Nada** | `src/mi/intent/`, `src/mi/dashboard/`, `notebooks/nada_*` | Intent (zero-shot Transformer vs TF-IDF baseline, checked on 250 hand-labelled reviews), Streamlit dashboard + live demo |
+| **Jana** | `src/mi/data/`, `src/mi/sentiment/` (except `gru.py` and `rnn.py`), `src/mi/keywords/`, `notebooks/jana_*` | Clean data + split + EDA, sentiment **LSTM** + **HMM**, keywords per brand |
+| **Habiba** | `src/mi/topics/`, `src/mi/competitors/`, `src/mi/sentiment/gru.py`, `notebooks/habiba_*` | Topics/aspects with **BERTopic (Transformer)**, checked on 250 hand-labelled reviews; sentiment **GRU**; competitor analysis (pain points, strengths, opportunities) |
+| **Nada** | `src/mi/intent/`, `src/mi/dashboard/`, `src/mi/sentiment/rnn.py`, `notebooks/nada_*` | Intent with a **zero-shot Transformer**, checked on 250 hand-labelled reviews; sentiment **RNN**; Streamlit dashboard + live demo |
+
+### The course requires all five techniques
+
+On 14 Dec the TA wrote: *"in any project, apply ALL of the following: RNN, LSTM, GRU, HMM, Transformer"*. So the project uses all five, and they are shared out **fairly**: every member owns exactly **two** of them.
+
+- RNN, LSTM, GRU and HMM all classify **sentiment**. It's the only task with enough labels to train them (117k reviews), and since they all use the same `train.csv` / `test.csv`, the report can compare them in one table.
+- The 250 hand labels are only enough to *check* a model, not to train one. So topics and intent use Transformers that need no training on our labels.
+- `src/mi/sentiment/` is shared by file. Each person edits only their own files and writes their own code: these files never import each other.
 
 ### Why this split is fair
 
-Every member gets the same four kinds of work. So everyone has a model with accuracy and a confusion matrix to present, as the course requires.
-
 | | Jana | Habiba | Nada |
 |---|---|---|---|
-| **Main model + baseline** (with metrics) | Sentiment: BiLSTM vs DistilBERT | Topics: BERTopic vs LDA | Intent: zero-shot Transformer vs TF-IDF + LogReg |
-| **Accuracy + confusion matrix on** | test split (~80k reviews) | 250 reviews she labels with an aspect | 250 reviews she labels with an intent |
-| **Analysis / application part** | Keywords per brand | Competitor analysis | Dashboard |
-| **Final-delivery duty** | Data pipeline (the blocker, mostly written already), merge the report, submit | Merge the slides | Live demo, clean-clone run-through |
+| **Model 1** (with metrics) | Sentiment **LSTM** (BiLSTM, done) | Topics **Transformer** (BERTopic) | Intent **Transformer** (zero-shot) |
+| **Model 2** (with metrics) | Sentiment **HMM** | Sentiment **GRU** | Sentiment **RNN** |
+| **Accuracy + confusion matrix on** | sentiment test split (29,335 reviews) | 250 reviews she labels with an aspect + the sentiment test split | 250 reviews she labels with an intent + the sentiment test split |
+| **Analysis / application part** | Keywords per brand | Competitor analysis | Dashboard, including a page comparing the sentiment models |
+| **Final-delivery duty** | Data pipeline (done), merge the report, submit | Merge the slides | Live demo, clean-clone run-through |
 
-Labelling the 250 reviews takes Habiba and Nada about 2–3 hours each. This balances Jana's longer model training (DistilBERT on Colab) and her deadline as the blocker.
+Fine-tuning DistilBERT for sentiment is now **optional** (Jana, if there's time), since BERTopic and zero-shot already cover the Transformer requirement. The LDA and TF-IDF baselines are dropped: they aren't on the TA's list.
 
 **Shared files.** Everyone depends on these, so **tell the others before you change them** (the change still goes through a PR, like everything else):
 `src/mi/common/`, `configs/config.yaml`, `requirements.txt`, `README.md`, `CONTRACT.md`, `pyproject.toml`.
 
-Tests: each member writes tests for their own module in `tests/test_<module>.py`.
+Tests: each member writes tests for their own module in `tests/test_<module>.py`, and for their sentiment model in `tests/test_sentiment_<model>.py` (e.g. `test_sentiment_gru.py`).
 
 ---
 
@@ -68,7 +75,7 @@ The columns, in this order (defined in `src/mi/common/schemas.py`):
 | `price` | float, may be empty |
 | `rating` | 1–5 stars |
 | `review_text` | original text (use for transformers) |
-| `review_clean` | cleaned lower-case text (use for LSTM / LDA / TF-IDF) |
+| `review_clean` | cleaned lower-case text (use for RNN / LSTM / GRU / HMM) |
 | `sentiment_label` | `negative` (1–2★), `neutral` (3★), `positive` (4–5★) |
 
 ---
@@ -144,8 +151,8 @@ Day 1, waits for nobody: Habiba & Nada hand-label · Nada builds dashboard on MO
 | By | Jana | Habiba | Nada |
 |---|---|---|---|
 | **16 Dec** | Data cleaned + split, `sample.csv` committed, EDA notebook | Env + Kaggle setup, aspect list agreed | Env + Kaggle setup, intent labels agreed, dashboard shell on mocks |
-| **20 Dec** | BiLSTM baseline + metrics | 250 aspect labels committed, first BERTopic + LDA | 250 intent labels committed, TF-IDF baseline + metrics |
-| **24 Dec** | DistilBERT + metrics, `sentiment_predictions.csv`, `keywords.json` | Final topics + metrics, `topics.csv`; competitor code on mocks | Zero-shot intent + metrics, `intent_predictions.csv` |
+| **20 Dec** | BiLSTM + metrics (done) | 250 aspect labels committed, first BERTopic | 250 intent labels committed, first zero-shot run |
+| **24 Dec** | HMM + metrics, `sentiment_predictions.csv` (best sentiment model), `keywords.json` | Final topics + metrics, `topics.csv`; **GRU + metrics**; competitor code on mocks | Zero-shot intent + metrics, `intent_predictions.csv`; **RNN + metrics** |
 | **28 Dec** | Report: intro, data, sentiment sections | `competitor_summary.csv` on real data | Dashboard on real data |
 | **30 Dec** | Integration check · all metrics final | Integration check | Integration check |
 | **4 Jan** | Report merged | Slides merged | Clean-clone run-through, demo script |
@@ -158,7 +165,7 @@ Day 1, waits for nobody: Habiba & Nada hand-label · Nada builds dashboard on MO
 
 - Each member writes **their own section** of the report (`docs/`) and their own slides: method, dataset use, results, confusion matrices.
 - Jana merges the final report, Habiba merges the slides, and Nada owns the live demo (the dashboard).
-- In the presentation, each member presents their own model, its baseline comparison and its confusion matrix.
+- In the presentation, each member presents their own two models and their confusion matrices. The report has one table comparing the four sentiment models (RNN, LSTM, GRU, HMM) on the same test set.
 - **Plagiarism means zero marks.** Write everything in our own words, and cite every dataset, paper, pre-trained model and tutorial we use.
 
 ---

@@ -37,7 +37,10 @@ def evaluate(y_true, y_pred, labels: list[str], module: str, model: str, plot: b
 
         figs = path("figures_dir")
         figs.mkdir(parents=True, exist_ok=True)
-        disp = ConfusionMatrixDisplay(metrics["confusion_matrix"], display_labels=labels)
+        import numpy as np
+
+        # Newer scikit-learn needs an array here, not a list.
+        disp = ConfusionMatrixDisplay(np.array(metrics["confusion_matrix"]), display_labels=labels)
         disp.plot(cmap="Blues", values_format="d")
         plt.title(f"{module} / {model}  acc={metrics['accuracy']:.3f}")
         plt.tight_layout()

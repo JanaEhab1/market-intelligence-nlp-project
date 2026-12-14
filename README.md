@@ -15,11 +15,13 @@ The results are shown in a Streamlit dashboard.
 ## Techniques
 | Task | Models | Evaluation |
 |---|---|---|
-| Sentiment (neg / neu / pos) | BiLSTM baseline, fine-tuned DistilBERT (Transformer) | accuracy, macro-F1, confusion matrix |
-| Topics / aspects | BERTopic, LDA baseline | accuracy + confusion matrix on 250 hand-labelled reviews, topic coherence |
+| Sentiment (neg / neu / pos) | **RNN**, **LSTM** (BiLSTM), **GRU**, **HMM**, all on the same train/test split | accuracy, macro-F1, confusion matrix |
+| Topics / aspects | BERTopic (**Transformer**) | accuracy + confusion matrix on 250 hand-labelled reviews, topic coherence |
 | Keywords | KeyBERT, TF-IDF baseline | qualitative |
-| Intent / pain points | zero-shot Transformer, TF-IDF + LogReg baseline | accuracy + confusion matrix on 250 hand-labelled reviews |
+| Intent / pain points | zero-shot **Transformer** | accuracy + confusion matrix on 250 hand-labelled reviews |
 | Competitor insights | aggregation of all the above per brand | n/a |
+
+The course requires all five of RNN, LSTM, GRU, HMM and Transformer; who owns which is in [CONTRACT.md](CONTRACT.md) §1.
 
 **Dataset:** [Amazon Reviews: Unlocked Mobile Phones](https://www.kaggle.com/datasets/PromptCloudHQ/amazon-reviews-unlocked-mobile-phones) (PromptCloud, Kaggle). The labels come from the star ratings: 1–2★ negative, 3★ neutral, 4–5★ positive. The data is split 80/20, stratified, with seed 42.
 
