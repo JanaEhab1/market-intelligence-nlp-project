@@ -12,6 +12,7 @@ torch>=2.2
 transformers>=4.40
 datasets>=2.18
 nltk>=3.8
+hmmlearn>=0.3  # HMM sentiment model
 
 # Topics and keywords
 bertopic>=0.16
