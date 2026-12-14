@@ -26,7 +26,7 @@ All three of us agree to this file. Changes to it go through a Pull Request that
 | Who | To do | By |
 |---|---|---|
 | **Jana** | Ask the TA whether the five techniques are per project or per student, and tell the group | 15 Dec |
-| | EDA notebook `notebooks/jana_eda.ipynb` | 16 Dec |
+| | EDA notebook `notebooks/eda.ipynb` | 16 Dec |
 | | **HMM** sentiment model in `src/mi/sentiment/hmm.py` + metrics | 24 Dec |
 | | `results/sentiment_predictions.csv` (best sentiment model) and `results/keywords.json` | 24 Dec |
 | **Habiba** | Agree the aspect list, then hand-label 250 reviews from `sample.csv` into `data/sample/aspects_labeled.csv` | 20 Dec |
@@ -55,9 +55,9 @@ You edit **only your own folders**. If you need something changed in someone els
 
 | Member | Owns | Delivers |
 |---|---|---|
-| **Jana** | `src/mi/data/`, `src/mi/sentiment/` (except `gru.py` and `rnn.py`), `src/mi/keywords/`, `notebooks/jana_*` | Clean data + split + EDA, sentiment **LSTM** + **HMM**, keywords per brand |
-| **Habiba** | `src/mi/topics/`, `src/mi/competitors/`, `src/mi/sentiment/gru.py`, `notebooks/habiba_*` | Topics/aspects with **BERTopic (Transformer)**, checked on 250 hand-labelled reviews; sentiment **GRU**; competitor analysis (pain points, strengths, opportunities) |
-| **Nada** | `src/mi/intent/`, `src/mi/dashboard/`, `src/mi/sentiment/rnn.py`, `notebooks/nada_*` | Intent with a **zero-shot Transformer**, checked on 250 hand-labelled reviews; sentiment **RNN**; Streamlit dashboard + live demo |
+| **Jana** | `src/mi/data/`, `src/mi/sentiment/` (except `gru.py` and `rnn.py`), `src/mi/keywords/`, `notebooks/eda.ipynb` | Clean data + split + EDA, sentiment **LSTM** + **HMM**, keywords per brand |
+| **Habiba** | `src/mi/topics/`, `src/mi/competitors/`, `src/mi/sentiment/gru.py`, her notebooks (see §4) | Topics/aspects with **BERTopic (Transformer)**, checked on 250 hand-labelled reviews; sentiment **GRU**; competitor analysis (pain points, strengths, opportunities) |
+| **Nada** | `src/mi/intent/`, `src/mi/dashboard/`, `src/mi/sentiment/rnn.py`, her notebooks (see §4) | Intent with a **zero-shot Transformer**, checked on 250 hand-labelled reviews; sentiment **RNN**; Streamlit dashboard + live demo |
 
 ### The course requires all five techniques
 
@@ -159,7 +159,8 @@ Every model is evaluated with `evaluate()`. That way all accuracy, F1 and confus
    ```
 4. **Small PRs, often.** Open one at least every 2–3 days. Large late PRs are what cause conflicts.
 5. **Notebooks:**
-   - Each notebook has one owner, and its name starts with that owner: `jana_eda.ipynb`.
+   - Notebooks are named by **topic only**, with no person's name, e.g. `eda.ipynb` or `topics.ipynb`. Before you create one, check that the name isn't taken.
+   - Each notebook still has one owner: write it in the group chat when you create one.
    - Never edit another person's notebook.
    - **Clear all outputs before committing** (Kernel → Restart & Clear Output).
    - Reusable code moves from notebooks into `src/`.
