@@ -1,17 +1,43 @@
 """Market Intelligence dashboard. Owner: Nada.
 
-Reads ONLY files in results/ (never trains models).
+Reads ONLY files in results/ (never trains models); see mi.dashboard.data.
+Before the real result files exist, build mocks:  python -m mi.dashboard.mock
 Run: streamlit run src/mi/dashboard/app.py
 
-Planned pages:
-  1. Overview      : sentiment split per brand, review counts
-  2. Brand view    : pick a brand -> pain points, top keywords, topics
-  3. Competitors   : brands side by side per topic
-  4. Try it        : type a review -> sentiment + intent + topic (loads saved models)
-  5. Model results : metrics_*.json, confusion matrices from reports/figures
+Pages (mi.dashboard.views):
+  1. Overview       : sentiment split per brand, review counts and ratings
+  2. Brand view     : pick a brand -> pain points, intents, keywords
+  3. Competitors    : brands side by side, % negative per topic, opportunities
+  4. Intent         : intent mix per brand, intent x sentiment, zero-shot metrics
+  5. Model results  : the four sentiment models compared + every other metrics file
+  6. Try it         : type a review -> RNN sentiment + zero-shot intent
 """
 import streamlit as st
 
-st.set_page_config(page_title="Market Intelligence: Mobile Phones", layout="wide")
-st.title("Market Intelligence: Mobile Phones")
-st.info("Dashboard under construction. See the module docstring for the planned pages.")
+from mi.common import RESULT_FILES
+from mi.dashboard import data, views
+
+st.set_page_config(page_title="Market Intelligence: Mobile Phones", page_icon="📱", layout="wide")
+
+with st.sidebar:
+    st.title("📱 Market Intelligence")
+    st.caption("Amazon reviews of unlocked mobile phones")
+    real_ready = any((data.results_dir(False) / RESULT_FILES[k][0]).exists() for k in ("sentiment", "intent", "topics"))
+    mock = st.toggle("Use mock data", value=not real_ready,
+                     help="Mock files come from `python -m mi.dashboard.mock`: fake values in the real formats.")
+    if mock:
+        if not data.results_dir(True).exists():
+            st.warning("No mock files yet. Run `python -m mi.dashboard.mock`.")
+        st.warning("Showing **mock** data: the numbers are not real results.")
+    _, source = data.reviews(mock)
+    st.caption(f"Reviews from `{source}`")
+
+pages = [
+    st.Page(lambda: views.overview(mock), title="Overview", icon="📊", url_path="overview", default=True),
+    st.Page(lambda: views.brand_view(mock), title="Brand view", icon="🏷️", url_path="brand"),
+    st.Page(lambda: views.competitors(mock), title="Competitors", icon="⚔️", url_path="competitors"),
+    st.Page(lambda: views.intent(mock), title="Intent", icon="💬", url_path="intent"),
+    st.Page(lambda: views.models(mock), title="Model results", icon="🧪", url_path="models"),
+    st.Page(lambda: views.try_it(mock), title="Try it", icon="✍️", url_path="try"),
+]
+st.navigation(pages).run()
