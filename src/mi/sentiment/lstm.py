@@ -86,6 +86,7 @@ class BiLSTMClassifier(nn.Module):
         super().__init__()
         self.vocab = vocab  # kept with the model so predict() can encode new text
         self.hparams = dict(embed_dim=embed_dim, hidden_dim=hidden_dim, dropout=dropout)
+        self.class_scale = [1.0] * n_classes  # see NEUTRAL_SCALE
         self.embedding = nn.Embedding(len(vocab), embed_dim, padding_idx=0)
         self.lstm = nn.LSTM(embed_dim, hidden_dim, batch_first=True, bidirectional=True)
         self.dropout = nn.Dropout(dropout)
@@ -211,25 +212,35 @@ def train(train_df, val_df=None, epochs: int = 5, batch_size: int = 128, lr: flo
 # --------------------------------------------------------------------------
 # Prediction, saving, loading
 # --------------------------------------------------------------------------
+# The class weights make the model say "neutral" too often (18% of test
+# predictions vs 9% of real labels). Before choosing a class we multiply the
+# neutral probability by this factor. 0.45 was chosen on the VALIDATION split
+# (never the test set): it keeps the best macro-F1 there (0.706 vs 0.701)
+# and brings the neutral share down to the real one (9.6%).
+NEUTRAL_SCALE = 0.45
+
+
 def predict(model, texts) -> tuple[list[str], list[float]]:
     """Return (labels, confidences) for each text."""
     ids = [encode(t, model.vocab) for t in texts]
     if not ids:
         return [], []
-    probs = _predict_ids(model, ids)
+    probs = _predict_ids(model, ids) * np.asarray(model.class_scale, dtype=np.float32)
+    probs /= probs.sum(axis=1, keepdims=True)  # back to probabilities that sum to 1
     labels = [SENTIMENT_LABELS[i] for i in probs.argmax(axis=1)]
     return labels, probs.max(axis=1).round(4).tolist()
 
 
 def save(model: BiLSTMClassifier, file) -> None:
     torch.save({"state_dict": model.state_dict(), "vocab": model.vocab,
-                "hparams": model.hparams}, file)
+                "hparams": model.hparams, "class_scale": model.class_scale}, file)
 
 
 def load(file) -> BiLSTMClassifier:
     ckpt = torch.load(file, map_location="cpu")
     model = BiLSTMClassifier(ckpt["vocab"], **ckpt["hparams"])
     model.load_state_dict(ckpt["state_dict"])
+    model.class_scale = ckpt.get("class_scale", [1.0] * len(SENTIMENT_LABELS))
     model.eval()
     return model
 
@@ -242,25 +253,33 @@ def main() -> None:
     parser.add_argument("--subset", type=int, default=None,
                         help="use only N training rows (fast development run)")
     parser.add_argument("--epochs", type=int, default=5)
+    parser.add_argument("--evaluate-only", action="store_true",
+                        help="skip training: load the saved model and evaluate it again")
+    parser.add_argument("--neutral-scale", type=float, default=NEUTRAL_SCALE,
+                        help="factor for the neutral probability (1 = no change)")
     args = parser.parse_args()
 
     seed = load_config()["split"]["random_seed"]
     set_seed(seed)
 
-    train_df = pd.read_csv(path("processed_dir") / "train.csv")
-    test_df = pd.read_csv(path("processed_dir") / "test.csv")
-    if args.subset:
-        train_df, _ = train_test_split(train_df, train_size=args.subset, random_state=seed,
-                                       stratify=train_df[LABEL_COL])
-
-    model = train(train_df, epochs=args.epochs, seed=seed)
-
     # A subset run is tagged so it never overwrites the real baseline's files.
     name = "bilstm" if not args.subset else f"bilstm_subset{args.subset}"
     out = path("models_dir")
+    test_df = pd.read_csv(path("processed_dir") / "test.csv")
+
+    if args.evaluate_only:
+        model = load(out / f"sentiment_{name}.pt")
+    else:
+        train_df = pd.read_csv(path("processed_dir") / "train.csv")
+        if args.subset:
+            train_df, _ = train_test_split(train_df, train_size=args.subset, random_state=seed,
+                                           stratify=train_df[LABEL_COL])
+        model = train(train_df, epochs=args.epochs, seed=seed)
+
+    model.class_scale[LABEL2ID["neutral"]] = args.neutral_scale
     out.mkdir(parents=True, exist_ok=True)
     save(model, out / f"sentiment_{name}.pt")  # save first: training is the slow part
-    print(f"saved {out / f'sentiment_{name}.pt'}")
+    print(f"saved {out / f'sentiment_{name}.pt'} (neutral scale {args.neutral_scale})")
 
     from mi.common.evaluation import evaluate
 
