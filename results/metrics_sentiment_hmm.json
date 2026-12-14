@@ -1,0 +1,62 @@
+{
+  "module": "sentiment",
+  "model": "hmm",
+  "n_test": 29335,
+  "accuracy": 0.7834668484745185,
+  "macro_f1": 0.6387806826520724,
+  "per_class": {
+    "negative": {
+      "precision": 0.747381392483056,
+      "recall": 0.7663634066211776,
+      "f1-score": 0.7567533844906108,
+      "support": 7914.0
+    },
+    "neutral": {
+      "precision": 0.25285972305839854,
+      "recall": 0.32394909371384495,
+      "f1-score": 0.28402366863905326,
+      "support": 2593.0
+    },
+    "positive": {
+      "precision": 0.898312660632473,
+      "recall": 0.8539409390269811,
+      "f1-score": 0.8755649948265534,
+      "support": 18828.0
+    },
+    "accuracy": 0.7834668484745185,
+    "macro avg": {
+      "precision": 0.6328512587246425,
+      "recall": 0.6480844797873346,
+      "f1-score": 0.6387806826520724,
+      "support": 29335.0
+    },
+    "weighted avg": {
+      "precision": 0.8005410729977682,
+      "recall": 0.7834668484745185,
+      "f1-score": 0.7912240456872032,
+      "support": 29335.0
+    }
+  },
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "confusion_matrix": [
+    [
+      6065,
+      924,
+      925
+    ],
+    [
+      858,
+      840,
+      895
+    ],
+    [
+      1192,
+      1558,
+      16078
+    ]
+  ]
+}

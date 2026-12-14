@@ -40,7 +40,7 @@ def test_predict_shapes_untrained():
     labels, conf = lstm.predict(model, ["great phone", "terrible", "a much longer review text here"])
     assert len(labels) == len(conf) == 3
     assert set(labels) <= set(SENTIMENT_LABELS)
-    assert all(1 / 3 - 1e-6 <= c <= 1 for c in conf)  # max of 3 probabilities
+    assert all(0.333 <= c <= 1 for c in conf)  # max of 3 probabilities, rounded to 4 digits
 
 
 def test_neutral_scale_lowers_neutral_and_is_saved(tmp_path):
