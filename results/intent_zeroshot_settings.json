@@ -1,0 +1,12 @@
+{
+  "model": "facebook/bart-large-mnli",
+  "version": 2,
+  "template": "The customer is writing {}.",
+  "threshold": 0.5,
+  "rare_threshold": 0.0,
+  "multi_label": true,
+  "dev_macro_f1": 0.5196480938416422,
+  "dev_accuracy": 0.8,
+  "n_dev": 50,
+  "n_test": 200
+}

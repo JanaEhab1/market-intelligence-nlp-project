@@ -31,7 +31,8 @@ from mi.intent import classify as zs  # noqa: E402
 
 
 def fake_pipe(texts, candidate_labels, hypothesis_template, multi_label, batch_size):
-    """Stands in for the HF pipeline: 'bad' -> complaint, 'love' -> praise, else all equal."""
+    """Stands in for the HF pipeline: 'bad' -> complaint, 'love' -> praise, else all equal.
+    multi_label=False: the scores sum to 1 (softmax); True: each intent scored on its own."""
     out = []
     for text in texts:
         complaint, praise = zs.DESCRIPTIONS["complaint"], zs.DESCRIPTIONS["praise"]
@@ -41,7 +42,10 @@ def fake_pipe(texts, candidate_labels, hypothesis_template, multi_label, batch_s
             scores = {praise: 0.8}
         else:
             scores = {}
-        rest = (1 - sum(scores.values())) / (len(candidate_labels) - len(scores))
+        if multi_label:
+            rest = 0.1
+        else:
+            rest = (1 - sum(scores.values())) / (len(candidate_labels) - len(scores))
         scores = {c: scores.get(c, rest) for c in candidate_labels}
         ranked = sorted(scores, key=scores.get, reverse=True)
         out.append({"sequence": text, "labels": ranked, "scores": [scores[c] for c in ranked]})
@@ -73,6 +77,33 @@ def test_tune_picks_a_known_setting():
     # perfect on the 3 labels present; suggestion/comparison are absent -> F1 0 -> 3/5
     assert abs(best["macro_f1"] - 0.6) < 1e-9
     assert best["threshold"] > 0  # threshold 0 can never predict "other"
+
+
+def test_rare_threshold_keeps_dominant_intent():
+    scores = [{"complaint": 0.6, "praise": 0.1, "suggestion": 0.2, "comparison": 0.85}]
+    assert zs.decide(scores, threshold=0.5, rare_threshold=0.9)[0] == ["complaint"]
+    assert zs.decide(scores, threshold=0.5, rare_threshold=0.8)[0] == ["comparison"]
+
+
+def test_rare_threshold_can_lead_to_other():
+    # the only strong intent is rare but under its bar; the rest is under the "other" bar
+    scores = [{"complaint": 0.2, "praise": 0.1, "suggestion": 0.7, "comparison": 0.1}]
+    assert zs.decide(scores, threshold=0.5, rare_threshold=0.9)[0] == ["other"]
+
+
+def test_tune_returns_a_grid_setting():
+    dev = pd.DataFrame({"review_text": ["bad", "love", "gift"], "intent": ["complaint", "praise", "other"]})
+    best = zs.tune(dev, pipe=fake_pipe)
+    assert best["rare_threshold"] in zs.RARE_THRESHOLDS
+    assert 0 <= best["accuracy"] <= 1
+
+
+def test_v1_settings_file_is_read_as_v1(tmp_path, monkeypatch):
+    file = tmp_path / "intent_zeroshot_settings.json"
+    file.write_text('{"template": "This review is {}.", "threshold": 0.0}', encoding="utf-8")
+    monkeypatch.setattr(zs, "settings_file", lambda: file)
+    settings = zs.load_settings()
+    assert settings["multi_label"] is False and settings["rare_threshold"] == 0.0
 
 
 def test_dev_test_split_sizes():
