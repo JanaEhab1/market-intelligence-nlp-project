@@ -1,0 +1,96 @@
+{
+  "module": "intent",
+  "model": "zeroshot",
+  "n_test": 200,
+  "accuracy": 0.71,
+  "macro_f1": 0.40150776308223113,
+  "per_class": {
+    "complaint": {
+      "precision": 0.9770114942528736,
+      "recall": 0.6296296296296297,
+      "f1-score": 0.7657657657657657,
+      "support": 135.0
+    },
+    "praise": {
+      "precision": 0.6022727272727273,
+      "recall": 1.0,
+      "f1-score": 0.75177304964539,
+      "support": 53.0
+    },
+    "suggestion": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "comparison": {
+      "precision": 0.14285714285714285,
+      "recall": 1.0,
+      "f1-score": 0.25,
+      "support": 1.0
+    },
+    "other": {
+      "precision": 0.2,
+      "recall": 0.3,
+      "f1-score": 0.24,
+      "support": 10.0
+    },
+    "accuracy": 0.71,
+    "macro avg": {
+      "precision": 0.38442827287654874,
+      "recall": 0.585925925925926,
+      "f1-score": 0.40150776308223113,
+      "support": 200.0
+    },
+    "weighted avg": {
+      "precision": 0.8297993170622481,
+      "recall": 0.71,
+      "f1-score": 0.7293617500479201,
+      "support": 200.0
+    }
+  },
+  "labels": [
+    "complaint",
+    "praise",
+    "suggestion",
+    "comparison",
+    "other"
+  ],
+  "confusion_matrix": [
+    [
+      85,
+      30,
+      3,
+      5,
+      12
+    ],
+    [
+      0,
+      53,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      2,
+      4,
+      0,
+      1,
+      3
+    ]
+  ]
+}
