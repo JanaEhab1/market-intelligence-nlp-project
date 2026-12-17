@@ -1,0 +1,162 @@
+{
+  "module": "topics",
+  "model": "bertopic",
+  "n_test": 200,
+  "accuracy": 0.455,
+  "macro_f1": 0.44450807282358046,
+  "per_class": {
+    "battery": {
+      "precision": 0.5,
+      "recall": 0.625,
+      "f1-score": 0.5555555555555556,
+      "support": 16.0
+    },
+    "camera": {
+      "precision": 0.5,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.5714285714285714,
+      "support": 6.0
+    },
+    "screen": {
+      "precision": 0.4,
+      "recall": 0.2,
+      "f1-score": 0.26666666666666666,
+      "support": 10.0
+    },
+    "price": {
+      "precision": 0.21428571428571427,
+      "recall": 0.5,
+      "f1-score": 0.3,
+      "support": 6.0
+    },
+    "performance": {
+      "precision": 0.5,
+      "recall": 0.3448275862068966,
+      "f1-score": 0.40816326530612246,
+      "support": 29.0
+    },
+    "delivery_seller": {
+      "precision": 0.75,
+      "recall": 0.5357142857142857,
+      "f1-score": 0.625,
+      "support": 28.0
+    },
+    "durability": {
+      "precision": 0.2692307692307692,
+      "recall": 0.5185185185185185,
+      "f1-score": 0.35443037974683544,
+      "support": 27.0
+    },
+    "other": {
+      "precision": 0.5409836065573771,
+      "recall": 0.4230769230769231,
+      "f1-score": 0.4748201438848921,
+      "support": 78.0
+    },
+    "accuracy": 0.455,
+    "macro avg": {
+      "precision": 0.4593125112592326,
+      "recall": 0.47672549752291127,
+      "f1-score": 0.44450807282358046,
+      "support": 200.0
+    },
+    "weighted avg": {
+      "precision": 0.5062583318321023,
+      "recall": 0.455,
+      "f1-score": 0.4636322657709534,
+      "support": 200.0
+    }
+  },
+  "labels": [
+    "battery",
+    "camera",
+    "screen",
+    "price",
+    "performance",
+    "delivery_seller",
+    "durability",
+    "other"
+  ],
+  "confusion_matrix": [
+    [
+      10,
+      0,
+      0,
+      1,
+      0,
+      0,
+      3,
+      2
+    ],
+    [
+      0,
+      4,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      4,
+      3
+    ],
+    [
+      0,
+      1,
+      0,
+      3,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      2,
+      0,
+      1,
+      1,
+      10,
+      1,
+      4,
+      10
+    ],
+    [
+      1,
+      1,
+      0,
+      1,
+      1,
+      15,
+      6,
+      3
+    ],
+    [
+      4,
+      0,
+      0,
+      1,
+      0,
+      1,
+      14,
+      7
+    ],
+    [
+      3,
+      2,
+      2,
+      6,
+      8,
+      3,
+      21,
+      33
+    ]
+  ]
+}
