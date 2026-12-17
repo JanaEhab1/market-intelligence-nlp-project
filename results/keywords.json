@@ -1,0 +1,2774 @@
+{
+  "ASUS": {
+    "positive": [
+      [
+        "performance great",
+        0.2343
+      ],
+      [
+        "value market",
+        0.0997
+      ],
+      [
+        "built apps",
+        0.1117
+      ],
+      [
+        "pleasant",
+        0.1649
+      ],
+      [
+        "good affordable",
+        0.2112
+      ],
+      [
+        "advantage",
+        0.1456
+      ],
+      [
+        "great wish",
+        0.1248
+      ],
+      [
+        "lightweight",
+        0.1711
+      ],
+      [
+        "looks pretty",
+        0.1319
+      ],
+      [
+        "love camera",
+        0.1269
+      ],
+      [
+        "storage space",
+        0.0885
+      ],
+      [
+        "popular",
+        0.1359
+      ],
+      [
+        "greatest",
+        0.1458
+      ],
+      [
+        "great size",
+        0.1556
+      ],
+      [
+        "comparing note",
+        0.1019
+      ]
+    ],
+    "negative": [
+      [
+        "stopped charging",
+        0.2326
+      ],
+      [
+        "black screen",
+        0.227
+      ],
+      [
+        "months problems",
+        0.1687
+      ],
+      [
+        "rma process",
+        0.0687
+      ],
+      [
+        "camera failed",
+        0.1993
+      ],
+      [
+        "reset fix",
+        0.2019
+      ],
+      [
+        "make calls",
+        0.0643
+      ],
+      [
+        "return refund",
+        0.1251
+      ],
+      [
+        "microphone stopped",
+        0.1976
+      ],
+      [
+        "impossible",
+        0.084
+      ],
+      [
+        "started flickering",
+        0.1774
+      ],
+      [
+        "contacted support",
+        0.1542
+      ],
+      [
+        "stopped working",
+        0.2322
+      ],
+      [
+        "bad battery",
+        0.1838
+      ],
+      [
+        "serial number",
+        0.0412
+      ]
+    ]
+  },
+  "Alcatel": {
+    "positive": [
+      [
+        "great budget",
+        0.2127
+      ],
+      [
+        "photos music",
+        0.0647
+      ],
+      [
+        "user interface",
+        0.0956
+      ],
+      [
+        "slightly better",
+        0.1107
+      ],
+      [
+        "best sound",
+        0.1612
+      ],
+      [
+        "benchmarks",
+        0.1263
+      ],
+      [
+        "comfortable",
+        0.1496
+      ],
+      [
+        "expandable storage",
+        0.0616
+      ],
+      [
+        "nice jbl",
+        0.1103
+      ],
+      [
+        "love excellent",
+        0.1275
+      ],
+      [
+        "drawbacks",
+        0.1051
+      ],
+      [
+        "surprisingly light",
+        0.1311
+      ],
+      [
+        "high end",
+        0.1211
+      ],
+      [
+        "nice camera",
+        0.1513
+      ],
+      [
+        "say pleasantly",
+        0.0866
+      ]
+    ],
+    "negative": [
+      [
+        "stopped working",
+        0.1971
+      ],
+      [
+        "screen cracked",
+        0.1847
+      ],
+      [
+        "make calls",
+        0.0581
+      ],
+      [
+        "return period",
+        0.0763
+      ],
+      [
+        "factory reset",
+        0.161
+      ],
+      [
+        "bug",
+        0.1477
+      ],
+      [
+        "hold charge",
+        0.0839
+      ],
+      [
+        "black screen",
+        0.1862
+      ],
+      [
+        "freezing",
+        0.0867
+      ],
+      [
+        "july 2015",
+        0.0281
+      ],
+      [
+        "android lollipop",
+        0.0532
+      ],
+      [
+        "french spanish",
+        0.0156
+      ],
+      [
+        "situation",
+        0.0655
+      ],
+      [
+        "warranty",
+        0.0818
+      ],
+      [
+        "crashing",
+        0.144
+      ]
+    ]
+  },
+  "Apple": {
+    "positive": [
+      [
+        "great brand",
+        0.2613
+      ],
+      [
+        "happy",
+        0.1687
+      ],
+      [
+        "decent",
+        0.1964
+      ],
+      [
+        "great looks",
+        0.2238
+      ],
+      [
+        "wonderfully",
+        0.1956
+      ],
+      [
+        "fast delivery",
+        0.1304
+      ],
+      [
+        "received good",
+        0.1797
+      ],
+      [
+        "recomend",
+        0.1724
+      ],
+      [
+        "husband loves",
+        0.1347
+      ],
+      [
+        "price great",
+        0.2327
+      ],
+      [
+        "new great",
+        0.1411
+      ],
+      [
+        "love great",
+        0.2089
+      ],
+      [
+        "noticeable",
+        0.1422
+      ],
+      [
+        "description",
+        0.1001
+      ],
+      [
+        "great shape",
+        0.2207
+      ]
+    ],
+    "negative": [
+      [
+        "locked verizon",
+        0.1951
+      ],
+      [
+        "battery die",
+        0.1591
+      ],
+      [
+        "unable",
+        0.1839
+      ],
+      [
+        "broken screen",
+        0.1723
+      ],
+      [
+        "make calls",
+        0.0948
+      ],
+      [
+        "return refund",
+        0.0853
+      ],
+      [
+        "activate sprint",
+        0.1677
+      ],
+      [
+        "volume button",
+        0.0521
+      ],
+      [
+        "iphone work",
+        0.1149
+      ],
+      [
+        "serial number",
+        0.069
+      ],
+      [
+        "cheated",
+        0.0673
+      ],
+      [
+        "resetting",
+        0.1487
+      ],
+      [
+        "unable activate",
+        0.1865
+      ],
+      [
+        "different sim",
+        0.1293
+      ],
+      [
+        "specifically",
+        0.035
+      ]
+    ]
+  },
+  "BLU": {
+    "positive": [
+      [
+        "performance great",
+        0.1783
+      ],
+      [
+        "wife loves",
+        0.0844
+      ],
+      [
+        "pure xl",
+        0.0914
+      ],
+      [
+        "awsome",
+        0.1203
+      ],
+      [
+        "value money",
+        0.0794
+      ],
+      [
+        "stock launcher",
+        0.0424
+      ],
+      [
+        "pleasantly surprised",
+        0.0945
+      ],
+      [
+        "recommend looking",
+        0.1003
+      ],
+      [
+        "amazing price",
+        0.1433
+      ],
+      [
+        "comfortable",
+        0.1278
+      ],
+      [
+        "takes nice",
+        0.1114
+      ],
+      [
+        "great small",
+        0.144
+      ],
+      [
+        "user interface",
+        0.0762
+      ],
+      [
+        "great features",
+        0.1556
+      ],
+      [
+        "high end",
+        0.1104
+      ]
+    ],
+    "negative": [
+      [
+        "stopped working",
+        0.2085
+      ],
+      [
+        "battery drains",
+        0.1135
+      ],
+      [
+        "apn settings",
+        0.0379
+      ],
+      [
+        "return period",
+        0.0872
+      ],
+      [
+        "dropped calls",
+        0.1154
+      ],
+      [
+        "impossible",
+        0.1014
+      ],
+      [
+        "screen freezes",
+        0.1517
+      ],
+      [
+        "bug",
+        0.1443
+      ],
+      [
+        "volume low",
+        0.1019
+      ],
+      [
+        "factory reset",
+        0.1379
+      ],
+      [
+        "weeks started",
+        0.0841
+      ],
+      [
+        "water damage",
+        0.0801
+      ],
+      [
+        "hold charge",
+        0.099
+      ],
+      [
+        "overheating",
+        0.1011
+      ],
+      [
+        "disconnects",
+        0.1397
+      ]
+    ]
+  },
+  "BlackBerry": {
+    "positive": [
+      [
+        "quality great",
+        0.2054
+      ],
+      [
+        "navigating",
+        0.0637
+      ],
+      [
+        "versatile",
+        0.1469
+      ],
+      [
+        "love keyboard",
+        0.1478
+      ],
+      [
+        "recommend 100",
+        0.1399
+      ],
+      [
+        "slight",
+        0.1154
+      ],
+      [
+        "pros",
+        0.1307
+      ],
+      [
+        "running apps",
+        0.0486
+      ],
+      [
+        "glad",
+        0.1333
+      ],
+      [
+        "affordable",
+        0.132
+      ],
+      [
+        "performance",
+        0.1583
+      ],
+      [
+        "pleasant",
+        0.1558
+      ],
+      [
+        "recomend",
+        0.1493
+      ],
+      [
+        "far best",
+        0.146
+      ],
+      [
+        "great features",
+        0.1799
+      ]
+    ],
+    "negative": [
+      [
+        "stopped working",
+        0.1596
+      ],
+      [
+        "locked verizon",
+        0.1483
+      ],
+      [
+        "refund money",
+        0.1232
+      ],
+      [
+        "turn battery",
+        0.1068
+      ],
+      [
+        "warranty black",
+        0.1036
+      ],
+      [
+        "impossible",
+        0.1045
+      ],
+      [
+        "water damage",
+        0.0574
+      ],
+      [
+        "change language",
+        0.0426
+      ],
+      [
+        "activation required",
+        0.0893
+      ],
+      [
+        "wasnt",
+        0.0612
+      ],
+      [
+        "contacted seller",
+        0.108
+      ],
+      [
+        "microsd slot",
+        0.0343
+      ],
+      [
+        "make calls",
+        0.0606
+      ],
+      [
+        "feel cheated",
+        0.0432
+      ],
+      [
+        "buggy",
+        0.0664
+      ]
+    ]
+  },
+  "CNPGD": {
+    "positive": [
+      [
+        "pretty amazing",
+        0.1653
+      ],
+      [
+        "inexpensive",
+        0.0727
+      ],
+      [
+        "make receive",
+        0.0212
+      ],
+      [
+        "comfortable",
+        0.094
+      ],
+      [
+        "watch looks",
+        0.0689
+      ],
+      [
+        "great money",
+        0.1514
+      ],
+      [
+        "great starter",
+        0.1498
+      ],
+      [
+        "qr",
+        0.0355
+      ],
+      [
+        "recommend friends",
+        0.053
+      ],
+      [
+        "performs",
+        0.0569
+      ],
+      [
+        "compliments",
+        0.0754
+      ],
+      [
+        "texts",
+        0.018
+      ],
+      [
+        "lot features",
+        0.0582
+      ],
+      [
+        "yes",
+        0.0417
+      ],
+      [
+        "enjoy",
+        0.0703
+      ]
+    ],
+    "negative": [
+      [
+        "unable",
+        0.2132
+      ],
+      [
+        "band broke",
+        0.1376
+      ],
+      [
+        "refund",
+        0.1144
+      ],
+      [
+        "sucks",
+        0.1304
+      ],
+      [
+        "bluetooth connection",
+        0.0646
+      ],
+      [
+        "sims card",
+        0.0707
+      ],
+      [
+        "stop working",
+        0.1485
+      ],
+      [
+        "reset",
+        0.1656
+      ],
+      [
+        "disconnects",
+        0.1395
+      ],
+      [
+        "china",
+        0.031
+      ],
+      [
+        "text messages",
+        0.0382
+      ],
+      [
+        "non existent",
+        0.0758
+      ],
+      [
+        "download app",
+        0.0706
+      ],
+      [
+        "different brand",
+        0.0285
+      ],
+      [
+        "usb",
+        0.0653
+      ]
+    ]
+  },
+  "Casio": {
+    "positive": [
+      [
+        "great condition",
+        0.1268
+      ],
+      [
+        "assistant",
+        0.0266
+      ],
+      [
+        "concrete",
+        0.0512
+      ],
+      [
+        "glad",
+        0.0695
+      ],
+      [
+        "husband loves",
+        0.0864
+      ],
+      [
+        "rugged",
+        0.0948
+      ],
+      [
+        "arrived quickly",
+        0.0578
+      ],
+      [
+        "pretty good",
+        0.1063
+      ],
+      [
+        "page plus",
+        0.0161
+      ],
+      [
+        "highly recommend",
+        0.0841
+      ],
+      [
+        "description",
+        0.0688
+      ],
+      [
+        "data plan",
+        0.0186
+      ],
+      [
+        "birthday gift",
+        0.0587
+      ],
+      [
+        "going",
+        0.0587
+      ],
+      [
+        "standard",
+        0.0287
+      ]
+    ],
+    "negative": [
+      [
+        "stopped working",
+        0.1554
+      ],
+      [
+        "speaker mode",
+        0.0983
+      ],
+      [
+        "charging port",
+        0.07
+      ],
+      [
+        "verizon activate",
+        0.0582
+      ],
+      [
+        "wait",
+        0.0435
+      ],
+      [
+        "refund",
+        0.1043
+      ],
+      [
+        "battery hold",
+        0.0722
+      ],
+      [
+        "zone boulder",
+        0.0124
+      ],
+      [
+        "past",
+        0.0502
+      ],
+      [
+        "piece crap",
+        0.0216
+      ],
+      [
+        "defective",
+        0.1106
+      ],
+      [
+        "quit",
+        0.0595
+      ],
+      [
+        "connect",
+        0.0461
+      ],
+      [
+        "help",
+        0.0763
+      ],
+      [
+        "ringtones",
+        0.0305
+      ]
+    ]
+  },
+  "HTC": {
+    "positive": [
+      [
+        "good performance",
+        0.185
+      ],
+      [
+        "recommend friends",
+        0.0649
+      ],
+      [
+        "sense ui",
+        0.0796
+      ],
+      [
+        "daughter loves",
+        0.0808
+      ],
+      [
+        "best market",
+        0.1128
+      ],
+      [
+        "happy",
+        0.1017
+      ],
+      [
+        "dual core",
+        0.0788
+      ],
+      [
+        "awesome price",
+        0.1255
+      ],
+      [
+        "features great",
+        0.1611
+      ],
+      [
+        "bulky",
+        0.0937
+      ],
+      [
+        "ultrapixel camera",
+        0.0329
+      ],
+      [
+        "integration",
+        0.0134
+      ],
+      [
+        "greatest",
+        0.1098
+      ],
+      [
+        "build quality",
+        0.1287
+      ],
+      [
+        "awesome speakers",
+        0.1374
+      ]
+    ],
+    "negative": [
+      [
+        "stopped charging",
+        0.2075
+      ],
+      [
+        "insert sim",
+        0.0774
+      ],
+      [
+        "unable",
+        0.1854
+      ],
+      [
+        "cracked screen",
+        0.147
+      ],
+      [
+        "return policy",
+        0.0557
+      ],
+      [
+        "reboot loop",
+        0.1235
+      ],
+      [
+        "exactly",
+        0.0129
+      ],
+      [
+        "warranty expired",
+        0.1254
+      ],
+      [
+        "factory reset",
+        0.15
+      ],
+      [
+        "started freezing",
+        0.146
+      ],
+      [
+        "cheated",
+        0.07
+      ],
+      [
+        "lost money",
+        0.1319
+      ],
+      [
+        "water damage",
+        0.0657
+      ],
+      [
+        "apn settings",
+        0.032
+      ],
+      [
+        "problem battery",
+        0.1665
+      ]
+    ]
+  },
+  "Huawei": {
+    "positive": [
+      [
+        "excellent performance",
+        0.2229
+      ],
+      [
+        "preference",
+        0.1189
+      ],
+      [
+        "best battery",
+        0.1433
+      ],
+      [
+        "pleasant",
+        0.16
+      ],
+      [
+        "pros cons",
+        0.1547
+      ],
+      [
+        "useful features",
+        0.1378
+      ],
+      [
+        "large display",
+        0.0887
+      ],
+      [
+        "love camera",
+        0.1405
+      ],
+      [
+        "average",
+        0.0818
+      ],
+      [
+        "considering price",
+        0.1434
+      ],
+      [
+        "best thing",
+        0.1014
+      ],
+      [
+        "bulky",
+        0.1197
+      ],
+      [
+        "great phablet",
+        0.1286
+      ],
+      [
+        "great choice",
+        0.1674
+      ],
+      [
+        "quality notch",
+        0.1141
+      ]
+    ],
+    "negative": [
+      [
+        "stopped working",
+        0.1786
+      ],
+      [
+        "apps chinese",
+        0.1031
+      ],
+      [
+        "4g lte",
+        0.0754
+      ],
+      [
+        "wrong",
+        0.0568
+      ],
+      [
+        "unlock",
+        0.0819
+      ],
+      [
+        "refund",
+        0.121
+      ],
+      [
+        "software problem",
+        0.1307
+      ],
+      [
+        "resolved",
+        0.092
+      ],
+      [
+        "y300 0100",
+        0.052
+      ],
+      [
+        "multiple times",
+        0.0797
+      ],
+      [
+        "reset",
+        0.1661
+      ],
+      [
+        "update android",
+        0.0803
+      ],
+      [
+        "error",
+        0.1644
+      ],
+      [
+        "kit kat",
+        0.0142
+      ],
+      [
+        "spanish language",
+        0.062
+      ]
+    ]
+  },
+  "Kyocera": {
+    "positive": [
+      [
+        "durable",
+        0.1192
+      ],
+      [
+        "great gift",
+        0.1113
+      ],
+      [
+        "easy set",
+        0.0535
+      ],
+      [
+        "interface",
+        0.0335
+      ],
+      [
+        "audio quality",
+        0.0678
+      ],
+      [
+        "hydro",
+        0.051
+      ],
+      [
+        "senior",
+        0.0474
+      ],
+      [
+        "new android",
+        0.037
+      ],
+      [
+        "fast shipping",
+        0.0417
+      ],
+      [
+        "torque",
+        0.0178
+      ],
+      [
+        "texts",
+        0.0384
+      ],
+      [
+        "honestly",
+        0.0389
+      ],
+      [
+        "features",
+        0.0598
+      ],
+      [
+        "suggest",
+        0.029
+      ],
+      [
+        "liked",
+        0.0526
+      ]
+    ],
+    "negative": [
+      [
+        "stopped working",
+        0.1895
+      ],
+      [
+        "wait",
+        0.0587
+      ],
+      [
+        "drops calls",
+        0.0787
+      ],
+      [
+        "freezing",
+        0.1373
+      ],
+      [
+        "refund",
+        0.0974
+      ],
+      [
+        "reset",
+        0.1762
+      ],
+      [
+        "worse",
+        0.0801
+      ],
+      [
+        "battery life",
+        0.0399
+      ],
+      [
+        "problem",
+        0.1236
+      ],
+      [
+        "stay charged",
+        0.0637
+      ],
+      [
+        "bother",
+        0.0618
+      ],
+      [
+        "sprint",
+        0.0319
+      ],
+      [
+        "turn",
+        0.0498
+      ],
+      [
+        "dead",
+        0.0885
+      ],
+      [
+        "weeks",
+        0.0453
+      ]
+    ]
+  },
+  "LG": {
+    "positive": [
+      [
+        "quality great",
+        0.1771
+      ],
+      [
+        "data package",
+        0.0407
+      ],
+      [
+        "advantage",
+        0.1148
+      ],
+      [
+        "love keyboard",
+        0.1324
+      ],
+      [
+        "recommend getting",
+        0.1307
+      ],
+      [
+        "noticeable",
+        0.1141
+      ],
+      [
+        "honestly",
+        0.065
+      ],
+      [
+        "easy navigate",
+        0.0876
+      ],
+      [
+        "fast delivery",
+        0.0848
+      ],
+      [
+        "great way",
+        0.0899
+      ],
+      [
+        "lightweight",
+        0.1265
+      ],
+      [
+        "features good",
+        0.1544
+      ],
+      [
+        "best money",
+        0.1331
+      ],
+      [
+        "happy",
+        0.1062
+      ],
+      [
+        "practical",
+        0.1144
+      ]
+    ],
+    "negative": [
+      [
+        "stopped working",
+        0.1913
+      ],
+      [
+        "verizon activate",
+        0.0887
+      ],
+      [
+        "battery drains",
+        0.0842
+      ],
+      [
+        "hardware defect",
+        0.1642
+      ],
+      [
+        "return refund",
+        0.1059
+      ],
+      [
+        "impossible",
+        0.1105
+      ],
+      [
+        "bootloop problem",
+        0.1078
+      ],
+      [
+        "error message",
+        0.1613
+      ],
+      [
+        "factory reset",
+        0.1398
+      ],
+      [
+        "screen freezes",
+        0.137
+      ],
+      [
+        "hold charge",
+        0.1012
+      ],
+      [
+        "wasnt",
+        0.0623
+      ],
+      [
+        "weeks started",
+        0.0699
+      ],
+      [
+        "buggy",
+        0.0875
+      ],
+      [
+        "emailed",
+        0.0698
+      ]
+    ]
+  },
+  "Lenovo": {
+    "positive": [
+      [
+        "good quality",
+        0.2798
+      ],
+      [
+        "recommend 100",
+        0.1995
+      ],
+      [
+        "performance",
+        0.2051
+      ],
+      [
+        "excellent seller",
+        0.2466
+      ],
+      [
+        "expensive",
+        0.1692
+      ],
+      [
+        "amazing fast",
+        0.2059
+      ],
+      [
+        "happy",
+        0.167
+      ],
+      [
+        "highly",
+        0.1981
+      ],
+      [
+        "great camera",
+        0.2321
+      ],
+      [
+        "lightweight",
+        0.1795
+      ],
+      [
+        "highly recommended",
+        0.1787
+      ],
+      [
+        "good price",
+        0.2479
+      ],
+      [
+        "reviews",
+        0.1875
+      ],
+      [
+        "good battery",
+        0.212
+      ],
+      [
+        "decent",
+        0.2352
+      ]
+    ],
+    "negative": [
+      [
+        "sim works",
+        0.1778
+      ],
+      [
+        "reset",
+        0.1626
+      ],
+      [
+        "apps chinese",
+        0.1122
+      ],
+      [
+        "unable",
+        0.172
+      ],
+      [
+        "touch screen",
+        0.0444
+      ],
+      [
+        "detect",
+        0.0134
+      ],
+      [
+        "receive calls",
+        0.0789
+      ],
+      [
+        "4g lte",
+        0.0746
+      ],
+      [
+        "firmware",
+        0.0598
+      ],
+      [
+        "stopped working",
+        0.1679
+      ],
+      [
+        "country venezuela",
+        0.0141
+      ],
+      [
+        "upset",
+        0.0037
+      ],
+      [
+        "sucks",
+        0.0834
+      ],
+      [
+        "refund",
+        0.0705
+      ],
+      [
+        "solve",
+        0.0236
+      ]
+    ]
+  },
+  "Motorola": {
+    "positive": [
+      [
+        "quality great",
+        0.1608
+      ],
+      [
+        "expandable storage",
+        0.0693
+      ],
+      [
+        "best budget",
+        0.1603
+      ],
+      [
+        "user interface",
+        0.0934
+      ],
+      [
+        "practical",
+        0.1117
+      ],
+      [
+        "love moto",
+        0.0714
+      ],
+      [
+        "preference",
+        0.1189
+      ],
+      [
+        "lightweight",
+        0.1269
+      ],
+      [
+        "plus",
+        0.0721
+      ],
+      [
+        "easy setup",
+        0.1156
+      ],
+      [
+        "latest greatest",
+        0.0882
+      ],
+      [
+        "international travel",
+        0.0348
+      ],
+      [
+        "near",
+        0.0502
+      ],
+      [
+        "better reception",
+        0.0837
+      ],
+      [
+        "performance",
+        0.1315
+      ]
+    ],
+    "negative": [
+      [
+        "stopped working",
+        0.1875
+      ],
+      [
+        "activate verizon",
+        0.0816
+      ],
+      [
+        "charge turn",
+        0.08
+      ],
+      [
+        "refund money",
+        0.1064
+      ],
+      [
+        "impossible",
+        0.1127
+      ],
+      [
+        "dropped calls",
+        0.1124
+      ],
+      [
+        "defective battery",
+        0.1459
+      ],
+      [
+        "30 days",
+        0.0695
+      ],
+      [
+        "wasnt",
+        0.0768
+      ],
+      [
+        "water damage",
+        0.0575
+      ],
+      [
+        "screen black",
+        0.1486
+      ],
+      [
+        "received locked",
+        0.1125
+      ],
+      [
+        "factory reset",
+        0.1332
+      ],
+      [
+        "complain",
+        0.0794
+      ],
+      [
+        "freezes time",
+        0.1078
+      ]
+    ]
+  },
+  "Nokia": {
+    "positive": [
+      [
+        "good performance",
+        0.1665
+      ],
+      [
+        "app selection",
+        0.0925
+      ],
+      [
+        "love windows",
+        0.1212
+      ],
+      [
+        "recommend wants",
+        0.0932
+      ],
+      [
+        "pros cons",
+        0.1492
+      ],
+      [
+        "smart price",
+        0.057
+      ],
+      [
+        "built gps",
+        0.048
+      ],
+      [
+        "older",
+        0.0559
+      ],
+      [
+        "best camera",
+        0.1258
+      ],
+      [
+        "integrated",
+        0.0643
+      ],
+      [
+        "pleasantly",
+        0.1184
+      ],
+      [
+        "lot features",
+        0.0997
+      ],
+      [
+        "easy setup",
+        0.1088
+      ],
+      [
+        "sleek look",
+        0.1172
+      ],
+      [
+        "agree",
+        0.0783
+      ]
+    ],
+    "negative": [
+      [
+        "stopped working",
+        0.1847
+      ],
+      [
+        "unlock code",
+        0.1345
+      ],
+      [
+        "falsely",
+        0.0785
+      ],
+      [
+        "refund money",
+        0.1057
+      ],
+      [
+        "impossible",
+        0.116
+      ],
+      [
+        "remove battery",
+        0.0903
+      ],
+      [
+        "received defective",
+        0.1776
+      ],
+      [
+        "dropped calls",
+        0.1025
+      ],
+      [
+        "update firmware",
+        0.085
+      ],
+      [
+        "screen cracked",
+        0.1397
+      ],
+      [
+        "warranty expired",
+        0.1356
+      ],
+      [
+        "soft reset",
+        0.1149
+      ],
+      [
+        "bummer",
+        0.091
+      ],
+      [
+        "change language",
+        0.0557
+      ],
+      [
+        "refused",
+        0.118
+      ]
+    ]
+  },
+  "OtterBox": {
+    "positive": [
+      [
+        "great protects",
+        0.2227
+      ],
+      [
+        "delivery",
+        0.0838
+      ],
+      [
+        "awesome price",
+        0.181
+      ],
+      [
+        "pleased",
+        0.1479
+      ],
+      [
+        "highly recommend",
+        0.1393
+      ],
+      [
+        "box best",
+        0.127
+      ],
+      [
+        "cons",
+        0.0743
+      ],
+      [
+        "husband loves",
+        0.0919
+      ],
+      [
+        "great described",
+        0.1401
+      ],
+      [
+        "quality great",
+        0.1772
+      ],
+      [
+        "sensitivity",
+        0.0532
+      ],
+      [
+        "great love",
+        0.1604
+      ],
+      [
+        "comfortable",
+        0.1138
+      ],
+      [
+        "drivers license",
+        0.0227
+      ],
+      [
+        "offers great",
+        0.1699
+      ]
+    ],
+    "negative": [
+      [
+        "clip broke",
+        0.1928
+      ],
+      [
+        "iphone screen",
+        0.1032
+      ],
+      [
+        "wrong size",
+        0.1297
+      ],
+      [
+        "making difficult",
+        0.0744
+      ],
+      [
+        "sucks",
+        0.1141
+      ],
+      [
+        "unable",
+        0.1436
+      ],
+      [
+        "outer rubber",
+        0.045
+      ],
+      [
+        "power button",
+        0.0683
+      ],
+      [
+        "refund",
+        0.0822
+      ],
+      [
+        "fit galaxy",
+        0.0971
+      ],
+      [
+        "cracked screen",
+        0.1651
+      ],
+      [
+        "past",
+        0.0766
+      ],
+      [
+        "wrong case",
+        0.0991
+      ],
+      [
+        "plastic broke",
+        0.1363
+      ],
+      [
+        "maybe",
+        0.0598
+      ]
+    ]
+  },
+  "Pantech": {
+    "positive": [
+      [
+        "great features",
+        0.1282
+      ],
+      [
+        "lightweight",
+        0.1211
+      ],
+      [
+        "texting smart",
+        0.0869
+      ],
+      [
+        "data package",
+        0.0475
+      ],
+      [
+        "internet functions",
+        0.0571
+      ],
+      [
+        "family",
+        0.0403
+      ],
+      [
+        "price best",
+        0.1234
+      ],
+      [
+        "lot apps",
+        0.0601
+      ],
+      [
+        "easy navigate",
+        0.0875
+      ],
+      [
+        "pretty good",
+        0.0865
+      ],
+      [
+        "exactly needed",
+        0.0402
+      ],
+      [
+        "easy set",
+        0.082
+      ],
+      [
+        "screen size",
+        0.0234
+      ],
+      [
+        "dual core",
+        0.0739
+      ],
+      [
+        "alternative",
+        0.0657
+      ]
+    ],
+    "negative": [
+      [
+        "stopped working",
+        0.1969
+      ],
+      [
+        "unlock code",
+        0.0856
+      ],
+      [
+        "hold charge",
+        0.1328
+      ],
+      [
+        "impossible",
+        0.1069
+      ],
+      [
+        "water damage",
+        0.0672
+      ],
+      [
+        "freezes",
+        0.1051
+      ],
+      [
+        "sucks",
+        0.1089
+      ],
+      [
+        "won let",
+        0.0697
+      ],
+      [
+        "defective",
+        0.138
+      ],
+      [
+        "dropping calls",
+        0.0653
+      ],
+      [
+        "refund",
+        0.107
+      ],
+      [
+        "boot",
+        0.0856
+      ],
+      [
+        "restart",
+        0.17
+      ],
+      [
+        "advertise",
+        0.0041
+      ],
+      [
+        "sd card",
+        0.0091
+      ]
+    ]
+  },
+  "Posh Mobile": {
+    "positive": [
+      [
+        "quality great",
+        0.1306
+      ],
+      [
+        "advantage",
+        0.1055
+      ],
+      [
+        "wifi data",
+        0.0335
+      ],
+      [
+        "benchmark app",
+        0.0767
+      ],
+      [
+        "fraction price",
+        0.0109
+      ],
+      [
+        "books music",
+        0.026
+      ],
+      [
+        "display bright",
+        0.0261
+      ],
+      [
+        "expensive smart",
+        0.0879
+      ],
+      [
+        "27 898",
+        0.0395
+      ],
+      [
+        "slim",
+        0.0464
+      ],
+      [
+        "daughter loves",
+        0.0657
+      ],
+      [
+        "easy setup",
+        0.0851
+      ],
+      [
+        "case comes",
+        0.0331
+      ],
+      [
+        "dual core",
+        0.0663
+      ],
+      [
+        "near field",
+        0.0338
+      ]
+    ],
+    "negative": [
+      [
+        "stopped charging",
+        0.2115
+      ],
+      [
+        "worse",
+        0.0729
+      ],
+      [
+        "unable",
+        0.1684
+      ],
+      [
+        "screen cracked",
+        0.1222
+      ],
+      [
+        "return policy",
+        0.0573
+      ],
+      [
+        "make calls",
+        0.0624
+      ],
+      [
+        "month started",
+        0.0869
+      ],
+      [
+        "factory reset",
+        0.1321
+      ],
+      [
+        "increase volume",
+        0.0232
+      ],
+      [
+        "water damage",
+        0.0837
+      ],
+      [
+        "defect",
+        0.1146
+      ],
+      [
+        "gps work",
+        0.0505
+      ],
+      [
+        "freezes",
+        0.0885
+      ],
+      [
+        "battery gets",
+        0.1268
+      ],
+      [
+        "barely hear",
+        0.0815
+      ]
+    ]
+  },
+  "Samsung": {
+    "positive": [
+      [
+        "quite good",
+        0.1896
+      ],
+      [
+        "great features",
+        0.1885
+      ],
+      [
+        "husband loves",
+        0.1221
+      ],
+      [
+        "recommend friends",
+        0.081
+      ],
+      [
+        "lightweight",
+        0.1358
+      ],
+      [
+        "reasonable price",
+        0.1463
+      ],
+      [
+        "glad",
+        0.1388
+      ],
+      [
+        "best far",
+        0.1146
+      ],
+      [
+        "great size",
+        0.1702
+      ],
+      [
+        "completely satisfied",
+        0.1353
+      ],
+      [
+        "sound quality",
+        0.1083
+      ],
+      [
+        "researching",
+        0.0498
+      ],
+      [
+        "good camera",
+        0.1422
+      ],
+      [
+        "older",
+        0.0672
+      ],
+      [
+        "pros",
+        0.1258
+      ]
+    ],
+    "negative": [
+      [
+        "unable charge",
+        0.21
+      ],
+      [
+        "resetting",
+        0.1544
+      ],
+      [
+        "screen freezes",
+        0.1365
+      ],
+      [
+        "dropped calls",
+        0.1029
+      ],
+      [
+        "refused",
+        0.0949
+      ],
+      [
+        "international warranty",
+        0.0847
+      ],
+      [
+        "recognize sim",
+        0.0927
+      ],
+      [
+        "seal broken",
+        0.0807
+      ],
+      [
+        "error",
+        0.1478
+      ],
+      [
+        "pay return",
+        0.0667
+      ],
+      [
+        "stopped working",
+        0.1748
+      ],
+      [
+        "thought maybe",
+        0.0417
+      ],
+      [
+        "remove battery",
+        0.0953
+      ],
+      [
+        "impossible",
+        0.1054
+      ],
+      [
+        "contact seller",
+        0.0838
+      ]
+    ]
+  },
+  "Sony": {
+    "positive": [
+      [
+        "performance great",
+        0.2001
+      ],
+      [
+        "quite happy",
+        0.1438
+      ],
+      [
+        "small apps",
+        0.0742
+      ],
+      [
+        "best market",
+        0.1149
+      ],
+      [
+        "great size",
+        0.1653
+      ],
+      [
+        "traveling",
+        0.053
+      ],
+      [
+        "stylish",
+        0.1179
+      ],
+      [
+        "hands best",
+        0.1366
+      ],
+      [
+        "advantage",
+        0.1179
+      ],
+      [
+        "awesome camera",
+        0.1339
+      ],
+      [
+        "best compact",
+        0.1333
+      ],
+      [
+        "mediocre",
+        0.1038
+      ],
+      [
+        "compared galaxy",
+        0.0838
+      ],
+      [
+        "high end",
+        0.1184
+      ],
+      [
+        "great features",
+        0.161
+      ]
+    ],
+    "negative": [
+      [
+        "stopped working",
+        0.2092
+      ],
+      [
+        "overheating causes",
+        0.1363
+      ],
+      [
+        "problem microphone",
+        0.1801
+      ],
+      [
+        "contact water",
+        0.1198
+      ],
+      [
+        "screen crack",
+        0.1559
+      ],
+      [
+        "return policy",
+        0.0765
+      ],
+      [
+        "battery dies",
+        0.1784
+      ],
+      [
+        "hardware problem",
+        0.1844
+      ],
+      [
+        "unfortunate",
+        0.0711
+      ],
+      [
+        "wifi calling",
+        0.0836
+      ],
+      [
+        "replace warranty",
+        0.1617
+      ],
+      [
+        "received defective",
+        0.1806
+      ],
+      [
+        "factory reset",
+        0.156
+      ],
+      [
+        "black screen",
+        0.2028
+      ],
+      [
+        "months dropped",
+        0.094
+      ]
+    ]
+  },
+  "Star": {
+    "positive": [
+      [
+        "takes great",
+        0.0768
+      ],
+      [
+        "dual sim",
+        -0.0093
+      ],
+      [
+        "plastic",
+        0.0177
+      ],
+      [
+        "reading reviews",
+        0.0292
+      ],
+      [
+        "nice price",
+        0.0535
+      ],
+      [
+        "protocol ipv4apn",
+        0.0093
+      ],
+      [
+        "expensive smart",
+        0.0592
+      ],
+      [
+        "love size",
+        0.0414
+      ],
+      [
+        "honestly",
+        0.0279
+      ],
+      [
+        "cover comes",
+        0.0352
+      ],
+      [
+        "sound quality",
+        0.0325
+      ],
+      [
+        "ordered galaxy",
+        0.0218
+      ],
+      [
+        "exploring",
+        0.0393
+      ],
+      [
+        "410authentication type",
+        -0.0252
+      ],
+      [
+        "text data",
+        -0.0006
+      ]
+    ],
+    "negative": [
+      [
+        "stopped working",
+        0.1657
+      ],
+      [
+        "apn settings",
+        0.04
+      ],
+      [
+        "waste time",
+        0.0561
+      ],
+      [
+        "refund money",
+        0.0826
+      ],
+      [
+        "remove battery",
+        0.0641
+      ],
+      [
+        "receive calls",
+        0.0542
+      ],
+      [
+        "unfortunately",
+        0.0576
+      ],
+      [
+        "freeze",
+        0.0817
+      ],
+      [
+        "slow internet",
+        0.0727
+      ],
+      [
+        "sent",
+        0.0357
+      ],
+      [
+        "wasnt",
+        0.0509
+      ],
+      [
+        "piece junk",
+        0.0557
+      ],
+      [
+        "camera sucks",
+        0.0678
+      ],
+      [
+        "china",
+        0.033
+      ],
+      [
+        "gps work",
+        0.0601
+      ]
+    ]
+  },
+  "Verykool": {
+    "positive": [
+      [
+        "quality great",
+        0.1969
+      ],
+      [
+        "dual",
+        0.0693
+      ],
+      [
+        "affordable",
+        0.1337
+      ],
+      [
+        "daughter loves",
+        0.0703
+      ],
+      [
+        "ease",
+        0.0833
+      ],
+      [
+        "high end",
+        0.1214
+      ],
+      [
+        "cons",
+        0.0696
+      ],
+      [
+        "happy",
+        0.1045
+      ],
+      [
+        "light weight",
+        0.1194
+      ],
+      [
+        "performance",
+        0.1342
+      ],
+      [
+        "sleek",
+        0.1125
+      ],
+      [
+        "kit",
+        0.0633
+      ],
+      [
+        "user friendly",
+        0.1041
+      ],
+      [
+        "pretty",
+        0.1012
+      ],
+      [
+        "internationally",
+        0.0578
+      ]
+    ],
+    "negative": [
+      [
+        "bad battery",
+        0.2179
+      ],
+      [
+        "stop working",
+        0.17
+      ],
+      [
+        "emailed",
+        0.0878
+      ],
+      [
+        "impossible",
+        0.124
+      ],
+      [
+        "reset",
+        0.1631
+      ],
+      [
+        "sucks",
+        0.1007
+      ],
+      [
+        "calls",
+        0.0677
+      ],
+      [
+        "defective",
+        0.1362
+      ],
+      [
+        "weeks",
+        0.062
+      ],
+      [
+        "charging",
+        0.1175
+      ],
+      [
+        "dead",
+        0.0827
+      ],
+      [
+        "help",
+        0.0984
+      ],
+      [
+        "wifi",
+        0.0318
+      ],
+      [
+        "returns",
+        0.0311
+      ],
+      [
+        "freeze",
+        0.1027
+      ]
+    ]
+  },
+  "ZTE": {
+    "positive": [
+      [
+        "great camera",
+        0.1866
+      ],
+      [
+        "audio experience",
+        0.1346
+      ],
+      [
+        "benchmark",
+        0.1581
+      ],
+      [
+        "affordable",
+        0.1288
+      ],
+      [
+        "build quality",
+        0.1605
+      ],
+      [
+        "looking forward",
+        0.1002
+      ],
+      [
+        "expandable storage",
+        0.0675
+      ],
+      [
+        "axon best",
+        0.1161
+      ],
+      [
+        "takes decent",
+        0.151
+      ],
+      [
+        "features good",
+        0.1625
+      ],
+      [
+        "highly recommend",
+        0.1293
+      ],
+      [
+        "wife loves",
+        0.0706
+      ],
+      [
+        "superior",
+        0.0952
+      ],
+      [
+        "pros",
+        0.1262
+      ],
+      [
+        "noticeable",
+        0.127
+      ]
+    ],
+    "negative": [
+      [
+        "reset",
+        0.2022
+      ],
+      [
+        "unlock code",
+        0.1729
+      ],
+      [
+        "make calls",
+        0.0735
+      ],
+      [
+        "sucks",
+        0.1164
+      ],
+      [
+        "carrier sim",
+        0.1204
+      ],
+      [
+        "stopped working",
+        0.1896
+      ],
+      [
+        "false advertising",
+        0.054
+      ],
+      [
+        "power button",
+        0.0744
+      ],
+      [
+        "refund",
+        0.1125
+      ],
+      [
+        "message",
+        0.096
+      ],
+      [
+        "yesterday",
+        0.0525
+      ],
+      [
+        "freezing",
+        0.0827
+      ],
+      [
+        "defective",
+        0.1227
+      ],
+      [
+        "activate",
+        0.1199
+      ],
+      [
+        "shut",
+        0.0556
+      ]
+    ]
+  }
+}

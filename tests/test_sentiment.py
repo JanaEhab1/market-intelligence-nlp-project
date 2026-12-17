@@ -40,7 +40,17 @@ def test_predict_shapes_untrained():
     labels, conf = lstm.predict(model, ["great phone", "terrible", "a much longer review text here"])
     assert len(labels) == len(conf) == 3
     assert set(labels) <= set(SENTIMENT_LABELS)
-    assert all(1 / 3 - 1e-6 <= c <= 1 for c in conf)  # max of 3 probabilities
+    assert all(0.333 <= c <= 1 for c in conf)  # max of 3 probabilities, rounded to 4 digits
+
+
+def test_neutral_scale_lowers_neutral_and_is_saved(tmp_path):
+    model = lstm.BiLSTMClassifier(lstm.build_vocab(TEXTS, min_freq=1), embed_dim=8, hidden_dim=8)
+    model.class_scale[lstm.LABEL2ID["neutral"]] = 0.0  # extreme case: never neutral
+    labels, conf = lstm.predict(model, TEXTS)
+    assert "neutral" not in labels
+    assert all(0 < c <= 1 for c in conf)
+    lstm.save(model, tmp_path / "m.pt")
+    assert lstm.load(tmp_path / "m.pt").class_scale == model.class_scale
 
 
 def test_train_save_load_roundtrip(tmp_path):
