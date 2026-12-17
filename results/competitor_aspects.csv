@@ -1,0 +1,155 @@
+brand,aspect,n_reviews,pct_positive,pct_negative,market_pct_negative,gap_pp,verdict
+ASUS,battery,137,47.4,40.1,49.5,-9.4,biggest strength
+ASUS,camera,268,78.4,11.9,16.2,-4.3,
+ASUS,delivery_seller,81,46.9,37.0,28.5,8.5,biggest weakness
+ASUS,durability,245,53.5,38.0,40.8,-2.8,
+ASUS,performance,344,70.6,20.1,23.0,-2.9,
+ASUS,price,417,74.6,16.3,10.3,6.0,
+ASUS,screen,40,57.5,27.5,23.2,4.3,
+Alcatel,battery,42,50.0,26.2,49.4,-23.2,biggest strength
+Alcatel,camera,205,83.9,7.3,16.3,-9.0,
+Alcatel,delivery_seller,40,45.0,37.5,28.5,9.0,biggest weakness
+Alcatel,durability,166,60.8,29.5,40.9,-11.4,
+Alcatel,performance,169,72.2,16.0,23.0,-7.0,
+Alcatel,price,155,89.0,5.8,10.5,-4.7,
+Alcatel,screen,120,76.7,20.0,23.3,-3.3,
+Apple,battery,942,15.6,66.1,47.5,18.6,
+Apple,camera,349,57.3,32.4,15.6,16.8,
+Apple,delivery_seller,5136,69.1,24.0,30.2,-6.2,
+Apple,durability,4211,58.2,35.1,41.8,-6.7,biggest strength
+Apple,performance,696,62.4,25.6,22.7,2.9,
+Apple,price,1919,86.2,9.6,10.5,-0.9,
+Apple,screen,108,33.3,54.6,22.4,32.2,biggest weakness
+BLU,battery,1594,28.4,55.7,48.0,7.7,biggest weakness
+BLU,camera,1794,70.5,16.8,16.0,0.8,
+BLU,delivery_seller,622,68.6,25.7,28.6,-2.9,
+BLU,durability,3018,46.3,44.2,40.4,3.8,
+BLU,performance,2076,59.9,23.7,22.8,0.9,
+BLU,price,2607,82.4,10.5,10.4,0.1,
+BLU,screen,744,68.5,17.2,24.5,-7.3,biggest strength
+BlackBerry,battery,338,24.3,58.3,49.0,9.3,
+BlackBerry,camera,273,67.8,23.8,15.9,7.9,
+BlackBerry,delivery_seller,1720,43.5,48.7,26.4,22.3,biggest weakness
+BlackBerry,durability,1608,47.7,44.3,40.6,3.7,
+BlackBerry,performance,418,62.2,21.5,23.0,-1.5,biggest strength
+BlackBerry,price,869,79.5,14.4,10.2,4.2,
+BlackBerry,screen,950,65.5,25.1,22.7,2.4,
+CNPGD,battery,18,16.7,55.6,49.3,,
+CNPGD,camera,23,56.5,21.7,16.1,,
+CNPGD,delivery_seller,77,59.7,29.9,28.5,1.4,
+CNPGD,durability,263,31.9,49.8,40.7,9.1,
+CNPGD,performance,10,50.0,40.0,22.9,,
+CNPGD,price,50,68.0,22.0,10.4,11.6,biggest weakness
+CNPGD,screen,17,52.9,29.4,23.2,,
+Casio,battery,68,14.7,63.2,49.2,14.0,biggest weakness
+Casio,camera,13,61.5,30.8,16.1,,
+Casio,delivery_seller,69,59.4,24.6,28.5,-3.9,biggest strength
+Casio,durability,152,38.2,50.0,40.7,9.3,
+Casio,performance,9,55.6,33.3,22.9,,
+Casio,price,49,71.4,20.4,10.4,10.0,
+Casio,screen,1,0.0,100.0,23.2,,
+HTC,battery,614,27.0,54.4,49.0,5.4,
+HTC,camera,1166,71.5,19.6,15.7,3.9,
+HTC,delivery_seller,1047,53.5,37.6,27.9,9.7,
+HTC,durability,1763,37.7,53.5,39.9,13.6,
+HTC,performance,645,57.7,28.4,22.6,5.8,
+HTC,price,786,77.7,13.5,10.3,3.2,
+HTC,screen,125,52.0,36.8,22.8,14.0,biggest weakness
+Huawei,battery,159,70.4,14.5,49.9,-35.4,biggest strength
+Huawei,camera,271,81.2,12.2,16.2,-4.0,
+Huawei,delivery_seller,126,61.1,27.8,28.5,-0.7,
+Huawei,durability,327,65.4,30.6,40.9,-10.3,
+Huawei,performance,491,70.7,16.7,23.2,-6.5,
+Huawei,price,345,89.9,6.7,10.5,-3.8,
+Huawei,screen,60,80.0,11.7,23.4,-11.7,
+Kyocera,battery,24,33.3,62.5,49.3,,
+Kyocera,camera,27,44.4,14.8,16.1,,
+Kyocera,delivery_seller,42,81.0,14.3,28.5,-14.2,biggest strength
+Kyocera,durability,102,54.9,39.2,40.8,-1.6,
+Kyocera,performance,51,35.3,52.9,22.8,30.1,biggest weakness
+Kyocera,price,63,77.8,11.1,10.4,0.7,
+Kyocera,screen,2,50.0,50.0,23.2,,
+LG,battery,1272,49.0,34.6,51.6,-17.0,biggest strength
+LG,camera,1092,74.0,14.7,16.3,-1.6,
+LG,delivery_seller,1847,64.7,25.4,28.8,-3.4,
+LG,durability,3042,45.1,46.4,40.1,6.3,
+LG,performance,1119,65.1,23.0,22.9,0.1,
+LG,price,2155,81.3,11.8,10.2,1.6,
+LG,screen,251,52.6,35.5,22.4,13.1,biggest weakness
+Lenovo,battery,32,40.6,40.6,49.4,-8.8,biggest strength
+Lenovo,camera,49,59.2,24.5,16.1,8.4,
+Lenovo,delivery_seller,37,56.8,43.2,28.5,14.7,
+Lenovo,durability,102,34.3,60.8,40.7,20.1,
+Lenovo,performance,54,35.2,46.3,22.8,23.5,biggest weakness
+Lenovo,price,84,84.5,10.7,10.4,0.3,
+Lenovo,screen,8,37.5,62.5,23.1,,
+Motorola,battery,642,32.6,48.3,49.4,-1.1,
+Motorola,camera,581,75.6,13.8,16.3,-2.5,biggest strength
+Motorola,delivery_seller,998,53.7,36.1,28.1,8.0,
+Motorola,durability,1670,45.4,45.5,40.5,5.0,
+Motorola,performance,898,67.3,21.4,23.0,-1.6,
+Motorola,price,955,83.1,9.6,10.5,-0.9,
+Motorola,screen,107,53.3,32.7,23.0,9.7,biggest weakness
+Nokia,battery,412,34.7,47.8,49.4,-1.6,
+Nokia,camera,781,75.7,13.8,16.3,-2.5,
+Nokia,delivery_seller,852,55.8,35.9,28.1,7.8,biggest weakness
+Nokia,durability,1898,57.7,32.5,41.4,-8.9,
+Nokia,performance,1244,74.2,14.1,23.9,-9.8,biggest strength
+Nokia,price,964,80.7,10.9,10.4,0.5,
+Nokia,screen,242,61.6,25.6,23.1,2.5,
+OtterBox,battery,14,28.6,28.6,49.4,,
+OtterBox,camera,44,75.0,15.9,16.1,-0.2,
+OtterBox,delivery_seller,720,79.7,10.6,29.2,-18.6,
+OtterBox,durability,754,74.0,18.3,41.4,-23.1,biggest strength
+OtterBox,performance,66,68.2,22.7,22.9,-0.2,
+OtterBox,price,958,88.3,6.7,10.6,-3.9,
+OtterBox,screen,39,38.5,30.8,23.1,7.7,biggest weakness
+Pantech,battery,60,28.3,43.3,49.4,-6.1,
+Pantech,camera,51,76.5,9.8,16.2,-6.4,biggest strength
+Pantech,delivery_seller,72,61.1,30.6,28.5,2.1,biggest weakness
+Pantech,durability,148,54.1,39.2,40.8,-1.6,
+Pantech,performance,66,57.6,24.2,22.9,1.3,
+Pantech,price,119,82.4,6.7,10.4,-3.7,
+Pantech,screen,18,50.0,27.8,23.2,,
+Posh Mobile,battery,125,31.2,49.6,49.3,0.3,
+Posh Mobile,camera,221,69.7,17.2,16.1,1.1,
+Posh Mobile,delivery_seller,77,63.6,20.8,28.5,-7.7,biggest strength
+Posh Mobile,durability,294,37.4,49.7,40.7,9.0,
+Posh Mobile,performance,151,51.0,33.8,22.8,11.0,biggest weakness
+Posh Mobile,price,204,80.9,9.3,10.4,-1.1,
+Posh Mobile,screen,33,63.6,18.2,23.3,-5.1,
+Samsung,battery,1984,30.0,51.8,48.7,3.1,biggest weakness
+Samsung,camera,2009,75.9,14.5,16.5,-2.0,
+Samsung,delivery_seller,4594,67.8,24.9,29.7,-4.8,
+Samsung,durability,7286,54.1,38.7,41.5,-2.8,
+Samsung,performance,3186,62.2,25.0,22.2,2.8,
+Samsung,price,4151,84.4,9.7,10.6,-0.9,
+Samsung,screen,1132,72.6,17.3,25.4,-8.1,biggest strength
+Sony,battery,774,49.9,36.7,50.5,-13.8,biggest strength
+Sony,camera,1165,75.2,14.9,16.3,-1.4,
+Sony,delivery_seller,414,57.7,31.9,28.4,3.5,
+Sony,durability,739,44.7,45.7,40.7,5.0,biggest weakness
+Sony,performance,475,66.3,20.2,23.0,-2.8,
+Sony,price,495,85.1,8.3,10.5,-2.2,
+Sony,screen,104,66.3,23.1,23.2,-0.1,
+Star,battery,39,23.1,59.0,49.3,9.7,
+Star,camera,83,47.0,34.9,16.0,18.9,biggest weakness
+Star,delivery_seller,86,57.0,37.2,28.4,8.8,
+Star,durability,153,34.6,56.9,40.7,16.2,
+Star,performance,70,42.9,41.4,22.8,18.6,
+Star,price,53,71.7,20.8,10.4,10.4,
+Star,screen,39,51.3,23.1,23.2,-0.1,biggest strength
+Verykool,battery,55,29.1,49.1,49.3,-0.2,
+Verykool,camera,68,67.6,16.2,16.1,0.1,
+Verykool,delivery_seller,21,61.9,23.8,28.5,,
+Verykool,durability,118,44.1,49.2,40.8,8.4,biggest weakness
+Verykool,performance,37,70.3,24.3,22.9,1.4,
+Verykool,price,73,87.7,2.7,10.5,-7.8,biggest strength
+Verykool,screen,10,80.0,10.0,23.2,,
+ZTE,battery,35,34.3,40.0,49.4,-9.4,
+ZTE,camera,152,90.1,3.9,16.3,-12.4,biggest strength
+ZTE,delivery_seller,52,71.2,21.2,28.5,-7.3,
+ZTE,durability,105,55.2,37.1,40.8,-3.7,
+ZTE,performance,66,65.2,15.2,22.9,-7.7,
+ZTE,price,132,83.3,6.1,10.5,-4.4,
+ZTE,screen,7,85.7,14.3,23.2,,

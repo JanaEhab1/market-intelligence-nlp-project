@@ -9,10 +9,10 @@ Each section is one Markdown file. Jana merges them into the final Word/PDF repo
 | `03_sentiment.md` | 3. Sentiment (LSTM, HMM, comparison) | Jana | written |
 | `03_sentiment.md` §3.5 + rows in Table 3.5 | GRU | Habiba | written (§3.5.1) |
 | `03_sentiment.md` §3.5 + rows in Table 3.5 | RNN | Nada | to do |
-| `04_topics.md` | 4. Topics | Habiba | to do |
+| `04_topics.md` | 4. Topics | Habiba | written |
 | `05_intent.md` | 5. Intent | Nada | to do |
 | `06_keywords.md` | 6. Keywords | Jana | written |
-| `07_competitors_dashboard.md` | 7. Competitor analysis and dashboard | Habiba, Nada | to do |
+| `07_competitors_dashboard.md` | 7. Competitor analysis and dashboard | Habiba, Nada | §7.1 written (Habiba); §7.2 to do (Nada) |
 | `08_conclusion.md` | 8. Conclusion | all | to do |
 | `references.md` | References | everyone adds theirs | started |
 
