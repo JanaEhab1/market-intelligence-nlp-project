@@ -12,7 +12,7 @@ The dataset has no intent labels, so (agreement: CONTRACT.md section 3a):
   3. On the 50 dev reviews, choose the hypothesis template and the "other"
      threshold (if the best score is below it, the review is "other").
   4. Evaluate on the 200 test reviews with evaluate() (accuracy + confusion matrix).
-  5. Run the model on all reviews (Colab GPU: notebooks/nada_zeroshot_colab.ipynb).
+  5. Run the model on all reviews (Colab GPU: notebooks/zeroshot_colab.ipynb).
 Output: results/metrics_intent_zeroshot.json, reports/figures/cm_intent_zeroshot.png
         results/intent_zeroshot_settings.json  (chosen template + threshold)
         results/intent_predictions.csv -> columns in RESULT_FILES["intent"]
