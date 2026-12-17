@@ -1,0 +1,32 @@
+{
+  "model": "gru",
+  "vocab_size": 24240,
+  "emb_dim": 100,
+  "hidden": 96,
+  "n_classes": 3,
+  "dropout": 0.35,
+  "neutral_bias": -0.2,
+  "max_tokens": 256,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7486,
+      "val_macro_f1": 0.6565
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.632,
+      "val_macro_f1": 0.7075
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5966,
+      "val_macro_f1": 0.6974
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.5487,
+      "val_macro_f1": 0.7067
+    }
+  ]
+}
