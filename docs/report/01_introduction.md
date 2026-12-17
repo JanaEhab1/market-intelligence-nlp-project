@@ -6,7 +6,7 @@ The system answers four questions about each brand:
 
 1. **Sentiment.** Is a review negative, neutral or positive?
 2. **Topics.** Which aspect of the phone (battery, camera, screen, price, ...) does a review talk about?
-3. **Intent.** Is the customer complaining, praising, asking a question or planning to buy?
+3. **Intent.** Is the customer complaining, praising, suggesting an improvement or comparing the phone with another one?
 4. **Keywords.** Which short phrases sum up what customers like and dislike about each brand?
 
 The answers are combined into a competitor analysis and shown in an interactive Streamlit dashboard.
