@@ -1,0 +1,405 @@
+topic_id,topic_label,top_words,size
+0,camera,"camera, apps, android, screen, app, music, light, games",2952
+1,delivery_seller,"scratches, scratch, condition, minor, brand new, clean, like new, came",1141
+2,other,"case, cases, box, protector, screen protector, dropped, cover, tablet",1104
+3,other,"loves, son, daughter, husband, mom, wife, dad, gift",1137
+4,delivery_seller,"brand new, brand, new, like new, new works, box, advertised, used",1315
+5,other,"water, damage, dropped, sony, drop, test, damaged, pocket",782
+6,other,"size, big, small, pocket, bigger, large, smaller, fits",1069
+7,screen,"note, galaxy, samsung galaxy, samsung, tablet, love, better, big",709
+8,performance,"freezes, freeze, restart, constantly, slow, times, started, keeps",867
+9,other,"100, son, super, ok, total, 10, 24, actual",718
+10,other,"wifi, connect, internet, network, connection, connected, data, calling",746
+11,camera,"htc, audio, speakers, best, sound, android, design, better",690
+12,delivery_seller,"shipping, fast, described, great product, shipped, item, ship, product",641
+13,battery,"nexus, google, updates, android, lg, charging, device, performance",512
+14,durability,"excellent product, product, good product, excellent, recommend product, great product, recommend, satisfied",1291
+15,camera,"camera, doesnt work, working, does work, stopped working, stopped, work, failed",628
+16,other,"easy use, learning, easy, features, simple, useful, use, basic",658
+17,camera,"device, equipment, excellent, expectations, excelent, technology, met, awesome",519
+18,other,"adapter, plug, charger, usa, international, wall, version, power",501
+19,durability,"dont buy, waste, waste money, did work, money, buy, return, didnt work",1345
+20,durability,"cellular, damaged, excellent, good good, good, thanks, recommended, damage",390
+21,price,"service, product great, product, great product, excellent product, customer, customer service, good product",465
+22,performance,"plus, iphone, apple, bigger, gb, better, like new, size",461
+23,delivery_seller,"condition, good condition, excellent condition, perfect condition, great condition, conditions, perfect, excellent",477
+24,other,"verizon, compatible, does work, network, activate, work, plan, description",512
+25,price,"basic, simple, easy use, easy, use, needed, calls, need",803
+26,delivery_seller,"condition, good condition, great condition, excellent condition, perfect condition, perfect, came, arrived",723
+27,other,"att, network, does work, compatible, work, works, store, service",783
+28,other,"3g, works perfectly, perfectly, works, excellent, works perfect, 4g, works fine",379
+29,performance,"motorola, lte, stock, android, play, plus, storage, sd",433
+30,screen,"touch screen, touch, screen, stopped, stopped working, working, does work, respond",564
+31,other,"unlocked, locked, unlock, wasnt, said, advertised, item, pay",417
+32,durability,"nokia, best, windows, fan, features, easy use, durable, easy",674
+33,performance,"slow, software, internet, app, response, apps, speed, ok",527
+34,battery,"hot, gets, charging, ear, minutes, started, playing, problem",477
+35,delivery_seller,"headphones, ear, come, did come, missing, box, package, included",415
+36,price,"case, durable, great price, love, awesome, cases, great, loves",541
+37,screen,"blackberry, fan, best, touch, applications, os, touch screen, business",760
+38,delivery_seller,"delivery, great product, excellent product, product, quick, good product, fast, delivered",538
+39,other,"love love, love, love great, great love, enjoying, loving, absolutely love, like",541
+40,price,"android, best, iphone, apple, price, google, device, smartphone",645
+41,other,"cards, case, holds, fit, id, carry, card, hold",305
+42,battery,"blu, customer service, customer, warranty, months, products, turn, charging",606
+43,delivery_seller,"arrived time, delivered, arrived, received, arrive, described, time, came",1014
+44,price,"good good, excellent, amazing, good, good price, great good, price good, nice",531
+45,camera,"sony, design, glass, bit, camera, mode, ive, performance",511
+46,other,"smart, easy, easy use, learn, learning, want, 1st, didnt want",687
+47,delivery_seller,"original, real, chinese, samsung, box, product, nokia, received",426
+48,durability,"works perfectly, perfectly, excellent, recommended, works, perfect, 100, team",424
+49,price,"iphone, love, apple, loves, better, christmas, good price, daughter",632
+50,durability,"warranty, samsung, international, repair, usa, contacted, help, support",483
+51,price,"flip, old, smart, simple, husband, basic, easy use, wanted",340
+52,performance,"windows, os, android, 10, upgrade, apps, operating, runs",561
+53,battery,"good battery, battery, battery life, great battery, life, long, battery lasts, dies",643
+54,durability,"gps, google, signal, app, does work, tried, work, doesnt work",357
+55,delivery_seller,"scratches, scratch, like new, good condition, condition, brand new, minor, brand",357
+56,price,"seller, excellent product, excellent, recommended, great product, product, good product, product great",413
+57,durability,"didnt work, did work, returned, refund, return, work, item, stopped working",657
+58,battery,"good battery, great battery, battery, battery life, life, lasts, dies, long",808
+59,performance,"chinese, android, google, lte, device, app, update, software",283
+60,other,"texting, text, basic, texts, messages, easy, talk, easy use",942
+61,delivery_seller,"shipping, fast, shipped, super fast, quick, great great, super, thanks",421
+62,other,"country, overseas, outside, travel, usa, worked, worked great, friend",363
+63,durability,"broke, broken, died, months, weeks, week, dead, easily",372
+64,durability,"lg, warranty, repair, fix, months, stuck, known, issue",367
+65,battery,"battery life, life, light, camera, battery, storage, quality, display",303
+66,battery,"charger, charge, charging, port, cable, plug, cord, does work",473
+67,other,"small, size, bigger, smaller, big, expected, thought, large",268
+68,other,"download, apps, play, app, facebook, google, store, load",418
+69,other,"nokia, email, keyboard, gps, keys, mail, business, key",290
+70,delivery_seller,"seller, great great, excellent, shipping, thanks, great, awesome, described",420
+71,other,"expectations, expected, met, met expectations, satisfied, meet, meets, expecting",529
+72,durability,"great works, works, works good, worked, perfectly, works great, worked great, fine",303
+73,other,"sd, sd card, memory card, memory, card, slot, micro sd, micro",402
+74,delivery_seller,"son, 100, super, chip, original, internet, general, conditions",488
+75,performance,"s5, galaxy, mini, samsung galaxy, active, samsung, s4, love",393
+76,other,"durable, sturdy, husband, break, flip, easy, easy use, handle",547
+77,other,"sim card, sim, slot, card, read, missing, damaged, sim cards",750
+78,durability,"problems, issues, havent, far, works great, working fine, single, problem",966
+79,other,"watch, smart, bluetooth, app, connect, download, calls, connection",304
+80,other,"fit, fits, case, s5, perfectly, button, iphone, home",319
+81,other,"expected, exactly, expecting, thanks, thought, just like, thank, wasnt",313
+82,other,"love new, happy, new, im happy, love, thank, like new, loving",391
+83,price,"unlocked, unlock, advertised, gift, price, carrier, good, come",727
+84,other,"data, plan, texting, verizon, package, text, basic, want",301
+85,durability,"speaker, sound, speakers, volume, audio, low, hear, loud",294
+86,battery,"battery, dies, dead, hours, bad, died, good battery, long",485
+87,other,"verizon, activate, activated, stolen, lost, store, refund, took",332
+88,durability,"wanted, exactly, needed, looking, just, thank, great just, thanks",261
+89,other,"fit, fits, perfect, perfectly, great buy, great, great product, colors",217
+90,other,"network, carrier, works, sim card, sim, compatible, work, trouble",222
+91,other,"amazing, good great, good good, awesome, great love, wonderful, great good, great great",427
+92,durability,"hear, voice, stopped working, working, doesnt work, stopped, speaker, person",275
+93,other,"locked, unlock, unlocked, lock, help, pay, received, wasnt",501
+94,durability,"stopped working, stopped, working, stop, quit, months, weeks, month",326
+95,other,"great love, love great, great great, love, awesome, excellent, fantastic, great",455
+96,delivery_seller,"accessories, charger, included, headphones, came, cable, usb, box",552
+97,other,"excelent, thanks, recomend, thank, item, work fine, fine, moment",211
+98,delivery_seller,"refund, warranty, amazon, apple, told, contacted, seller, return",1145
+99,price,"smartphone, best, excellent, market, amazing, price great, price, world",341
+100,other,"expectations, met, met expectations, meet, meets, according, yes, thanks",238
+101,other,"ok, perfect, thanks, fine, thank, went, good thing, good great",293
+102,durability,"charger, port, charging, usb, damaged, cable, didnt work, charge",315
+103,other,"broke, case, original, husband, lasted, fit, cases, fits",198
+104,battery,"lasts, battery lasts, battery life, life, hours, battery, day, sucks",515
+105,other,"dual sim, dual, sim, sim cards, cards, slot, personal, feature",503
+106,durability,"excellent product, excellent, works perfectly, recommended, team, perfectly, product, works",212
+107,camera,"excelent, smartphone, telephone, 100, recomend, recommended, conditions, thanks",215
+108,delivery_seller,"like new, brand new, new, brand, new works, just like, like, looks like",314
+109,other,"100, son, amazon, compatible, super, chip, original, flash",225
+110,price,"recommended, recommend, 100, highly, excellent, highly recommend, highly recommended, recomend",241
+111,durability,"star, stars, zero, piece, gave, rating, product, rate",209
+112,other,"love love, love, absolutely love, loving, absolutely, really love, really like, love great",432
+113,durability,"didnt work, work, doesnt work, did work, does work, work properly, properly, didnt",346
+114,camera,"great camera, camera, amazing, photos, awesome, takes, great, pictures",357
+115,other,"keyboard, keys, key, texting, easy, touch, smart, small",699
+116,delivery_seller,"white, black, color, blue, ordered, order, received, wrong",239
+117,other,"excellent, superb, amazing, awesome, super, wonderful, cool, nice",303
+118,price,"200, price, great price, price good, good price, worth, price great, bucks",907
+119,other,"gb, 16, internal, memory, says, storage, advertised, instead",290
+120,price,"weight, heavy, slim, light, sleek, size, little, carry",317
+121,durability,"works great, works, works perfectly, problems, perfectly, complaints, worked, issues",575
+122,performance,"id, unlock, feature, fast, version, stock, youre, amazing",212
+123,battery,"sony, products, support, warranty, best, reliable, amazing, life",348
+124,battery,"turn, turning, turned, wont, tried, wouldnt, died, dead",439
+125,other,"manual, instructions, book, operate, user, did come, included, figure",269
+126,camera,"send, messages, receive, picture, text, texts, pictures, message",257
+127,durability,"problems, issues, far, havent, problem, great, excellent, great price",389
+128,performance,"update, upgrade, android, os, 50, version, updated, upgraded",331
+129,other,"kids, year old, year, daughter, old, loves, son, 12",416
+130,price,"satisfied, product, excellent product, expectations, expected, good product, meets, great product",352
+131,delivery_seller,"described, arrived, arrived time, delivered, item, exactly, advertised, exactly described",419
+132,other,"travel, overseas, local, sim card, sim, sim cards, cards, country",537
+133,other,"motorola, old, years, older, verizon, plastic, new, replaced",184
+134,durability,"problems, issues, good product, month, far, years, product, months",461
+135,price,"incredible, processor, power, software, price, apps, warranty, products",209
+136,other,"tmobile, compatible, mobile, work, didnt work, works, works great, does work",382
+137,other,"star, stars, reason, rating, rate, giving, gave, thats",317
+138,other,"iphone, apple, upgrade, faster, pleased, difference, shape, works fine",366
+139,price,"blu, blue, 2nd, love, second, family, cost, awesome",244
+140,durability,"great works, works great, working great, works, working, works good, great love, perfectly",385
+141,other,"loves, daughter, loved, son, mom, likes, dad, sister",255
+142,performance,"freezes, freeze, slow, keeps, shut, kept, lot, constantly",184
+143,delivery_seller,"refurbished, like new, new, tell, item, looked, product, condition",224
+144,other,"activate, activated, stolen, account, unable, lost, waste, told",300
+145,other,"galaxy, samsung, active, samsung galaxy, s5, edge, international, adapter",250
+146,price,"excelent, description, good, excellent, worst, nice, recomend, best",151
+147,other,"language, english, change, bring, chinese, version, set, menu",221
+148,other,"color, colors, blue, black, love, white, beautiful, favorite",327
+149,price,"excelent, 50, cool, liked, super, plus, software, bad",307
+150,durability,"keeps, great product, looks great, iphone, product, drops, job, great",238
+151,other,"happy, pleased, im happy, thanks, happier, yes, thank, im",197
+152,performance,"blu, blue, price, life, priced, decided, faster, products",433
+153,performance,"nokia, os, music, app, applications, usb, 3g, software",217
+154,other,"unlocked, international, unlock, locked, country, says, sim, usa",551
+155,other,"3g, chip, edge, 100, micro sd, son, telephone, micro",212
+156,price,"ok, product, expected, 100, works perfect, sellers, met, page",185
+157,delivery_seller,"packaging, package, came, arrived, box, brand new, nicely, delivered",644
+158,price,"100, excellent product, product, vendor, original, good product, super, recommended",176
+159,durability,"turn, turning, shut, turned, worked, kept, turns, keeps",261
+160,performance,"edge, galaxy, samsung, samsung galaxy, plus, international, regular, version",179
+161,delivery_seller,"case, dropped, drop, drops, protector, damage, cover, times",412
+162,other,"wireless, network, compatible, service, youre, sim card, great deal, able",172
+163,battery,"hold charge, hold, charge, charged, new battery, stay, dead, battery",224
+164,price,"samsung, galaxy, samsung galaxy, best, love, value, better, world",562
+165,other,"reception, poor, terrible, calls, worst, signal, weak, drops",203
+166,other,"great good, good great, good good, really good, wonderful, awesome, good, yes",253
+167,durability,"replacement, replace, broke, exact, replaced, old, broken, condition",622
+168,other,"unlocked, locked, advertised, unlock, wasnt, supposed, pay, said",580
+169,price,"quality, good quality, price, good price, quality good, price good, quality great, cheap",393
+170,price,"cover, heavy, color, good price, great product, looks great, strong, great",170
+171,other,"note, device, tablet, pocket, size, page, devices, carry",137
+172,camera,"camera, pictures, picture, clear, amazing, absolutely, quality, love",1429
+173,durability,"motorola, years, products, mistake, best, owned, equipment, cheap",195
+174,other,"note, write, buy new, tablet, included, broken, apart, taking",164
+175,other,"glass, cracked, dropped, fall, fell, broke, drop, screen",231
+176,other,"hear, speaker, person, talking, people, voice, party, ear",387
+177,durability,"apple, product, products, store, great product, basically, stopped working, disappointed",182
+178,delivery_seller,"arrived time, arrived, date, quickly, time, works perfectly, received, timely",534
+179,battery,"backup, purpose, needed, great battery, job, holds, daily, numbers",170
+180,durability,"works perfect, works perfectly, works, perfectly, excellent product, perfect, excellent, expected",150
+181,price,"lg, mini, beat, services, att, love, yes, amazing",238
+182,delivery_seller,"blackberry, amazon, company, box, original, paid, told, selling",372
+183,price,"100, thanks, till, conditions, thank, good quality, cool, 10",158
+184,other,"bluetooth, blue, car, connected, connect, wifi, junk, automatically",181
+185,durability,"stopped working, stopped, working, stop, month, months, died, lasted",502
+186,other,"keyboard, motorola, old, larger, faster, newer, keys, older",178
+187,durability,"speaker, hear, doesnt work, audio, speakers, work, stopped, doesnt",400
+188,durability,"shut, keeps, randomly, turn, started, reason, turning, yesterday",385
+189,other,"slim, carry, light, heavy, weight, durable, sleek, cool",241
+190,other,"4g, works perfectly, perfectly, works perfect, lte, works, great works, really happy",168
+191,battery,"hot, gets, usage, getting, charging, battery, hours, dont know",140
+192,other,"black, white, color, blue, ordered, received, wrong, colors",248
+193,price,"apple, iphone, products, cheaper, love, fan, amazing, absolutely love",386
+194,price,"price great, great product, product great, price good, good product, great price, product, price",234
+195,delivery_seller,"activated, activate, havent, problems, great great, condition, christmas, great condition",220
+196,delivery_seller,"charger, cord, come, did come, usb, came, plug, box",305
+197,other,"cover, open, remove, break, flip, instructions, hard, install",301
+198,price,"good good, good, excellent, good great, really good, great good, pretty good, extremely",362
+199,durability,"nice, beautiful, really nice, love, enjoying, thanks, thank, loved",294
+200,other,"gift, birthday, present, son, daughter, dad, loves, loved",195
+201,other,"returned, return, item, sent, returning, send, sending, changed",274
+202,other,"locked, att, unlocked, unlock, description, tmobile, says, carrier",531
+203,performance,"mini, galaxy, samsung galaxy, samsung, better, upgrade, s4, smaller",251
+204,other,"does need, user friendly, friendly, easy use, does, need, easy, user",441
+205,price,"good price, good, price, reasonable, easy use, price good, great price, excellent",1459
+206,other,"verizon, contract, plan, replace, replacement, husband, didnt want, old",469
+207,screen,"display, resolution, screen, size, likes, love great, performance, easy use",445
+208,other,"dual sim, dual, sim, single, search, model, version, lte",173
+209,battery,"hold charge, hold, charge, charged, stay, battery, new battery, charging",222
+210,other,"carrier, compatible, carriers, returned, work, wrong, didnt work, current",231
+211,other,"straight talk, straight, talk, compatible, did work, work, does work, works perfectly",172
+212,durability,"home, button, doesnt work, work, does work, broken, working, press",156
+213,performance,"slow, extremely, bit, gets, kinda, little bit, honestly, brought",172
+214,other,"blackberry, keyboard, emails, apps, android, email, app, os",326
+215,other,"unlock, locked, unlocked, network, need, help, sim card, sim",207
+216,camera,"camera, picture, pictures, great camera, photos, horrible, quality, taken",780
+217,other,"tablet, stand, case, weight, cover, heavy, fit, feel",144
+218,performance,"4g, lte, super fast, speed, tmobile, network, version, 3g",676
+219,durability,"satisfied, totally, completely, thank, 100, thanks, exactly described, exactly",158
+220,durability,"samsung, products, wow, great product, product, job, love, highly recommended",248
+221,other,"chinese, language, english, change, instructions, set, figure, opened",277
+222,price,"great buy, good buy, buy, purchase, price good, excellent, great, thanks",198
+223,other,"settings, personal, messages, send, receive, att, internet, nokia",194
+224,price,"sturdy, durable, comfortable, strong, good quality, reliable, good product, designed",182
+225,durability,"black, went, screen, spot, months, return, month, working",739
+226,price,"worst, worse, dont buy, waste money, waste, owned, garbage, impossible",246
+227,durability,"complaints, complain, couple months, far, absolutely, great love, great price, months",1003
+228,price,"value, worth, great value, money, worth money, worth price, price good, price great",206
+229,durability,"works great, works, works perfectly, works fine, perfectly, works good, husband, great just",761
+230,other,"charger, adapter, cable, usb, plug, charge, did work, doesnt work",491
+231,other,"far good, far, looks great, looks good, looks, good good, good, thanks",178
+232,camera,"camera, great camera, excellent product, excellent, loves, love love, value, picture",476
+233,other,"perfect, described, exactly described, simply, exactly, just, description, way",196
+234,durability,"straight talk, straight, talk, works great, set, service, perfect condition, loves",449
+235,performance,"tablet, loves, house, responsive, best, holds, great product, write",154
+236,durability,"works great, wife, works, daughter, son, loves, gift, bought wife",294
+237,delivery_seller,"sealed, broken, box, brand new, original, package, open, brand",178
+238,price,"excelent, product, thanks, conditions, good price, recomend, product great, services",157
+239,price,"excellent product, recommended, good product, product, 100, excellent, recommend, highly",198
+240,delivery_seller,"watch, apple, refurbished, packaging, brand new, brand, box, scratch",114
+241,delivery_seller,"sister, country, sent, friend, bought, gsm, just received, work",146
+242,durability,"product, excellent product, happy, good product, great product, pleased, described, im happy",278
+243,durability,"doesnt work, did work, work, didnt work, dont work, properly, work properly, working",334
+244,durability,"product great, good product, product, excellent product, great product, excellent, awesome, nice",141
+245,durability,"described, exactly, exactly described, description, advertised, happy purchase, purchase, works great",366
+246,other,"ok, okay, fine, thats, yes, 100, future, just fine",188
+247,camera,"fast, faster, speed, takes, camera, battery life, audio, worth price",276
+248,durability,"works perfectly, perfectly, works, excelent, worked, worried, country, perfect",255
+249,other,"sprint, compatible, listed, network, waste, account, connect, told",239
+250,other,"thanks, ok, good good, thank, okay, right, fine, sorry",186
+251,other,"transfer, service, minutes, bring, sim, account, sim cards, gsm",102
+252,price,"lg, specs, best, design, price, reasonable, better, user",290
+253,screen,"blu, settings, android, screen protector, resolution, signal, protector, games",560
+254,other,"stolen, number, tmobile, policy, lost, told, useless, help",142
+255,performance,"apps, download, app, installed, internal, memory, alot, lack",635
+256,durability,"black, screen, went, stopped, stopped working, month, working, started",353
+257,durability,"advertised, exactly, met, met expectations, item, expectations, performs, product",143
+258,durability,"complaints, complain, far good, far, heard, friend, bought, gift",203
+259,delivery_seller,"unlocked, brand new, brand, factory, stated, described, new, came",331
+260,other,"works perfectly, live, network, perfectly, works, sim, cut, sim card",180
+261,durability,"broke, broken, damaged, damage, month, arrived, came, does work",355
+262,other,"star, zero, stars, rating, rate, gave, return, right away",172
+263,durability,"watch, wear, longer, happy purchase, apple, piece, pay, stopped",149
+264,price,"rating, chose, choose, rate, recommend product, good condition, recommend, gave",123
+265,delivery_seller,"described, exactly described, description, stated, thanks, exactly, just, thank",194
+266,performance,"wireless, buttons, version, games, update, upgrade, google, heavy",167
+267,price,"buy, great product, vendor, great buy, definitely, product great, product, order",151
+268,other,"4g, 3g, says, description, information, model, stars, shows",277
+269,other,"cracked, screen, glass, drop, middle, break, replace, fall",311
+270,price,"deal, great deal, good deal, price great, thanks, great price, good price, price good",151
+271,other,"restart, randomly, keeps, times, reset, minutes, constantly, reason",244
+272,performance,"games, play, processor, runs, running, storage, great price, run",263
+273,other,"case, sturdy, highly recommend, fits, highly, drops, protector, fit",433
+274,other,"wife, loves, likes, husband, liked, loved, love, moment",138
+275,durability,"htc, repair, started, warranty, software, stopped, help, months",213
+276,other,"tablet, note, case, fit, galaxy, samsung galaxy, fits, stand",88
+277,price,"price good, good price, price, price great, ok, great price, okay, really nice",175
+278,durability,"great love, great works, works great, looks great, works, works perfect, love, looks",206
+279,performance,"windows, os, apps, nokia, app, hardware, android, games",421
+280,price,"item, items, thanks, thank, excellent, nice, good deal, superb",142
+281,durability,"good product, product, product great, great product, excellent product, love great, really good, loved",195
+282,durability,"happy purchase, pleased, purchase, happy, im happy, item, excellent, thank",195
+283,delivery_seller,"sim card, sim, card, come, included, did come, sim cards, cards",289
+284,delivery_seller,"perfect condition, condition, arrived, good condition, excellent condition, perfect, great condition, received",232
+285,delivery_seller,"stolen, sold, lost, guy, services, piece, person, dont buy",199
+286,durability,"good great, good good, thanks, thank, great good, awesome, nice, great love",269
+287,camera,"lag, incredible, fast, clear, videos, havent, display, overall",222
+288,other,"mom, mother, numbers, easy use, easy, older, old, likes",187
+289,camera,"good quality, quality good, quality, great quality, quality great, high quality, poor, high",215
+290,other,"review, write, reviews, usually, negative, leave, read, writing",236
+291,other,"thank, thanks, job, good good, good, guys, lot, really good",175
+292,other,"loves, friend, husband, bought wife, bought, likes, wife, birthday",453
+293,other,"love love, love, loving, absolutely love, absolutely, loved, thank, im really",201
+294,performance,"lte, 4g, 3g, dont buy, doesnt, run, compatible, does",281
+295,durability,"great works, great great, works great, works perfect, works, great, perfectly, works perfectly",207
+296,other,"saying, travel, sim, network, dual sim, loves, loving, calls",116
+297,other,"good good, excellent, really good, good, great good, amazing, great great, pretty good",244
+298,other,"calls, drops, drop, receive, keeps, make calls, making, answer",312
+299,screen,"s4, note, galaxy, samsung, samsung galaxy, s5, video, screen",401
+300,durability,"headphones, ear, plug, plugged, dont work, doesnt work, audio, work properly",140
+301,durability,"horrible, sucks, garbage, useless, bad, terrible, dont buy, complete",417
+302,price,"replacement, older, model, original, old, replace, price good, exactly",205
+303,other,"cases, case, fit, hard, does need, fits, love new, love",168
+304,durability,"refund, return, money, does work, sending, work, work properly, want",529
+305,delivery_seller,"pleased, satisfied, delivery, arrived, order, happy purchase, delivered, condition",1200
+306,price,"easy use, easy, excellent, nice, friendly, good price, reliable, use",477
+307,other,"mobile, att, settings, spot, function, data, hot, access",135
+308,performance,"come, att, remove, additional, lots, holds, higher, carrier",98
+309,other,"ok, good, , , , , , ",196
+310,durability,"described, great works, works great, works just, works, exactly, great just, expected",189
+311,other,"plus, protector, screen protector, case, fit, iphone, cases, plastic",85
+312,other,"thanks, audio, super, days, good, buy, , ",120
+313,battery,"ok, okay, new battery, charge, battery, fine, batteries, charging",413
+314,durability,"new works, like new, works like, looks, new, looks like, great works, works",150
+315,screen,"blackberry, chip, son, 3g, black, gsm, cable, equipment",182
+316,performance,"3g, iphone, info, newer, wanted, 300, happy purchase, upgrade",159
+317,camera,"flash, camera, light, sucks, doesnt, doesnt work, details, white",104
+318,other,"plan, tmobile, data, web, contract, minutes, wifi, free",1010
+319,durability,"repair, told, warranty, contacted, samsung, customer service, customer, stopped",465
+320,durability,"good, good good, frustrating, nice, excellent, good product, stay, coming",284
+321,price,"best ive, best, ive owned, owned, ive, date, far, period",191
+322,price,"tmobile, cheaper, absolutely love, store, great price, great great, chinese, great",454
+323,durability,"far good, far, good great, good, good good, unit, good thing, high quality",403
+324,other,"fast, beautiful, speed, nice, faster, perfect, good, advertised",161
+325,price,"service, described, customer service, exactly described, highly recommend, customer, thanks, fast",247
+326,other,"gift, friend, loves, loved, sister, gave, present, mother",215
+327,performance,"best, best ive, fast, screen, android, overall, interface, sleek",1720
+328,price,"blu, products, highly recommend, loving, love, highly, love new, user",107
+329,delivery_seller,"box, brand new, accessories, brand, original, packaging, came, opened",314
+330,screen,"keyboard, key, touch screen, touch, love, large, ease, easy use",177
+331,performance,"s4, s5, galaxy, samsung galaxy, super fast, replacement, samsung, better",247
+332,performance,"blackberry, keyboard, os, easier, feels, owned, fan, youre",125
+333,durability,"shape, like new, looks like, looked, great, okay, arrived, picture",183
+334,screen,"nokia, offers, slot, accessories, technology, att, windows, lack",164
+335,other,"signal, pick, terrible, worst, lost, weak, strong, returned",153
+336,screen,"manual, instructions, did come, listed, included, figure, site, come",108
+337,other,"verizon, locked, unlocked, says, unlock, advertised, states, clearly",191
+338,price,"os, operating, hardware, windows, years ago, install, surprise, solid",120
+339,other,"language, english, change, chinese, instructions, figure, changed, options",345
+340,other,"thanks, thank, excellent, guys, awesome, wonderful, fantastic, amazing",106
+341,other,"son, super, wireless, ship, chip, error, original, 200",156
+342,camera,"10, service, picture, ready, settings, mail, line, package",82
+343,screen,"speakers, light, hands, smaller, daily, design, cracked, offers",87
+344,other,"best, met expectations, best ive, met, opinion, world, ok, totally",119
+345,other,"expected, better, good good, expect, does need, great good, thought, good",130
+346,camera,"pictures, camera, great camera, takes, wonderful, photos, nice, amazing",123
+347,durability,"works perfectly, perfectly, works, arrived time, gsm, works perfect, sim cards, works great",130
+348,camera,"camera, flash, horrible, hate, sucks, crap, daughter, okay",176
+349,price,"job, does need, does, supposed, need, gets, needs, needed",109
+350,price,"team, excellent, good, happy purchase, arrive, thanks, meets, details",83
+351,durability,"volume, low, hear, loud, speaker, wish, poor, whats",348
+352,other,"thanks, thank, love love, love, really like, like, really love, guys",118
+353,durability,"working good, working great, work good, working, work great, work, far, good",156
+354,other,"messages, text, texts, send, message, receive, error, fix",281
+355,camera,"features, great features, complete, great great, lots, incredible, learning, price great",355
+356,delivery_seller,"delivery, fast, quick, thanks, excellent, exactly described, super fast, great great",178
+357,battery,"charge, charging, batteries, stopped, charged, new battery, wouldnt, dead",543
+358,other,"mobile, site, support, stopped, impossible, helpful, customer service, noticed",101
+359,other,"3g, usa, network, description, technical, gsm, model, version",391
+360,price,"mobile, excellent, really good, rate, handle, friendly, good, applications",102
+361,other,"blackberry, unlocked, verizon, carrier, gsm, required, instructions, att",220
+362,camera,"camera, picture, poor, bad, quality, pictures, isnt, expected",190
+363,battery,"charge, charging, plugged, charger, dead, port, turn, charged",589
+364,other,"perfect, yes, wow, 100, met, exactly, thought, excellent",103
+365,other,"gsm, working, worked, sim, 4g, unlocked, suggest, usa",112
+366,price,"price great, great price, great great, great good, price, good price, reasonable, great",402
+367,delivery_seller,"lg, texting, verizon, keys, keyboard, years, refurbished, purchased",63
+368,other,"country, overseas, international, great works, usa, outside, love love, local",519
+369,battery,"dies, charged, battery, night, charge, hours, 20, minutes",500
+370,performance,"memory, internal, gb, storage, ran, space, low, memory card",135
+371,delivery_seller,"watch, apple, brother, brand, brand new, looks great, looks, scratch",98
+372,durability,"key, keyboard, keys, properly, dont work, work properly, respond, press",113
+373,durability,"excellent product, excellent, recommended, product, seller, like new, happy purchase, good product",815
+374,durability,"screen, stopped working, lasted, stopped, quit, waste money, died, broken",291
+375,performance,"features, learning, great features, love great, feature, lost, likes, smartphones",553
+376,other,"sprint, activate, activated, stolen, told, store, said, lost",177
+377,delivery_seller,"brand new, box, brand, new, advertised, described, packaging, open",237
+378,delivery_seller,"delivery, fast, quick, super fast, delivered, advertised, faster, satisfied",241
+379,performance,"memory, internal, space, limited, ran, low, memory card, constantly",397
+380,durability,"works good, good price, great price, price, price great, works great, works, great value",115
+381,other,"best, owned, doubt, ive owned, period, best ive, favorite, beat",220
+382,camera,"size, camera, pocket, small, perfect, fits, great camera, big",128
+383,other,"gsm, technology, network, country, sent, carrier, area, dont buy",129
+384,other,"bad, terrible, horrible, worst, awful, starting, worse, start",172
+385,delivery_seller,"telephone, excellent, incredible, good quality, wonderful, country, thank, iti",142
+386,delivery_seller,"refurbished, new, like new, listed, tell, brand new, beware, regret",274
+387,durability,"buttons, dont work, button, did work, work, working, freezes, rate",167
+388,battery,"battery life, life, short, battery, awful, poor, low, horrible",122
+389,durability,"excellent product, thanks, great product, good product, thank, product, excellent, product great",69
+390,other,"language, keyboard, support, english, middle, version, write, means",71
+391,delivery_seller,"refurbished, looked, like new, new battery, extremely, works great, wear, new",544
+392,price,"excellent, expectations, recommended, recommend, 100, according, thanks, meets",73
+393,performance,"apps, install, great good, suggest, android, great price, great great, sd card",806
+394,price,"price great, great great, great price, price, great good, great, good price, worth",237
+395,other,"iphone, glad, upgraded, wife, enjoying, faster, stolen, beat",213
+396,other,"good good, bad, really good, good, good great, didnt like, sorry, totally",125
+397,battery,"decent, fast, great good, applications, good good, good, overall, gift",679
+398,durability,"keys, key, keyboard, doesnt work, sell, working, work, does work",190
+399,durability,"service, great great, customer service, customer, great, working good, good great, good good",111
+400,durability,"cracked, screen, broke, drop, face, dropped, wont work, looked",100
+401,battery,"charge, charging, charged, item, im really, wasted, wont, stopped",169
+402,durability,"speakers, sound, volume, speaker, sound quality, hear, quality, great quality",223
+403,price,"thank, low, thanks, excellent, product, purchase, price, good",88

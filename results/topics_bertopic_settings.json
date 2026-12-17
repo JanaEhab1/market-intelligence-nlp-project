@@ -1,0 +1,14 @@
+{
+  "source": "words",
+  "threshold": 0.25,
+  "outlier_mode": "nearest",
+  "dev_macro_f1": 0.3998,
+  "embedding_model": "all-MiniLM-L6-v2",
+  "data": "clean",
+  "n_reviews": 146675,
+  "min_topic_size": 50,
+  "n_topics": 404,
+  "outlier_share": 0.5824,
+  "n_dev": 50,
+  "n_test": 200
+}
