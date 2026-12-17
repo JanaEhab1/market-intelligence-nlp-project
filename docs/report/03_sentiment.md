@@ -118,7 +118,72 @@ On the test set the HMM reaches an accuracy of 78.4% and a macro-F1 of 0.639 (Ta
 
 ## 3.5 GRU and RNN
 
-*[To be added by Habiba (GRU) and Nada (RNN): model, settings, training and results, in the same structure as Sections 3.3 and 3.4.]*
+### 3.5.1 Bidirectional GRU
+
+#### Model
+
+A gated recurrent unit (GRU) [Cho et al., 2014] is a recurrent network that, like the LSTM, uses gates to control its memory, but with a simpler design. At every word it keeps a single hidden vector and uses two gates. The **reset gate** decides how much of the previous hidden vector is used to form a new candidate state from the current word. The **update gate** then mixes the old hidden vector and the candidate: if it is close to 0 the old memory is kept almost unchanged, and if it is close to 1 the memory is replaced. The GRU has no separate cell state and one gate fewer than the LSTM, so it has fewer parameters and is faster to train. The gates still let it carry information across long reviews, which a plain RNN finds difficult.
+
+Our model, implemented in PyTorch [Paszke et al., 2019] in `src/mi/sentiment/gru.py`, has five steps:
+
+1. **Tokens.** The review is split into words, numbers and contractions ("don't"). Exclamation and question marks are kept as tokens, because they often carry sentiment ("never again!!"). The vocabulary is built from the training set only: the words that appear at least twice, up to 30,000 entries, which gives 24,240 entries. Other words are mapped to an "unknown" token. Reviews are cut at 256 tokens, which affects 2.6% of the training reviews.
+2. **Embedding.** Each word id is mapped to a learned vector of 100 numbers.
+3. **Bidirectional GRU.** Two GRUs with 96 hidden units each read the review, one from the first word to the last and one in the opposite direction [Schuster & Paliwal, 1997]. Their outputs are joined, so every word gets a vector of 192 numbers that describes it in the context of the whole review.
+4. **Pooling.** Instead of using only the last hidden state, we combine the outputs at all real words (padding is excluded) in two ways. The *mean* summarises the whole review. The *maximum* of each number keeps the strongest single signal, such as one "terrible" in a long and otherwise neutral review. Together they give a vector of 384 numbers.
+5. **Output.** Dropout [Srivastava et al., 2014] with rate 0.35, then a linear layer gives three scores, which a softmax turns into probabilities.
+
+The model has 2.54 million parameters, about 25% fewer than the BiLSTM (3.39 million). Most of them (2.42 million) are in the embedding table.
+
+#### Training
+
+The training set is split as for the other models: 105,606 reviews for training and 11,734 for validation (stratified, seed 42). The model is trained with the AdamW optimiser [Loshchilov & Hutter, 2019] (learning rate 0.002, weight decay 0.0001, batches of 64 reviews) and a cross-entropy loss. The following choices deal with the difficulties of the data:
+
+- **Class imbalance.** The loss uses class weights inversely proportional to the class sizes (negative 1.24, neutral 3.77, positive 0.52), as for the BiLSTM.
+- **Overfitting.** Dropout is applied to the embeddings and before the output layer. After each epoch the macro-F1 on the validation set is computed and the best model is kept. The learning rate is halved whenever the validation score does not improve, and training stops when it has not improved for two epochs.
+- **Stable training.** The gradients are clipped to a norm of 5, which prevents single large updates.
+- **Speed.** Reviews of similar length are grouped into the same batch, so each batch is padded only to its own longest review. The full run was done on a Google Colab T4 GPU (`notebooks/gru_colab.ipynb`); the same code also runs on a laptop CPU.
+
+Table 3.6 shows the training progress. The validation macro-F1 is highest after epoch 2 and does not improve in epochs 3 and 4, so training stops after epoch 4 and the model from epoch 2 is kept. The training loss keeps falling after epoch 2 while the validation score does not rise, which shows that the model starts to overfit and that early stopping is needed.
+
+**Table 3.6** Training of the GRU.
+
+| Epoch | Training loss | Validation macro-F1 |
+|---|---|---|
+| 1 | 0.749 | 0.657 |
+| 2 | 0.632 | **0.708** |
+| 3 | 0.597 | 0.697 |
+| 4 | 0.549 | 0.707 |
+
+#### Adjusting the neutral class
+
+As with the BiLSTM, the class weights make the model predict "neutral" too often. After training, a constant is added to the neutral log-probability before the class with the highest score is chosen. Adding a constant *b* to the log-probability is the same as multiplying the probability by e<sup>*b*</sup>. The constant was chosen on the **validation set** from the values −1.5 to 0.5 in steps of 0.1, by the highest macro-F1. The best value was −0.2, which multiplies the neutral probability by 0.82. The constant is stored with the model, so every later prediction uses it.
+
+We chose the constant only by macro-F1, the main measure of this chapter. As a result, the GRU still predicts neutral for 14.1% of the test reviews, against a real share of 8.8%. The BiLSTM, whose factor was also chosen for a realistic share of neutral predictions, predicts 10.0%. This is one reason why the BiLSTM, not the GRU, makes the predictions used by the other modules (Section 3.7).
+
+#### Results
+
+On the test set the GRU reaches an accuracy of 82.7% and a macro-F1 of 0.705 (Table 3.7, Figure 3.4).
+
+**Table 3.7** GRU results on the test set, per class.
+
+| Class | Precision | Recall | F1 |
+|---|---|---|---|
+| Negative | 0.833 | 0.808 | 0.821 |
+| Neutral | 0.310 | 0.495 | 0.381 |
+| Positive | 0.947 | 0.881 | 0.913 |
+| **Macro average** | | | **0.705** |
+
+Compared with the BiLSTM (Table 3.3), the GRU has the higher macro-F1 (0.705 against 0.694) but a slightly lower accuracy (82.7% against 83.5%). The difference is almost entirely in the neutral class: the GRU finds about half of the real neutral reviews (recall 49.5%, against 36.3%), and its neutral F1 is 0.381 against 0.341. The price is more positive and negative reviews labelled neutral (1,660 and 1,195, against 1,267 and 730), which lowers the accuracy, because those two classes are much larger. The GRU confuses the two opposite classes less often: it labels 321 negative reviews as positive and 581 positive reviews as negative, against 388 and 799 for the BiLSTM. The F1 for positive reviews is the same for both models (0.913).
+
+The two models are close, and the GRU is the smaller of the two. A likely reason for its slightly better macro-F1 is the mean and max pooling, which lets the classifier use every word of the review rather than only the final states. With only one training run per model, a difference of 0.01 in macro-F1 should not be over-interpreted.
+
+![Figure 3.4](../../reports/figures/cm_sentiment_gru.png)
+
+**Figure 3.4** Confusion matrix of the GRU (test set).
+
+### 3.5.2 RNN
+
+*[To be added by Nada: model, settings, training and results, in the same structure as Sections 3.3 and 3.4.]*
 
 ## 3.6 Comparison
 
@@ -126,9 +191,9 @@ On the test set the HMM reaches an accuracy of 78.4% and a macro-F1 of 0.639 (Ta
 
 | Model | Accuracy | Macro-F1 | F1 negative | F1 neutral | F1 positive | Training time (CPU) |
 |---|---|---|---|---|---|---|
-| BiLSTM | **0.835** | **0.694** | **0.827** | **0.341** | **0.913** | 41 min |
+| BiLSTM | **0.835** | 0.694 | **0.827** | 0.341 | **0.913** | 41 min |
 | HMM | 0.784 | 0.639 | 0.757 | 0.284 | 0.876 | 4 min |
-| GRU | *tbd* | | | | | |
+| GRU | 0.827 | **0.705** | 0.821 | **0.381** | **0.913** | *[X] min (T4 GPU)* |
 | RNN | *tbd* | | | | | |
 
 The BiLSTM is better than the HMM for every class. The largest difference is between positive and negative reviews: the HMM labels 925 negative reviews as positive and 1,192 positive reviews as negative, against 388 and 799 for the BiLSTM. The HMM sees a review only as a sequence of word symbols with two hidden states and has no notion of word meaning, so a phrase such as "not good" is hard for it. The BiLSTM learns word meanings through its embeddings and uses the context on both sides of every word. The HMM also uses only 3,000 different words and 18,000 training reviews, against 24,453 words and 105,606 reviews for the BiLSTM. On the other hand, the HMM trains ten times faster, needs no neural-network library and is easier to inspect.
