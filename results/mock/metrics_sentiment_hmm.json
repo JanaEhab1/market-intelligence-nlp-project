@@ -1,0 +1,63 @@
+{
+  "module": "sentiment",
+  "model": "hmm",
+  "mock": true,
+  "n_test": 999,
+  "accuracy": 0.6276276276276276,
+  "macro_f1": 0.6275832460279661,
+  "per_class": {
+    "negative": {
+      "precision": 0.6393939393939394,
+      "recall": 0.6336336336336337,
+      "f1-score": 0.6365007541478129,
+      "support": 333.0
+    },
+    "neutral": {
+      "precision": 0.63125,
+      "recall": 0.6066066066066066,
+      "f1-score": 0.6186830015313936,
+      "support": 333.0
+    },
+    "positive": {
+      "precision": 0.6131805157593123,
+      "recall": 0.6426426426426426,
+      "f1-score": 0.6275659824046921,
+      "support": 333.0
+    },
+    "accuracy": 0.6276276276276276,
+    "macro avg": {
+      "precision": 0.6279414850510839,
+      "recall": 0.6276276276276276,
+      "f1-score": 0.6275832460279661,
+      "support": 999.0
+    },
+    "weighted avg": {
+      "precision": 0.6279414850510838,
+      "recall": 0.6276276276276276,
+      "f1-score": 0.6275832460279662,
+      "support": 999.0
+    }
+  },
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "confusion_matrix": [
+    [
+      211,
+      64,
+      58
+    ],
+    [
+      54,
+      202,
+      77
+    ],
+    [
+      65,
+      54,
+      214
+    ]
+  ]
+}

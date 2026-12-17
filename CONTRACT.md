@@ -29,14 +29,14 @@ All three of us agree to this file. Changes to it go through a Pull Request that
 | | EDA notebook `notebooks/eda.ipynb` | 16 Dec |
 | | **HMM** sentiment model in `src/mi/sentiment/hmm.py` + metrics | 24 Dec |
 | | `results/sentiment_predictions.csv` (best sentiment model) and `results/keywords.json` | 24 Dec |
-| **Habiba** | Agree the aspect list, then hand-label 250 reviews from `sample.csv` into `data/sample/aspects_labeled.csv` | 20 Dec |
+| **Habiba** | ✅ Aspect list agreed (§3a, 14 Dec). Hand-label the shared 250 into `data/sample/aspects_labeled.csv` | 20 Dec |
 | | Remove LDA from the `src/mi/topics/model.py` docstring: BERTopic only | 20 Dec |
 | | First BERTopic run | 20 Dec |
 | | **GRU** sentiment model in `src/mi/sentiment/gru.py` + `tests/test_sentiment_gru.py` + metrics | 24 Dec |
 | | Final topics + metrics, `results/topics.csv` and `topic_info.csv` | 24 Dec |
 | | Competitor code (on mock files until the real ones exist) | 24 Dec |
-| **Nada** | Agree the intent labels, then hand-label 250 reviews from `sample.csv` into `data/sample/intent_labeled.csv` | 20 Dec |
-| | Remove the TF-IDF baseline from the `src/mi/intent/classify.py` docstring: zero-shot only | 20 Dec |
+| **Nada** | ✅ Intent labels agreed (§3a, 14 Dec). Hand-label the shared 250 into `data/sample/intent_labeled.csv` | 20 Dec |
+| | ✅ Removed the TF-IDF baseline from the `src/mi/intent/classify.py` docstring: zero-shot only | 14 Dec |
 | | First zero-shot run | 20 Dec |
 | | **RNN** sentiment model in `src/mi/sentiment/rnn.py` + `tests/test_sentiment_rnn.py` + metrics | 24 Dec |
 | | Zero-shot metrics + `results/intent_predictions.csv` | 24 Dec |
@@ -135,14 +135,57 @@ Modules never import each other's code. They pass results **only through files i
 | `competitor_summary.csv` | Habiba | Nada |
 | `intent_predictions.csv` (review_id, intent, confidence) | Nada | Habiba |
 | `metrics_*.json` + `reports/figures/*.png` | everyone | Nada (dashboard), Jana (report), Habiba (slides) |
+| `intent_zeroshot_settings.json` (hypothesis template + "other" threshold chosen on the 50 dev labels) | Nada | Nada (dashboard) |
+| `mock/` (fake files in exactly these formats, from `python -m mi.dashboard.mock`; numbers are **not** real) | Nada | anyone building on mocks (e.g. Habiba's competitor code) |
 
 Hand-labelled files are committed in `data/sample/`:
 - `aspects_labeled.csv` (review_id, aspect), by Habiba
 - `intent_labeled.csv` (review_id, intent), by Nada
 
-Both use reviews from `sample.csv`.
+Both use the **same 250 reviews** from `sample.csv`, listed in `label_ids_250.csv` (see §3a).
 
 Every model is evaluated with `evaluate()`. That way all accuracy, F1 and confusion-matrix figures look the same in the report.
+
+---
+
+## 3a. Labelling agreement (Nada & Habiba)
+
+**Agreed by Nada and Habiba on 14 Dec.** Habiba owns the aspect list, Nada the intent list. The label lists are in code in `src/mi/common/schemas.py` (`INTENT_LABELS`, `ASPECT_LABELS`).
+
+**Which reviews.** We both label the **same 250 reviews**: `sample.csv.sample(n=250, random_state=42)`. `python -m mi.intent.label_sheet` writes their ids to `data/sample/label_ids_250.csv` (committed). Using the same reviews lets us cross-check intent × aspect (e.g. complaints about the battery).
+
+**Files.** Two files, so nobody edits the other's file:
+- `data/sample/intent_labeled.csv`: `review_id,intent` (Nada)
+- `data/sample/aspects_labeled.csv`: `review_id,aspect` (Habiba)
+
+Each has exactly the 250 ids from `label_ids_250.csv`, and every label is spelled exactly as in `schemas.py`.
+
+**One label per review: the dominant one.** If a review mixes things ("great screen but the battery dies in 3 hours"), pick what the review is *mainly* about. If praise and complaint are really balanced, use `complaint`, because complaints are the actionable signal. For the aspect, pick the one talked about most; if none clearly dominates, use `other`.
+
+**Intent labels (Nada)**
+
+| label | meaning | example |
+|---|---|---|
+| `complaint` | reports a problem, defect or disappointment | "Stopped charging after two weeks." |
+| `praise` | mainly says what is good about the phone | "Love it, fast and the camera is great." |
+| `suggestion` | wishes for or recommends a missing feature or change | "Good phone, but they should add an SD card slot." |
+| `comparison` | mainly compares with another phone or brand | "Much better than my old Galaxy S5." |
+| `other` | none of the above: shipping note, off-topic, too short to tell | "Gift for my dad." |
+
+**Aspect labels (Habiba)**
+
+| label | covers |
+|---|---|
+| `battery` | battery life, charging |
+| `camera` | photos, video |
+| `screen` | display, touch, size, brightness |
+| `price` | value for money, cost |
+| `performance` | speed, lag, apps, software, memory |
+| `delivery_seller` | shipping, packaging, seller, refurbished/used condition |
+| `durability` | breaks, stops working, build quality over time |
+| `other` | no single aspect dominates, or none of the above |
+
+**Honest evaluation.** The zero-shot models aren't trained on these labels, but we do choose prompts and thresholds. So the 250 are split (seed 42) into **50 dev** reviews, used for those choices, and **200 test** reviews, used only for the final `evaluate()` metrics and confusion matrix.
 
 ---
 
@@ -223,4 +266,4 @@ Waits for nobody: Habiba & Nada hand-label · Nada builds dashboard on MOCK file
 
 ---
 
-**Agreed:** ☐ Jana ☐ Habiba ☐ Nada  (tick in your first PR)
+**Agreed:** ☐ Jana ☐ Habiba ☑ Nada  (tick in your first PR)
