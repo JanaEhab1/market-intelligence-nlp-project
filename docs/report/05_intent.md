@@ -100,9 +100,22 @@ The macro-F1 is held down by the two rare intents. With one test review each, th
 
 ## 5.7 Intent of all reviews
 
-*[To be completed when `results/intent_predictions.csv` is ready: the share of each intent over all 146,675 reviews, and how it compares with the hand labels.]*
+The model labelled all 146,675 reviews on a Kaggle T4 GPU (`notebooks/zeroshot_kaggle.ipynb`) with the v2 settings. The notebook rebuilds the clean data with the project's own `mi.data.preprocess`, so the review ids are the same as in every other result file. The result, `results/intent_predictions.csv`, contains the review id, the intent and the model's confidence, and is used by the competitor analysis and the dashboard (Chapter 7).
 
-The model labelled all reviews on a GPU (`notebooks/zeroshot_kaggle.ipynb`), with the v2 settings. The result, `results/intent_predictions.csv`, contains the review id, the intent and the model's confidence, and is used by the competitor analysis and the dashboard (Chapter 7).
+**Table 5.6** Predicted intent of all reviews, by sentiment (share of each row).
+
+| Sentiment (stars) | Reviews | complaint | praise | other | suggestion | comparison |
+|---|---|---|---|---|---|---|
+| Negative (1–2) | 39,571 | 81.9% | 5.9% | 8.0% | 2.0% | 2.2% |
+| Neutral (3) | 12,965 | 46.1% | 39.1% | 8.4% | 3.6% | 2.9% |
+| Positive (4–5) | 94,139 | 3.5% | 92.6% | 2.6% | 0.8% | 0.5% |
+| **All reviews** | **146,675** | **28.4%** | **64.5%** | **4.6%** | **1.4%** | **1.2%** |
+
+Over all reviews, 28.4% are complaints and 64.5% praise. The rare intents stay rare (suggestion 1.4%, comparison 1.2%); v1 had predicted 7.6% and 16.7%. The intents agree well with the stars, which the model never sees: 82% of the negative reviews are complaints and 93% of the positive reviews are praise.
+
+**Comparison with the hand labels.** The shares cannot be compared with Table 5.2 directly, because the hand-labelled sample contains as many negative as positive reviews. Weighting the hand-label shares of each sentiment class by its share in the whole dataset gives an expected 40% complaints and 56% praise. The model predicts 28% and 65%. This matches the main error found on the test set: mixed reviews, especially three-star reviews, are labelled praise when the labeller saw a complaint. In the hand labels, 81% of the neutral reviews are complaints; the model gives 46%. **The complaint share in Table 5.6 is therefore a lower bound.** The model is most uncertain on the rare intents: the median confidence is 0.98 for complaints and 1.00 for praise, but 0.80 for suggestion, 0.74 for comparison and 0.69 for other.
+
+**Brands.** The six largest brands have very similar intent profiles: complaints range from 27.0% (Nokia) to 32.9% (BlackBerry), with Samsung 27.2%, Apple 28.8%, LG 28.8% and BLU 29.6%. The competitor analysis (Chapter 7) looks at these differences in more detail.
 
 ## 5.8 Limitations
 
