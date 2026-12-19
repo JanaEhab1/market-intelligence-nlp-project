@@ -29,21 +29,28 @@ def evaluate(y_true, y_pred, labels: list[str], module: str, model: str, plot: b
         json.dump(metrics, f, indent=2)
 
     if plot:
-        import matplotlib
-
-        matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-        from sklearn.metrics import ConfusionMatrixDisplay
-
-        figs = path("figures_dir")
-        figs.mkdir(parents=True, exist_ok=True)
-        import numpy as np
-
-        # Newer scikit-learn needs an array here, not a list.
-        disp = ConfusionMatrixDisplay(np.array(metrics["confusion_matrix"]), display_labels=labels)
-        disp.plot(cmap="Blues", values_format="d")
-        plt.title(f"{module} / {model}  acc={metrics['accuracy']:.3f}")
-        plt.tight_layout()
-        plt.savefig(figs / f"cm_{module}_{model}.png", dpi=150)
-        plt.close()
+        plot_confusion(metrics)
     return metrics
+
+
+def plot_confusion(metrics: dict) -> None:
+    """Draw the confusion matrix of a metrics dict -> reports/figures/cm_<module>_<model>.png"""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+    from sklearn.metrics import ConfusionMatrixDisplay
+
+    figs = path("figures_dir")
+    figs.mkdir(parents=True, exist_ok=True)
+    labels = metrics["labels"]
+    # Newer scikit-learn needs an array here, not a list.
+    disp = ConfusionMatrixDisplay(np.array(metrics["confusion_matrix"]), display_labels=labels)
+    disp.plot(cmap="Blues", values_format="d")
+    if len(labels) > 3:  # many labels overlap when written horizontally
+        plt.xticks(rotation=40, ha="right", rotation_mode="anchor")
+    plt.title(f"{metrics['module']} / {metrics['model']}  acc={metrics['accuracy']:.3f}")
+    plt.tight_layout()
+    plt.savefig(figs / f"cm_{metrics['module']}_{metrics['model']}.png", dpi=150)
+    plt.close()

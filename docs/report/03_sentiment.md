@@ -110,7 +110,7 @@ The number of hidden states, the vocabulary size and the number of training revi
 
 ### Results
 
-On the test set the HMM reaches an accuracy of 78.4% and a macro-F1 of 0.639 (Table 3.5, Figure 3.3).
+On the test set the HMM reaches an accuracy of 78.4% and a macro-F1 of 0.639 (Table 3.9, Figure 3.3).
 
 ![Figure 3.3](../../reports/figures/cm_sentiment_hmm.png)
 
@@ -143,9 +143,9 @@ The training set is split as for the other models: 105,606 reviews for training 
 - **Stable training.** The gradients are clipped to a norm of 5, which prevents single large updates.
 - **Speed.** Reviews of similar length are grouped into the same batch, so each batch is padded only to its own longest review. The full run was done on a Google Colab T4 GPU (`notebooks/gru_colab.ipynb`); the same code also runs on a laptop CPU.
 
-Table 3.6 shows the training progress. The validation macro-F1 is highest after epoch 2 and does not improve in epochs 3 and 4, so training stops after epoch 4 and the model from epoch 2 is kept. The training loss keeps falling after epoch 2 while the validation score does not rise, which shows that the model starts to overfit and that early stopping is needed.
+Table 3.5 shows the training progress. The validation macro-F1 is highest after epoch 2 and does not improve in epochs 3 and 4, so training stops after epoch 4 and the model from epoch 2 is kept. The training loss keeps falling after epoch 2 while the validation score does not rise, which shows that the model starts to overfit and that early stopping is needed.
 
-**Table 3.6** Training of the GRU.
+**Table 3.5** Training of the GRU.
 
 | Epoch | Training loss | Validation macro-F1 |
 |---|---|---|
@@ -162,9 +162,9 @@ We chose the constant only by macro-F1, the main measure of this chapter. As a r
 
 #### Results
 
-On the test set the GRU reaches an accuracy of 82.7% and a macro-F1 of 0.705 (Table 3.7, Figure 3.4).
+On the test set the GRU reaches an accuracy of 82.7% and a macro-F1 of 0.705 (Table 3.6, Figure 3.4).
 
-**Table 3.7** GRU results on the test set, per class.
+**Table 3.6** GRU results on the test set, per class.
 
 | Class | Precision | Recall | F1 |
 |---|---|---|---|
@@ -201,9 +201,9 @@ The setup follows Section 3.2. The model is trained with Adam (learning rate 0.0
 - **Gradient clipping.** Before every update the gradients are scaled down if their total norm is above 1.0 [Pascanu et al., 2013]. This prevents the exploding gradients that a plain RNN is prone to.
 - **Early stopping.** After each epoch the macro-F1 on the validation set is computed and the best model is kept. Training stops when it has not improved for two epochs, with at most eight epochs.
 
-The full training ran on a T4 GPU in Google Colab and took about 4 seconds per epoch (Table 3.8). The validation macro-F1 is highest after epoch 6 and then falls, while the training loss keeps falling: the model starts to overfit. The model from epoch 6 is kept.
+The full training ran on a T4 GPU in Google Colab and took about 4 seconds per epoch (Table 3.7). The validation macro-F1 is highest after epoch 6 and then falls, while the training loss keeps falling: the model starts to overfit. The model from epoch 6 is kept.
 
-**Table 3.8** Training of the RNN.
+**Table 3.7** Training of the RNN.
 
 | Epoch | Training loss | Validation macro-F1 |
 |---|---|---|
@@ -218,9 +218,9 @@ The full training ran on a T4 GPU in Google Colab and took about 4 seconds per e
 
 #### Results
 
-On the test set the RNN reaches an accuracy of 79.3% and a macro-F1 of 0.682 (Table 3.9, Figure 3.5). The test macro-F1 is close to the best validation value (0.686), so the validation set was a fair guide.
+On the test set the RNN reaches an accuracy of 79.3% and a macro-F1 of 0.682 (Table 3.8, Figure 3.5). The test macro-F1 is close to the best validation value (0.686), so the validation set was a fair guide.
 
-**Table 3.9** RNN results on the test set, per class.
+**Table 3.8** RNN results on the test set, per class.
 
 | Class | Precision | Recall | F1 |
 |---|---|---|---|
@@ -231,7 +231,7 @@ On the test set the RNN reaches an accuracy of 79.3% and a macro-F1 of 0.682 (Ta
 
 The RNN finds more of the real neutral reviews than any other model (recall 56.4%), but it also predicts neutral far too often: 18.7% of its test predictions are neutral, against a real share of 8.8%. Many positive (2,403) and negative (1,624) reviews are labelled neutral, which lowers the accuracy and the precision for neutral. Unlike the BiLSTM and the GRU, no adjustment of the neutral class was applied after training, so the effect of the class weights is fully visible. The RNN rarely confuses the two opposite classes: it labels 323 negative reviews as positive and 590 positive reviews as negative, fewer than the BiLSTM (388 and 799).
 
-Compared with the other models (Table 3.5), the RNN is clearly better than the HMM (macro-F1 0.682 against 0.639) but below the gated networks (0.694 for the BiLSTM, 0.705 for the GRU). This is the expected order: the RNN learns word meanings, which the HMM cannot, but without gates it keeps less of a long review than the LSTM and the GRU. The gap to the gated models is small in macro-F1 (about 0.01 to 0.02), partly thanks to the mean pooling; it is larger in accuracy (79.3% against 82.7–83.5%) because of the many neutral predictions.
+Compared with the other models (Table 3.9), the RNN is clearly better than the HMM (macro-F1 0.682 against 0.639) but below the gated networks (0.694 for the BiLSTM, 0.705 for the GRU). This is the expected order: the RNN learns word meanings, which the HMM cannot, but without gates it keeps less of a long review than the LSTM and the GRU. The gap to the gated models is small in macro-F1 (about 0.01 to 0.02), partly thanks to the mean pooling; it is larger in accuracy (79.3% against 82.7–83.5%) because of the many neutral predictions.
 
 ![Figure 3.5](../../reports/figures/cm_sentiment_rnn.png)
 
@@ -239,9 +239,9 @@ Compared with the other models (Table 3.5), the RNN is clearly better than the H
 
 ## 3.6 Comparison
 
-Table 3.5 compares the four models on the same test set, ordered by macro-F1.
+Table 3.9 compares the four models on the same test set, ordered by macro-F1.
 
-**Table 3.5** Sentiment models on the test set (29,335 reviews).
+**Table 3.9** Sentiment models on the test set (29,335 reviews).
 
 | Model | Accuracy | Macro-F1 | F1 negative | F1 neutral | F1 positive | Predicted neutral | Training time |
 |---|---|---|---|---|---|---|---|

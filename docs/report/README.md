@@ -7,8 +7,8 @@ Each section is one Markdown file. Jana merges them into the final Word/PDF repo
 | `01_introduction.md` | 1. Introduction | Jana | written |
 | `02_dataset.md` | 2. Dataset | Jana | written |
 | `03_sentiment.md` | 3. Sentiment (LSTM, HMM, comparison) | Jana | written |
-| `03_sentiment.md` §3.5 + rows in Table 3.5 | GRU | Habiba | written (§3.5.1) |
-| `03_sentiment.md` §3.5 + rows in Table 3.5 | RNN | Nada | written (§3.5.2) |
+| `03_sentiment.md` §3.5 + rows in Table 3.9 | GRU | Habiba | written (§3.5.1) |
+| `03_sentiment.md` §3.5 + rows in Table 3.9 | RNN | Nada | written (§3.5.2) |
 | `04_topics.md` | 4. Topics | Habiba | written |
 | `05_intent.md` | 5. Intent | Nada | written (incl. §5.7 shares over all reviews) |
 | `06_keywords.md` | 6. Keywords | Jana | written |
