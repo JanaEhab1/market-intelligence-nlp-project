@@ -28,7 +28,7 @@ The raw data needed several cleaning steps, implemented in `src/mi/data/preproce
 
 ## 2.3 Labels and split
 
-The dataset has no sentiment labels, so we derive them from the star rating: 1 to 2 stars are **negative**, 3 stars **neutral** and 4 to 5 stars **positive**. The data is split into 80% training data (117,340 reviews) and 20% test data (29,335 reviews). The split is stratified on the sentiment label with a fixed random seed (42), so both parts have the same class proportions and the split is reproducible. Models that need a validation set for tuning or early stopping take it from the training data; the test set is used only once, for the final evaluation.
+The dataset has no sentiment labels, so we derive them from the star rating: 1 to 2 stars are **negative**, 3 stars **neutral** and 4 to 5 stars **positive**. The data is split into 80% training data (117,340 reviews) and 20% test data (29,335 reviews). The split is stratified on the sentiment label with a fixed random seed (42), so both parts have the same class proportions and the split is reproducible. Models that need a validation set for tuning or early stopping take it from the training data; the test set is used only for evaluation, never to choose a setting.
 
 ## 2.4 Exploratory analysis
 

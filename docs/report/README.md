@@ -13,7 +13,7 @@ Each section is one Markdown file. Jana merges them into the final Word/PDF repo
 | `05_intent.md` | 5. Intent | Nada | written (incl. §5.7 shares over all reviews) |
 | `06_keywords.md` | 6. Keywords | Jana | written |
 | `07_competitors_dashboard.md` | 7. Competitor analysis and dashboard | Habiba (§7.1), Nada (§7.2) | §7.1 and §7.2 written; dashboard screenshots to add |
-| `08_conclusion.md` | 8. Conclusion | all | to do |
+| `08_conclusion.md` | 8. Conclusion | Jana | written |
 | `references.md` | References | everyone adds theirs | started |
 
 ## Conventions
