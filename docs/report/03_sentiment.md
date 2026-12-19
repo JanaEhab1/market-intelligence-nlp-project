@@ -9,7 +9,7 @@ Given the text of a review, the model predicts one of three classes: negative, n
 All four models follow the same rules so that their results are comparable:
 
 - They read the cleaned text (`review_clean`) and are trained only on the training set (117,340 reviews).
-- Settings are chosen on a validation set of 10% (11,734 reviews), taken from the training set with a stratified split. The test set (29,335 reviews) is used once, for the final evaluation.
+- Settings are chosen on a validation set of 10% (11,734 reviews), taken from the training set with a stratified split. The test set (29,335 reviews) is used only for evaluation, never to choose a setting. The BiLSTM was evaluated on it twice, before and after the neutral adjustment (Section 3.3). The first result showed that the model predicted neutral too often, but the size of the adjustment was chosen on the validation set.
 - All models are evaluated with the same function (`mi.common.evaluation.evaluate`), which reports accuracy, precision, recall and F1 for each class, the macro-F1 and the confusion matrix.
 
 Because the classes are imbalanced, we regard **macro-F1** as the main measure and accuracy as a second one.
@@ -239,19 +239,31 @@ Compared with the other models (Table 3.5), the RNN is clearly better than the H
 
 ## 3.6 Comparison
 
+Table 3.5 compares the four models on the same test set, ordered by macro-F1.
+
 **Table 3.5** Sentiment models on the test set (29,335 reviews).
 
-| Model | Accuracy | Macro-F1 | F1 negative | F1 neutral | F1 positive | Training time (CPU) |
-|---|---|---|---|---|---|---|
-| BiLSTM | **0.835** | 0.694 | **0.827** | 0.341 | **0.913** | 41 min |
-| HMM | 0.784 | 0.639 | 0.757 | 0.284 | 0.876 | 4 min |
-| GRU | 0.827 | **0.705** | 0.821 | **0.381** | **0.913** | *[X] min (T4 GPU)* |
-| RNN | 0.793 | 0.682 | 0.790 | 0.362 | 0.892 | about 35 s (T4 GPU) |
+| Model | Accuracy | Macro-F1 | F1 negative | F1 neutral | F1 positive | Predicted neutral | Training time |
+|---|---|---|---|---|---|---|---|
+| GRU | 0.827 | **0.705** | 0.821 | **0.381** | **0.913** | 14.1% | *[X] min (T4 GPU)* |
+| BiLSTM | **0.835** | 0.694 | **0.827** | 0.341 | **0.913** | 10.0% | 41 min (CPU) |
+| RNN | 0.793 | 0.682 | 0.790 | 0.362 | 0.892 | 18.7% | about 35 s (T4 GPU) |
+| HMM | 0.784 | 0.639 | 0.757 | 0.284 | 0.876 | 11.3% | 4 min (CPU) |
 
-The BiLSTM is better than the HMM for every class. The largest difference is between positive and negative reviews: the HMM labels 925 negative reviews as positive and 1,192 positive reviews as negative, against 388 and 799 for the BiLSTM. The HMM sees a review only as a sequence of word symbols with two hidden states and has no notion of word meaning, so a phrase such as "not good" is hard for it. The BiLSTM learns word meanings through its embeddings and uses the context on both sides of every word. The HMM also uses only 3,000 different words and 18,000 training reviews, against 24,453 words and 105,606 reviews for the BiLSTM. On the other hand, the HMM trains ten times faster, needs no neural-network library and is easier to inspect.
+The real share of neutral reviews in the test set is 8.8%. The training times were measured on different hardware, so they can only be compared within the same device.
+
+**Neural networks and the HMM.** All three neural networks have a higher F1 than the HMM for every class. The clearest difference is between the two opposite classes: the HMM labels 925 negative reviews as positive and 1,192 positive reviews as negative, against 388 and 799 for the BiLSTM, 323 and 590 for the RNN, and 321 and 581 for the GRU. The HMM sees a review only as a sequence of word symbols with two hidden states and has no notion of word meaning, so a phrase such as "not good" is hard for it. The neural networks learn word meanings through their embeddings. The HMM also uses only 3,000 different words and 18,000 training reviews, against more than 24,000 words and 105,606 reviews for the BiLSTM and the GRU. On the other hand, it trains in 4 minutes on a laptop CPU, ten times faster than the BiLSTM, and is easier to inspect.
+
+**Gated networks and the plain RNN.** The GRU and the BiLSTM are better than the RNN in both accuracy and macro-F1. Part of this gap comes from the neutral adjustment, which the RNN does not have. Without it, the BiLSTM reaches an accuracy of 80.4% and a macro-F1 of 0.691 (Table 3.3), against 79.3% and 0.682 for the RNN. The gated model is still ahead, but only by about 0.01 in both measures. A likely reason why the gap is small is that most reviews are short (the median is 25 words), so there is little long-range context for the gates to preserve.
+
+**GRU and BiLSTM.** The GRU has the best macro-F1 and the BiLSTM the best accuracy. The difference comes almost entirely from the neutral class: the GRU finds 49.5% of the real neutral reviews and the BiLSTM 36.3%, but the GRU also labels more positive and negative reviews as neutral. This partly reflects how the neutral adjustment was chosen (Sections 3.3 and 3.5.1) and not only the networks themselves.
+
+**Limits of the comparison.** The models differ in more than the type of network: tokenisation, layer sizes, pooling, reading direction and the neutral adjustment are not the same. Each model was also trained only once, so differences of about 0.01 could be due to chance. The results therefore show how these four implementations perform, not that one type of network is better in general.
 
 **The neutral class** is the hardest for every model. A three-star review often mixes praise and criticism ("great screen but the battery is weak"), and customers do not use the stars consistently: some give three stars to a review that reads as positive, others four stars to a complaint. Part of the remaining error is therefore noise in the labels rather than a failure of the models.
 
 ## 3.7 Predictions for the other modules
+
+We use the BiLSTM for the predictions that the other modules read, although the GRU has a slightly higher macro-F1 (0.705 against 0.694). These predictions are mainly used to compute the share of each sentiment per brand, so realistic shares matter more here than finding as many neutral reviews as possible. On the test set the BiLSTM predicts 10.0% neutral reviews and the GRU 14.1%, against a real share of 8.8%. The BiLSTM also has the higher accuracy (83.5% against 82.7%). Its weakness is that it predicts slightly too many negative reviews (29.0% against a real share of 27.0%), where the GRU is closer (26.2%).
 
 The final BiLSTM predicts the sentiment of all 146,675 reviews (`python -m mi.sentiment.predict`), which takes about 1.5 minutes. The result, `results/sentiment_predictions.csv`, contains the review id, the predicted class and the model's confidence, and is used by the competitor analysis and the dashboard. On the test part of this file the accuracy is 83.5%, the same as in the evaluation above. The predictions contain 61% positive, 29% negative and 10% neutral reviews, close to the real proportions (64 / 27 / 9%).
