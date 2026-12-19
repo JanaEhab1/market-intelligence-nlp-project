@@ -17,9 +17,11 @@ Sentiment says how customers feel, but not what they are talking about. This mod
 
 There are no aspect labels in the dataset, so a supervised classifier cannot be trained. We therefore use **topic modelling**, which groups reviews by content without labels, and then match each topic to an aspect. The topic model is BERTopic [Grootendorst, 2022], which is built on a pre-trained Transformer and is the project's Transformer model for this task (Section 1). The result, `results/topics.csv`, gives the topic and the aspect of all 146,675 reviews and is used by the competitor analysis (Section 7) and the dashboard.
 
-## 4.2 Hand-labelled reviews for evaluation
+## 4.2 Labelled reviews for evaluation
 
-To measure how well the aspects are found, 250 reviews were labelled by hand with one aspect each (`data/sample/aspects_labeled.csv`). They are the same 250 reviews that were labelled with an intent for Section 5, drawn at random from the 999-review sample (seed 42). Each review gets its **dominant** aspect: the one it talks about most, or "other" if none clearly dominates.
+To measure how well the aspects are found, 250 reviews were labelled with one aspect each (`data/sample/aspects_labeled.csv`). They are the same 250 reviews that were labelled with an intent for Section 5, drawn at random from the 999-review sample (seed 42). Each review gets its **dominant** aspect: the one it talks about most, or "other" if none clearly dominates.
+
+
 
 The labels are very unequal: 100 of the 250 reviews are "other" (many reviews are short and general, such as "great phone, love it"), while price and camera have only 7 reviews each.
 
@@ -40,7 +42,7 @@ In a first trial on the 999-review sample, HDBSCAN's default way of choosing clu
 
 **3. Topic words.** For each topic BERTopic finds its most typical words and two-word phrases with class-based TF-IDF: a word scores high if it is frequent in the topic but rare in the other topics. English stop words and the words "phone" and "cell", which occur in almost every review, are ignored. Table 4.2 shows examples.
 
-**4. From topics to aspects.** 404 topics are too many to name by hand, and naming them by hand would be subjective. Instead, each topic is matched to an aspect automatically. Every aspect has a short description in review-like words, for example "battery life, battery drains fast, charging, charger, holds a charge". These descriptions and each topic are embedded with the same Transformer, and the topic gets the aspect whose description is most similar (cosine similarity). If even the best aspect is less similar than a threshold, the topic becomes "other". The descriptions were written from the aspect definitions, not from the hand-labelled reviews.
+**4. From topics to aspects.** 404 topics are too many to name by hand, and naming them by hand would be subjective. Instead, each topic is matched to an aspect automatically. Every aspect has a short description in review-like words, for example "battery life, battery drains fast, charging, charger, holds a charge". These descriptions and each topic are embedded with the same Transformer, and the topic gets the aspect whose description is most similar (cosine similarity). If even the best aspect is less similar than a threshold, the topic becomes "other". The descriptions were written from the aspect definitions, not from the labelled reviews.
 
 ## 4.4 Choice of settings
 
@@ -125,6 +127,6 @@ Two further reasons limit the results:
 
 - The evaluation uses only 200 test reviews, with as few as 6 for price and camera, so the per-aspect scores are uncertain: one more correct camera review changes its recall by 17 points.
 - Because durability is predicted too often, the number of durability reviews in Table 4.1 (19.2%) is probably too high. The competitor analysis (Section 7.1.5) reads its aspect results as tendencies for this reason.
-- The method could be improved by naming topics with more specific descriptions (for example, adding a "general praise" description that maps to "other"), by allowing more than one aspect per review, or by using the hand labels to train a small classifier on top of the sentence embeddings. The last option would, however, need many more labelled reviews than the 250 we have.
+- The method could be improved by naming topics with more specific descriptions (for example, adding a "general praise" description that maps to "other"), by allowing more than one aspect per review, or by using the labels to train a small classifier on top of the sentence embeddings. The last option would, however, need many more labelled reviews than the 250 we have.
 
 Despite these errors, the method finds aspects without any training labels, and it is clearly better than the simple baseline. Its large, clear topics, such as freezing phones, refunds or battery life, give a useful overview of what customers talk about.
