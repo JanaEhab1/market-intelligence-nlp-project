@@ -21,7 +21,7 @@ There are no aspect labels in the dataset, so a supervised classifier cannot be 
 
 To measure how well the aspects are found, 250 reviews were labelled with one aspect each (`data/sample/aspects_labeled.csv`). They are the same 250 reviews that were labelled with an intent for Section 5, drawn at random from the 999-review sample (seed 42). Each review gets its **dominant** aspect: the one it talks about most, or "other" if none clearly dominates.
 
-
+The labels were assigned by hand by one team member, who read each review and applied the definitions in Section 4.1. The scores in Section 4.5 measure how well the method agrees with these labels.
 
 The labels are very unequal: 100 of the 250 reviews are "other" (many reviews are short and general, such as "great phone, love it"), while price and camera have only 7 reviews each.
 
@@ -125,6 +125,7 @@ Two further reasons limit the results:
 
 ## 4.7 Limitations and possible improvements
 
+- The labels were made by one person. A second labeller for part of the reviews would allow measuring how consistent they are.
 - The evaluation uses only 200 test reviews, with as few as 6 for price and camera, so the per-aspect scores are uncertain: one more correct camera review changes its recall by 17 points.
 - Because durability is predicted too often, the number of durability reviews in Table 4.1 (19.2%) is probably too high. The competitor analysis (Section 7.1.5) reads its aspect results as tendencies for this reason.
 - The method could be improved by naming topics with more specific descriptions (for example, adding a "general praise" description that maps to "other"), by allowing more than one aspect per review, or by using the labels to train a small classifier on top of the sentence embeddings. The last option would, however, need many more labelled reviews than the 250 we have.
