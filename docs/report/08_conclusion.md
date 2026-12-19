@@ -11,7 +11,7 @@ This project turned 146,675 Amazon reviews of unlocked mobile phones from 22 bra
 | Sentiment (3 classes) | GRU | 29,335 | 0.827 | **0.705** |
 | | BiLSTM | 29,335 | **0.835** | 0.694 |
 | | RNN | 29,335 | 0.793 | 0.682 |
-| | HMM | 29,335 | 0.784 | 0.639 |
+| | HMM | 29,335 | 0.783 | 0.639 |
 | Topics (8 aspects) | BERTopic | 200 | 0.455 | 0.445 |
 | Intent (5 classes) | Zero-shot BART | 200 | 0.710 | 0.402 |
 
