@@ -110,7 +110,7 @@ The number of hidden states, the vocabulary size and the number of training revi
 
 ### Results
 
-On the test set the HMM reaches an accuracy of 78.4% and a macro-F1 of 0.639 (Table 3.9, Figure 3.3).
+On the test set the HMM reaches an accuracy of 78.3% and a macro-F1 of 0.639 (Table 3.9, Figure 3.3).
 
 ![Figure 3.3](../../reports/figures/cm_sentiment_hmm.png)
 
@@ -248,7 +248,7 @@ Table 3.9 compares the four models on the same test set, ordered by macro-F1.
 | GRU | 0.827 | **0.705** | 0.821 | **0.381** | **0.913** | 14.1% | not recorded (T4 GPU) |
 | BiLSTM | **0.835** | 0.694 | **0.827** | 0.341 | **0.913** | 10.0% | 41 min (CPU) |
 | RNN | 0.793 | 0.682 | 0.790 | 0.362 | 0.892 | 18.7% | about 35 s (T4 GPU) |
-| HMM | 0.784 | 0.639 | 0.757 | 0.284 | 0.876 | 11.3% | 4 min (CPU) |
+| HMM | 0.783 | 0.639 | 0.757 | 0.284 | 0.876 | 11.3% | 4 min (CPU) |
 
 The real share of neutral reviews in the test set is 8.8%. The training times were measured on different hardware, so they can only be compared within the same device.
 
