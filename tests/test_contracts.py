@@ -6,7 +6,7 @@ from mi.common import RESULT_FILES, load_config, path
 from mi.common.evaluation import evaluate
 
 MODULES = [
-    "mi.data.preprocess", "mi.sentiment.lstm", "mi.sentiment.rnn", "mi.sentiment.transformer",
+    "mi.data.preprocess", "mi.sentiment.lstm", "mi.sentiment.rnn", "mi.sentiment.hmm",
     "mi.topics.model", "mi.keywords.extract", "mi.intent.classify",
     "mi.competitors.analysis",
 ]

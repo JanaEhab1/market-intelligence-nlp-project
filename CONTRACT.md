@@ -77,7 +77,7 @@ On 14 Dec the TA wrote: *"in any project, apply ALL of the following: RNN, LSTM,
 | **Analysis / application part** | Keywords per brand | Competitor analysis | Dashboard, including a page comparing the sentiment models |
 | **Final-delivery duty** | Data pipeline (done), merge the report, submit | Merge the slides | Live demo, clean-clone run-through |
 
-Fine-tuning DistilBERT for sentiment is now **optional** (Jana, if there's time), since BERTopic and zero-shot already cover the Transformer requirement. The LDA and TF-IDF baselines are dropped: they aren't on the TA's list.
+Fine-tuning DistilBERT for sentiment was optional and is **not done**: BERTopic and zero-shot already cover the Transformer requirement. The LDA and TF-IDF baselines are dropped: they aren't on the TA's list.
 
 **Shared files.** Everyone depends on these, so **tell the others before you change them** (the change still goes through a PR, like everything else):
 `src/mi/common/`, `configs/config.yaml`, `requirements.txt`, `README.md`, `CONTRACT.md`, `pyproject.toml`.
