@@ -2,6 +2,8 @@
 
 [Bengio et al., 1994] Bengio, Y., Simard, P., & Frasconi, P. (1994). Learning long-term dependencies with gradient descent is difficult. *IEEE Transactions on Neural Networks*, 5(2), 157–166.
 
+[Campello et al., 2013] Campello, R. J. G. B., Moulavi, D., & Sander, J. (2013). Density-based clustering based on hierarchical density estimates. In *Advances in Knowledge Discovery and Data Mining (PAKDD 2013)*, Lecture Notes in Computer Science 7819 (pp. 160–172). Springer.
+
 [Carbonell & Goldstein, 1998] Carbonell, J., & Goldstein, J. (1998). The use of MMR, diversity-based reranking for reordering documents and producing summaries. In *Proceedings of the 21st Annual International ACM SIGIR Conference on Research and Development in Information Retrieval* (pp. 335–336).
 
 [Cho et al., 2014] Cho, K., van Merriënboer, B., Gulcehre, C., Bahdanau, D., Bougares, F., Schwenk, H., & Bengio, Y. (2014). Learning phrase representations using RNN encoder-decoder for statistical machine translation. In *Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)* (pp. 1724–1734).
@@ -9,6 +11,8 @@
 [Elman, 1990] Elman, J. L. (1990). Finding structure in time. *Cognitive Science*, 14(2), 179–211.
 
 [Grootendorst, 2020] Grootendorst, M. (2020). *KeyBERT: Minimal keyword extraction with BERT*. https://github.com/MaartenGr/KeyBERT
+
+[Grootendorst, 2022] Grootendorst, M. (2022). *BERTopic: Neural topic modeling with a class-based TF-IDF procedure*. arXiv:2203.05794.
 
 [hmmlearn] hmmlearn developers. *hmmlearn: Hidden Markov Models in Python*. https://github.com/hmmlearn/hmmlearn
 
@@ -21,6 +25,10 @@
 [Lewis et al., 2020] Lewis, M., Liu, Y., Goyal, N., Ghazvininejad, M., Mohamed, A., Levy, O., Stoyanov, V., & Zettlemoyer, L. (2020). BART: Denoising sequence-to-sequence pre-training for natural language generation, translation, and comprehension. In *Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (ACL)* (pp. 7871–7880).
 
 [Loshchilov & Hutter, 2019] Loshchilov, I., & Hutter, F. (2019). Decoupled weight decay regularization. In *International Conference on Learning Representations (ICLR)*.
+
+[McInnes et al., 2017] McInnes, L., Healy, J., & Astels, S. (2017). hdbscan: Hierarchical density based clustering. *Journal of Open Source Software*, 2(11), 205.
+
+[McInnes et al., 2018] McInnes, L., Healy, J., & Melville, J. (2018). *UMAP: Uniform manifold approximation and projection for dimension reduction*. arXiv:1802.03426.
 
 [Pascanu et al., 2013] Pascanu, R., Mikolov, T., & Bengio, Y. (2013). On the difficulty of training recurrent neural networks. In *Proceedings of the 30th International Conference on Machine Learning (ICML)* (pp. 1310–1318).
 

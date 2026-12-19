@@ -245,7 +245,7 @@ Table 3.5 compares the four models on the same test set, ordered by macro-F1.
 
 | Model | Accuracy | Macro-F1 | F1 negative | F1 neutral | F1 positive | Predicted neutral | Training time |
 |---|---|---|---|---|---|---|---|
-| GRU | 0.827 | **0.705** | 0.821 | **0.381** | **0.913** | 14.1% | *[X] min (T4 GPU)* |
+| GRU | 0.827 | **0.705** | 0.821 | **0.381** | **0.913** | 14.1% | not recorded (T4 GPU) |
 | BiLSTM | **0.835** | 0.694 | **0.827** | 0.341 | **0.913** | 10.0% | 41 min (CPU) |
 | RNN | 0.793 | 0.682 | 0.790 | 0.362 | 0.892 | 18.7% | about 35 s (T4 GPU) |
 | HMM | 0.784 | 0.639 | 0.757 | 0.284 | 0.876 | 11.3% | 4 min (CPU) |
