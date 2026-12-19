@@ -9,7 +9,7 @@ Given the text of a review, the model predicts one of three classes: negative, n
 All four models follow the same rules so that their results are comparable:
 
 - They read the cleaned text (`review_clean`) and are trained only on the training set (117,340 reviews).
-- Settings are chosen on a validation set of 10% (11,734 reviews), taken from the training set with a stratified split. The test set (29,335 reviews) is used once, for the final evaluation.
+- Settings are chosen on a validation set of 10% (11,734 reviews), taken from the training set with a stratified split. The test set (29,335 reviews) is used only for evaluation, never to choose a setting. The BiLSTM was evaluated on it twice, before and after the neutral adjustment (Section 3.3). The first result showed that the model predicted neutral too often, but the size of the adjustment was chosen on the validation set.
 - All models are evaluated with the same function (`mi.common.evaluation.evaluate`), which reports accuracy, precision, recall and F1 for each class, the macro-F1 and the confusion matrix.
 
 Because the classes are imbalanced, we regard **macro-F1** as the main measure and accuracy as a second one.
