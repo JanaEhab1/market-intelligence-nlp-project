@@ -183,7 +183,59 @@ The two models are close, and the GRU is the smaller of the two. A likely reason
 
 ### 3.5.2 RNN
 
-*[To be added by Nada: model, settings, training and results, in the same structure as Sections 3.3 and 3.4.]*
+#### Model
+
+A recurrent neural network (RNN) [Elman, 1990] is the simplest network for sequences. It reads the review one token at a time and keeps a single hidden vector as its memory. At every token the new hidden vector is computed from the current word and the previous hidden vector, through one weight matrix and a tanh function. Unlike the LSTM and the GRU it has **no gates**, so it cannot decide what to keep or forget. When the error is passed back through many time steps, it is multiplied by the same matrix again and again, so it tends to shrink to nothing (vanishing gradients) or to grow very large (exploding gradients) [Bengio et al., 1994]. In practice a plain RNN therefore remembers mostly the last part of a long text. We include it as the baseline for the gated networks.
+
+Our model, written in PyTorch in `src/mi/sentiment/rnn.py`, has four steps:
+
+1. **Tokens.** The cleaned review is lower-cased and split into words. "!" and "?" are kept as separate tokens because they carry feeling; other punctuation is dropped. The vocabulary is built from the training part only (words seen at least twice, at most 30,000 words); other words become an "unknown" token. Reviews are cut or padded to 200 tokens.
+2. **Embedding.** Each word id is mapped to a learned vector of 128 numbers.
+3. **RNN and pooling.** A one-layer, one-direction RNN with 128 hidden units reads the review. Instead of using only the last hidden vector, we take the **mean of the hidden vectors over the real (non-padding) tokens**. Because a plain RNN forgets the beginning of long reviews, the mean lets words from the whole review reach the classifier.
+4. **Output.** Dropout (rate 0.3) and a linear layer map the pooled vector to three scores, one per class.
+
+#### Training
+
+The setup follows Section 3.2. The model is trained with Adam (learning rate 0.001, batches of 128 reviews) and a cross-entropy loss with the same inverse-frequency class weights as the BiLSTM (negative 1.24, neutral 3.77, positive 0.52). Two measures are specific to the RNN:
+
+- **Gradient clipping.** Before every update the gradients are scaled down if their total norm is above 1.0 [Pascanu et al., 2013]. This prevents the exploding gradients that a plain RNN is prone to.
+- **Early stopping.** After each epoch the macro-F1 on the validation set is computed and the best model is kept. Training stops when it has not improved for two epochs, with at most eight epochs.
+
+The full training ran on a T4 GPU in Google Colab and took about 4 seconds per epoch (Table 3.8). The validation macro-F1 is highest after epoch 6 and then falls, while the training loss keeps falling: the model starts to overfit. The model from epoch 6 is kept.
+
+**Table 3.8** Training of the RNN.
+
+| Epoch | Training loss | Validation macro-F1 |
+|---|---|---|
+| 1 | 0.772 | 0.660 |
+| 2 | 0.657 | 0.647 |
+| 3 | 0.609 | 0.667 |
+| 4 | 0.573 | 0.678 |
+| 5 | 0.537 | 0.676 |
+| 6 | 0.505 | **0.686** |
+| 7 | 0.471 | 0.682 |
+| 8 | 0.433 | 0.676 |
+
+#### Results
+
+On the test set the RNN reaches an accuracy of 79.3% and a macro-F1 of 0.682 (Table 3.9, Figure 3.5). The test macro-F1 is close to the best validation value (0.686), so the validation set was a fair guide.
+
+**Table 3.9** RNN results on the test set, per class.
+
+| Class | Precision | Recall | F1 |
+|---|---|---|---|
+| Negative | 0.830 | 0.754 | 0.790 |
+| Neutral | 0.266 | 0.564 | 0.362 |
+| Positive | 0.950 | 0.841 | 0.892 |
+| **Macro average** | | | **0.682** |
+
+The RNN finds more of the real neutral reviews than any other model (recall 56.4%), but it also predicts neutral far too often: 18.7% of its test predictions are neutral, against a real share of 8.8%. Many positive (2,403) and negative (1,624) reviews are labelled neutral, which lowers the accuracy and the precision for neutral. Unlike the BiLSTM and the GRU, no adjustment of the neutral class was applied after training, so the effect of the class weights is fully visible. The RNN rarely confuses the two opposite classes: it labels 323 negative reviews as positive and 590 positive reviews as negative, fewer than the BiLSTM (388 and 799).
+
+Compared with the other models (Table 3.5), the RNN is clearly better than the HMM (macro-F1 0.682 against 0.639) but below the gated networks (0.694 for the BiLSTM, 0.705 for the GRU). This is the expected order: the RNN learns word meanings, which the HMM cannot, but without gates it keeps less of a long review than the LSTM and the GRU. The gap to the gated models is small in macro-F1 (about 0.01 to 0.02), partly thanks to the mean pooling; it is larger in accuracy (79.3% against 82.7–83.5%) because of the many neutral predictions.
+
+![Figure 3.5](../../reports/figures/cm_sentiment_rnn.png)
+
+**Figure 3.5** Confusion matrix of the RNN (test set).
 
 ## 3.6 Comparison
 
@@ -194,7 +246,7 @@ The two models are close, and the GRU is the smaller of the two. A likely reason
 | BiLSTM | **0.835** | 0.694 | **0.827** | 0.341 | **0.913** | 41 min |
 | HMM | 0.784 | 0.639 | 0.757 | 0.284 | 0.876 | 4 min |
 | GRU | 0.827 | **0.705** | 0.821 | **0.381** | **0.913** | *[X] min (T4 GPU)* |
-| RNN | *tbd* | | | | | |
+| RNN | 0.793 | 0.682 | 0.790 | 0.362 | 0.892 | about 35 s (T4 GPU) |
 
 The BiLSTM is better than the HMM for every class. The largest difference is between positive and negative reviews: the HMM labels 925 negative reviews as positive and 1,192 positive reviews as negative, against 388 and 799 for the BiLSTM. The HMM sees a review only as a sequence of word symbols with two hidden states and has no notion of word meaning, so a phrase such as "not good" is hard for it. The BiLSTM learns word meanings through its embeddings and uses the context on both sides of every word. The HMM also uses only 3,000 different words and 18,000 training reviews, against 24,453 words and 105,606 reviews for the BiLSTM. On the other hand, the HMM trains ten times faster, needs no neural-network library and is easier to inspect.
 

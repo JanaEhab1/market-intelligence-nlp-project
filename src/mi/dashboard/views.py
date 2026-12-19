@@ -325,9 +325,13 @@ def try_it(mock: bool) -> None:
         if st.button("Run the zero-shot model") and text.strip():
             from mi.intent import classify
 
-            scores = classify.score([text], classify.load_settings()["template"], pipe=_zero_shot())[0]
-            label, conf = classify.decide([scores], classify.load_settings()["threshold"])
+            settings = classify.load_settings()  # the v2 settings chosen on the dev labels
+            scores = classify.score([text], settings["template"], pipe=_zero_shot(),
+                                    multi_label=settings["multi_label"])[0]
+            label, conf = classify.decide([scores], settings["threshold"], settings["rare_threshold"])
             st.metric("Intent", label[0], help=f"confidence {conf[0]:.0%}")
+            st.caption(f"Each intent is scored on its own; below {settings['threshold']:.0%} for all "
+                       "of them, the review counts as \"other\".")
             bars = pd.DataFrame({"intent": list(scores), "score": list(scores.values())})
             st.altair_chart(alt.Chart(bars).mark_bar(cornerRadiusEnd=4).encode(
                 y=alt.Y("intent:N", sort="-x", title=None), x=alt.X("score:Q", scale=alt.Scale(domain=[0, 1])),
