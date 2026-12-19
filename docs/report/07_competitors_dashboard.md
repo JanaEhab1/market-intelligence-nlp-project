@@ -73,7 +73,7 @@ The brand shares are based on *predicted* sentiment, so we checked them against 
 
 **Pain points and opportunities.** Durability is the first pain point of 21 of the 22 brands and among the top three of all 22 (Table 7.2, Figure 7.2). It covers phones that break or stop working after some time, and it accounts for 39.9% of all negative reviews with a specific aspect. Delivery and seller problems (18.5%), which in this dataset include phones that arrive used, damaged or not as described, and battery problems (16.1%) follow. Battery has the highest *rate* of complaints: almost half (49.3%) of all battery reviews are negative. Price, on the other hand, is rarely a complaint: only 10.4% of the reviews about price are negative, since most of them praise the value for money.
 
-For a phone maker or seller, these three aspects are the main opportunities: phones that last, honest descriptions and careful delivery (especially for refurbished phones), and a battery that lasts. Every competitor is criticised for them, so improving on them is a way to stand out. Price and camera, in contrast, are areas where most customers are already satisfied.
+For a phone maker or seller, these three aspects are the main opportunities: phones that last, honest descriptions and careful delivery (especially for refurbished phones), and a battery that lasts. Most competitors are criticised for them, so improving on them is a way to stand out. Price and camera, in contrast, are areas where most customers are already satisfied.
 
 **Table 7.2** Aspects over all brands (`results/competitor_opportunities.csv`).
 
