@@ -1,4 +1,4 @@
-"""The data and hand-off contracts from CONTRACT.md, in code.
+"""The formats of the data and hand-off files that the modules share.
 
 Every module reads and writes exactly these columns. Changing anything here
 needs a PR approved by the whole team, because it breaks the other modules.
@@ -28,7 +28,7 @@ RESULT_FILES = {
     "competitors": ("competitor_summary.csv", ["brand", "n_reviews", "pct_positive", "pct_negative", "avg_rating", "top_pain_points"]),
 }
 
-# Labelling agreement between Nada (intent) and Habiba (aspects): CONTRACT.md section 3a.
+# Labelling agreement between Nada (intent) and Habiba (aspects).
 # One label per review: the dominant one.
 INTENT_LABELS = [
     "complaint",   # reports a problem, defect or disappointment

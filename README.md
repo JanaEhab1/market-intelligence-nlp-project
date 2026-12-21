@@ -10,8 +10,6 @@ The system reads thousands of Amazon reviews of unlocked mobile phones and turns
 
 The results are shown in a Streamlit dashboard.
 
-**Team rules, ownership and timeline:** see [CONTRACT.md](CONTRACT.md).
-
 ## Techniques
 | Task | Models | Evaluation |
 |---|---|---|
@@ -21,7 +19,7 @@ The results are shown in a Streamlit dashboard.
 | Intent / pain points | zero-shot **Transformer** | accuracy + confusion matrix on 250 hand-labelled reviews |
 | Competitor insights | aggregation of all the above per brand | n/a |
 
-The course requires all five of RNN, LSTM, GRU, HMM and Transformer; who owns which is in [CONTRACT.md](CONTRACT.md) §1.
+The course requires all five of RNN, LSTM, GRU, HMM and Transformer. Jana built the LSTM and HMM, Habiba BERTopic and the GRU, and Nada the zero-shot intent model and the RNN.
 
 **Dataset:** [Amazon Reviews: Unlocked Mobile Phones](https://www.kaggle.com/datasets/PromptCloudHQ/amazon-reviews-unlocked-mobile-phones) (PromptCloud, Kaggle). The labels come from the star ratings: 1–2★ negative, 3★ neutral, 4–5★ positive. The data is split 80/20, stratified, with seed 42.
 
@@ -41,7 +39,7 @@ pip install -e .                  # makes `import mi` work everywhere
    kaggle auth login
    ```
    This opens the browser, where you click **Allow**. If that doesn't work, go to kaggle.com → profile picture → **Settings** → **API** → **Generate New Token**, and save only the token text in a file named `access_token` in `C:\Users\<you>\.kaggle\` (Mac/Linux: `~/.kaggle/`).
-2. **Never commit or share your token** (see CONTRACT.md, section 2).
+2. **Never commit or share your token**.
 3. Run:
 ```bash
 python scripts/download_data.py      # -> data/raw/

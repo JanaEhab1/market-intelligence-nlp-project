@@ -1,6 +1,6 @@
 """Hand-labelling sheet for the 250 aspect reviews. Owner: Habiba.
 
-Agreement (CONTRACT.md section 3a): Habiba labels the same 250 reviews as Nada
+Agreement: Habiba labels the same 250 reviews as Nada
 (ids in data/sample/label_ids_250.csv) with ONE aspect each, the dominant one.
 The allowed aspects are ASPECT_LABELS in mi.common.schemas.
 

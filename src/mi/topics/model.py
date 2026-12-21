@@ -11,7 +11,7 @@ How it works:
      Transformer, and the closest aspect wins if it is close enough;
      otherwise the topic is "other". So no topic is labelled by hand.
 
-Evaluation (CONTRACT.md section 3a): the 250 hand labels in
+Evaluation: the 250 hand labels in
 data/sample/aspects_labeled.csv are split (seed 42) into 50 dev and 200 test
 reviews. The dev reviews choose the matching settings (topic words or
 topic centre, similarity threshold, what to do with outliers); the 200 test

@@ -1,7 +1,7 @@
 """RNN sentiment classifier. Owner: Nada.
 
 Part of the course requirement to use all of RNN, LSTM, GRU, HMM and
-Transformer (see CONTRACT.md section 1). All sentiment models use the same
+Transformer. All sentiment models use the same
 data, so the report can compare them on the same test set.
 
 Input : data/processed/train.csv, test.csv (column review_clean -> sentiment_label,

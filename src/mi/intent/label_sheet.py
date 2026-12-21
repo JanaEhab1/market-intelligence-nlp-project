@@ -1,6 +1,6 @@
 """Pick the 250 reviews that Nada and Habiba both hand-label. Owner: Nada.
 
-Agreement (CONTRACT.md section 3a): both of us label the SAME 250 reviews,
+Agreement: both of us label the SAME 250 reviews,
 drawn from data/sample/sample.csv with the project seed, so intent and aspect
 labels can later be cross-tabulated (e.g. complaints about the battery).
 

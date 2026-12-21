@@ -1,7 +1,7 @@
 """Raw Kaggle CSV -> data/processed/{clean,train,test}.csv. Owner: Jana.
 
 Run:  python -m mi.data.preprocess
-This is the one hard blocker for the team (see CONTRACT.md), so it is
+This is the one hard blocker for the team, so it is
 implemented first. Output columns are fixed by mi.common.schemas.
 """
 import re

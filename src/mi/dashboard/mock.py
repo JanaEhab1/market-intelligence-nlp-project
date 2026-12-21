@@ -1,6 +1,6 @@
 """Mock result files so the dashboard can be built before the real ones exist. Owner: Nada.
 
-Builds every hand-off file from CONTRACT.md section 3, in exactly the
+Builds every hand-off file from mi.common.schemas, in exactly the
 RESULT_FILES formats, from the 999 reviews in data/sample/sample.csv, plus
 fake metrics_*.json files. The values come from simple keyword rules and
 random noise: they are NOT model results. Every file lands in results/mock/,

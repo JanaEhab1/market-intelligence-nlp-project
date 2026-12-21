@@ -1,4 +1,4 @@
-# Shared file: change only through a reviewed PR (see CONTRACT.md).
+# Shared file: change only through a reviewed PR.
 
 paths:
   raw_dir: data/raw

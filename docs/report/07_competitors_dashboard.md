@@ -13,7 +13,7 @@ The previous sections each answer one question about a single review: how the cu
 
 ### 7.1.2 Method
 
-The analysis (`src/mi/competitors/analysis.py`) does not train a model. It joins the result files of the other modules by `review_id`, as the project's data contract requires, so it never runs their code:
+The analysis (`src/mi/competitors/analysis.py`) does not train a model. It joins the result files of the other modules by `review_id`, following the project's rule that modules exchange only files, so it never runs their code:
 
 - the brand and the star rating from the cleaned data (`clean.csv`),
 - the predicted sentiment from the BiLSTM (`sentiment_predictions.csv`, Section 3.7),
@@ -137,7 +137,7 @@ streamlit run src/mi/dashboard/app.py
 
 ### Design: the dashboard only reads files
 
-A rule of the team contract (`CONTRACT.md`) is that the modules never import each other's code. They exchange results through files in `results/`, keyed by `review_id`, in the formats fixed in `RESULT_FILES` in `src/mi/common/schemas.py`. The dashboard follows the same rule: it reads only these files and the cleaned review table, and joins them on `review_id` (`src/mi/dashboard/data.py`).
+A rule of the project is that the modules never import each other's code. They exchange results through files in `results/`, keyed by `review_id`, in the formats fixed in `RESULT_FILES` in `src/mi/common/schemas.py`. The dashboard follows the same rule: it reads only these files and the cleaned review table, and joins them on `review_id` (`src/mi/dashboard/data.py`).
 
 **Table 7.4** Files read by the dashboard.
 
@@ -153,7 +153,7 @@ A rule of the team contract (`CONTRACT.md`) is that the modules never import eac
 
 Two design choices made it possible to build the dashboard before the real results existed and to keep it robust:
 
-- **Mock mode.** `python -m mi.dashboard.mock` writes fake files in exactly the contract formats, based on the 999 reviews of `sample.csv`. A switch in the sidebar shows the dashboard on these files, with a warning that the numbers are not real. The dashboard was developed on mocks and worked on the real files without changes to the page logic.
+- **Mock mode.** `python -m mi.dashboard.mock` writes fake files in exactly the same formats, based on the 999 reviews of `sample.csv`. A switch in the sidebar shows the dashboard on these files, with a warning that the numbers are not real. The dashboard was developed on mocks and worked on the real files without changes to the page logic.
 - **Missing files are expected.** If a file does not exist yet, the page shows a note naming the missing file and its owner instead of failing. Tests (`tests/test_dashboard.py`) render every page both on the mocks and on the real results and fail on any exception.
 
 Large files are read once and cached; the cache is refreshed when a file changes.

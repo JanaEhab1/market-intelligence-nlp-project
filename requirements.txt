@@ -1,4 +1,4 @@
-# Shared file: change only through a reviewed PR (see CONTRACT.md).
+# Shared file: change only through a reviewed PR.
 # Core
 pandas>=2.1
 numpy>=1.26
