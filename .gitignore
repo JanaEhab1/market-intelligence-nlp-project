@@ -1,4 +1,4 @@
-# Data and models (never commit)
+# Data (never commit) and models (only the trained sentiment models are committed)
 data/raw/*
 data/processed/*
 !data/raw/.gitkeep
@@ -8,6 +8,10 @@ models/*
 *.pt
 *.bin
 *.safetensors
+!models/sentiment_bilstm.pt
+!models/sentiment_gru.pt
+!models/sentiment_rnn.pt
+!models/sentiment_hmm.pkl
 *.zip
 
 # Secrets

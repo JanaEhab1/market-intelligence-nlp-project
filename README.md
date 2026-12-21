@@ -72,7 +72,7 @@ data/sample/    small real sample + hand labels (committed)
 scripts/        download_data.py, make_sample.py
 src/mi/         common/ data/ sentiment/ topics/ keywords/ intent/ competitors/ dashboard/
 notebooks/      <topic>.ipynb
-models/         trained weights                (git-ignored)
+models/         trained sentiment models
 results/        predictions + metrics: the hand-off files between modules
 reports/figures confusion matrices and charts
 docs/           report and presentation

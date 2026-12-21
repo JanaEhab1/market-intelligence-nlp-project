@@ -1,7 +1,7 @@
 """HMM sentiment classifier.
 
 Input : data/processed/train.csv, test.csv (column review_clean -> sentiment_label)
-Output: models/sentiment_hmm.pkl (git-ignored)
+Output: models/sentiment_hmm.pkl
         results/metrics_sentiment_hmm.json  (via mi.common.evaluation.evaluate)
         reports/figures/cm_sentiment_hmm.png
 Run   : python -m mi.sentiment.hmm
@@ -141,4 +141,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    # Run the imported module, so the pickle names the class as mi.sentiment.hmm.HMMSentiment
+    # and other scripts (e.g. the dashboard) can load it.
+    from mi.sentiment import hmm
+
+    hmm.main()
