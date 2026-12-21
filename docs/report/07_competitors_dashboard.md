@@ -154,7 +154,7 @@ A rule of the project is that the modules never import each other's code. They e
 Two design choices made it possible to build the dashboard before the real results existed and to keep it robust:
 
 - **Mock mode.** `python -m mi.dashboard.mock` writes fake files in exactly the same formats, based on the 999 reviews of `sample.csv`. A switch in the sidebar shows the dashboard on these files, with a warning that the numbers are not real. The dashboard was developed on mocks and worked on the real files without changes to the page logic.
-- **Missing files are expected.** If a file does not exist yet, the page shows a note naming the missing file and its owner instead of failing. Tests (`tests/test_dashboard.py`) render every page both on the mocks and on the real results and fail on any exception.
+- **Missing files are expected.** If a file does not exist yet, the page shows a note naming the missing file instead of failing. Tests (`tests/test_dashboard.py`) render every page both on the mocks and on the real results and fail on any exception.
 
 Large files are read once and cached; the cache is refreshed when a file changes.
 
@@ -165,7 +165,7 @@ Large files are read once and cached; the cache is refreshed when a file changes
 3. **Competitors.** Brands side by side, the share of negative reviews per topic for each brand ("where each brand loses"), and the topics with the most complaints across all brands (opportunities).
 4. **Intent.** The share of each intent, the intent mix per brand, intent against sentiment, and the quality of the zero-shot model on the hand-labelled test reviews.
 5. **Model results.** The four sentiment models (RNN, BiLSTM, GRU, HMM) in one table with accuracy, macro-F1 and F1 per class, bar charts of macro-F1 and accuracy, and the four confusion matrices; below, the topic and intent models.
-6. **Try it.** A text box for a new review: the RNN predicts its sentiment immediately, and on request the zero-shot model predicts its intent and shows the score of every intent. Both use exactly the saved models and settings, so the demonstration matches the evaluated models.
+6. **Try it.** A text box for a new review. The user picks one of the four sentiment models (RNN, BiLSTM, GRU, HMM), which predicts the sentiment immediately; on request the zero-shot model predicts the intent and shows the score of every intent. These are exactly the saved models and settings, so the demonstration matches the evaluated models. BERTopic is listed but does not run live, because its fitted model was not saved; the page refers to its results in *Brand view*.
 
 Colours follow one fixed scheme on every page: the same colour always means the same sentiment, intent or model, and "other" is always grey.
 
@@ -195,4 +195,4 @@ Figures 7.4 to 7.9 show the six pages on the real results of all 146,675 reviews
 
 ![Figure 7.9](../../reports/figures/dashboard_try_it.png)
 
-**Figure 7.9** *Try it*: a mixed review typed in by hand. The RNN predicts neutral, and the zero-shot model predicts complaint, with a score for every intent.
+**Figure 7.9** *Try it*: a negative review typed in by hand. The BiLSTM predicts negative, and the zero-shot model predicts complaint, with a score for every intent.
