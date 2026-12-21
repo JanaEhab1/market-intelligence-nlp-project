@@ -8,7 +8,7 @@ a problem with the phone." and picks the most likely one (Yin et al., 2019).
 Each intent is scored on its own (multi_label=True): the model gives the
 probability that the review entails that hypothesis, independently of the
 others. The review gets the "dominant" intent, like the hand-labelling rule
-(CONTRACT.md 3a): suggestion and comparison are rare, so they only win when
+(report, section 5.2): suggestion and comparison are rare, so they only win when
 their score passes a stricter "rare" threshold; otherwise the stronger of
 complaint/praise wins. If no intent passes the "other" threshold -> "other".
 
@@ -17,7 +17,7 @@ softmax (multi_label=False, scores sum to 1) and had no rare threshold. Test
 accuracy 0.625, macro-F1 0.313; it never predicted "other" and over-predicted
 comparison (17% of all reviews vs ~1% in the hand labels). v2 is this code.
 
-The dataset has no intent labels, so (agreement: CONTRACT.md section 3a):
+The dataset has no intent labels, so (see the report, section 5.2):
   1. Hand-label the shared 250 reviews (python -m mi.intent.label_sheet)
      -> data/sample/intent_labeled.csv (review_id, intent). Commit it.
   2. Split the 250 labels into 50 dev and 200 test reviews (seed 42).
