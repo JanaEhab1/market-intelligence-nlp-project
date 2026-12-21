@@ -135,9 +135,9 @@ The dashboard brings the results of all modules together for a reader who is not
 streamlit run src/mi/dashboard/app.py
 ```
 
-### Design: the dashboard only reads files
+### Design: the dashboard reads files
 
-A rule of the project is that the modules never import each other's code. They exchange results through files in `results/`, keyed by `review_id`, in the formats fixed in `RESULT_FILES` in `src/mi/common/schemas.py`. The dashboard follows the same rule: it reads only these files and the cleaned review table, and joins them on `review_id` (`src/mi/dashboard/data.py`).
+A rule of the project is that the modules never import each other's code. They exchange results through files in `results/`, keyed by `review_id`, in the formats fixed in `RESULT_FILES` in `src/mi/common/schemas.py`. The dashboard follows the same rule: it reads only these files and the cleaned review table, and joins them on `review_id` (`src/mi/dashboard/data.py`). The one exception is the *Try it* page: a newly typed review has no stored result, so this page loads the trained sentiment models committed in `models/` (RNN, BiLSTM, GRU, HMM) and the zero-shot model, and runs the one the user picks.
 
 **Table 7.4** Files read by the dashboard.
 
@@ -169,4 +169,30 @@ Large files are read once and cached; the cache is refreshed when a file changes
 
 Colours follow one fixed scheme on every page: the same colour always means the same sentiment, intent or model, and "other" is always grey.
 
-*[Screenshots of the pages on the real data to be added before submission.]*
+### The pages on the real data
+
+Figures 7.4 to 7.9 show the six pages on the real results of all 146,675 reviews (mock mode off).
+
+![Figure 7.4](../../reports/figures/dashboard_overview.png)
+
+**Figure 7.4** *Overview*: size of the dataset, and the predicted sentiment of each brand, sorted by the share of positive reviews.
+
+![Figure 7.5](../../reports/figures/dashboard_brand.png)
+
+**Figure 7.5** *Brand view* for Samsung: topics of the negative reviews, intents of all its reviews, and keywords.
+
+![Figure 7.6](../../reports/figures/dashboard_competitors.png)
+
+**Figure 7.6** *Competitors*: the brand summary, the share of negative reviews per brand and topic, and the topics with the most negative reviews. Cells can rest on very few reviews: the darkest one (Casio, screen) is a single review. Figure 7.3 leaves out such cells.
+
+![Figure 7.7](../../reports/figures/dashboard_intent.png)
+
+**Figure 7.7** *Intent*: share of each intent, intent mix per brand, intent against predicted sentiment, and the test results of the zero-shot model.
+
+![Figure 7.8](../../reports/figures/dashboard_models.png)
+
+**Figure 7.8** *Model results*: the four sentiment models on the same 29,335 test reviews, with their confusion matrices.
+
+![Figure 7.9](../../reports/figures/dashboard_try_it.png)
+
+**Figure 7.9** *Try it*: a mixed review typed in by hand. The RNN predicts neutral, and the zero-shot model predicts complaint, with a score for every intent.

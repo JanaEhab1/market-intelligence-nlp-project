@@ -17,16 +17,16 @@ SENTIMENT_COLORS = {"negative": "#ec4647", "neutral": "#a3a3a3", "positive": "#2
 CATEGORICAL = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 OTHER_GREY = "#a3a3a3"
 INTENT_COLORS = {label: (OTHER_GREY if label == "other" else CATEGORICAL[i]) for i, label in enumerate(INTENT_LABELS)}
-SENTIMENT_MODELS = ["rnn", "bilstm", "gru", "hmm"]  # Nada, Jana, Habiba, Jana
-MODEL_NAMES = {"rnn": "RNN (Nada)", "bilstm": "BiLSTM (Jana)", "gru": "GRU (Habiba)", "hmm": "HMM (Jana)"}
+SENTIMENT_MODELS = ["rnn", "bilstm", "gru", "hmm"]
+MODEL_NAMES = {"rnn": "RNN", "bilstm": "BiLSTM", "gru": "GRU", "hmm": "HMM"}
 
 
 def _scale(mapping: dict) -> alt.Scale:
     return alt.Scale(domain=list(mapping), range=list(mapping.values()))
 
 
-def _missing(what: str, owner: str) -> None:
-    st.info(f"**{what}** is not available yet (made by {owner}). Use the mock data in the sidebar to preview this.")
+def _missing(what: str) -> None:
+    st.info(f"**{what}** is not available yet. Use the mock data in the sidebar to preview this.")
 
 
 def _share(df: pd.DataFrame, by: str, col: str) -> pd.DataFrame:
@@ -67,7 +67,7 @@ def overview(mock: bool) -> None:
     st.header("Overview")
     df = data.joined(mock)
     if df is None:
-        _missing("The review table", "Jana")
+        _missing("The review table")
         return
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Reviews", f"{len(df):,}")
@@ -81,7 +81,7 @@ def overview(mock: bool) -> None:
     order = (share[share["sentiment"] == "positive"].sort_values("share", ascending=False)["brand"].tolist())
     st.subheader("Sentiment share per brand")
     chart = alt.Chart(share).mark_bar(stroke="white", strokeWidth=2).encode(
-        y=alt.Y("brand:N", sort=order, title=None),
+        y=alt.Y("brand:N", sort=order, title=None, axis=alt.Axis(labelOverlap=False)),  # name every brand
         x=alt.X("share:Q", stack="normalize", axis=alt.Axis(format="%"), title="share of reviews"),
         color=alt.Color("sentiment:N", scale=_scale(SENTIMENT_COLORS), sort=SENTIMENT_LABELS,
                         legend=alt.Legend(orient="top", title=None)),
@@ -102,7 +102,7 @@ def brand_view(mock: bool) -> None:
     st.header("Brand view")
     df = data.joined(mock)
     if df is None:
-        _missing("The review table", "Jana")
+        _missing("The review table")
         return
     brand = st.selectbox("Brand", df["brand"].value_counts().index)
     b = df[df["brand"] == brand]
@@ -125,7 +125,7 @@ def brand_view(mock: bool) -> None:
                 y=alt.Y("topic:N", sort="-x", title=None), x=alt.X("negative reviews:Q"),
                 tooltip=["topic", "negative reviews"]), width="stretch")
         else:
-            _missing("topics.csv", "Habiba")
+            _missing("topics.csv")
     with right:
         st.subheader("What reviewers want")
         st.caption("Intent of this brand's reviews")
@@ -137,12 +137,12 @@ def brand_view(mock: bool) -> None:
                 color=alt.Color("intent:N", scale=_scale(INTENT_COLORS), legend=None),
                 tooltip=["intent", "reviews"]), width="stretch")
         else:
-            _missing("intent_predictions.csv", "Nada")
+            _missing("intent_predictions.csv")
 
     st.subheader("Keywords")
     kw = data.keywords(mock)
     if kw is None or brand not in kw:
-        _missing("keywords.json", "Jana")
+        _missing("keywords.json")
     else:
         k1, k2 = st.columns(2)
         for col, polarity in [(k1, "positive"), (k2, "negative")]:
@@ -160,7 +160,7 @@ def competitors(mock: bool) -> None:
     st.header("Competitors")
     summary = data.result("competitors", mock)
     if summary is None:
-        _missing("competitor_summary.csv", "Habiba")
+        _missing("competitor_summary.csv")
     else:
         st.subheader("Brands side by side")
         st.dataframe(summary.sort_values("n_reviews", ascending=False), hide_index=True, width="stretch",
@@ -174,7 +174,7 @@ def competitors(mock: bool) -> None:
 
     df = data.joined(mock)
     if df is None or "topic_label" not in df:
-        _missing("topics.csv", "Habiba")
+        _missing("topics.csv")
         return
     st.subheader("Where each brand loses: % negative reviews per topic")
     min_reviews = st.slider("Only brands with at least this many reviews", 1, 500, 20 if mock else 500,
@@ -204,7 +204,7 @@ def intent(mock: bool) -> None:
     st.caption("What each review is for, from the zero-shot Transformer (facebook/bart-large-mnli).")
     df = data.joined(mock)
     if df is None or "intent" not in df:
-        _missing("intent_predictions.csv", "Nada")
+        _missing("intent_predictions.csv")
         return
     counts = df["intent"].value_counts().reindex(INTENT_LABELS, fill_value=0)
     cols = st.columns(len(INTENT_LABELS))
@@ -288,52 +288,96 @@ def models(mock: bool) -> None:
 
 
 # ------------------------------------------------------------------- 6. Try it
-@st.cache_resource(show_spinner="Loading the RNN...")
-def _rnn_model(file: str, mtime: float):
-    from mi.sentiment import rnn  # Nada's own model code
+# Sentiment model -> its file in models/ (committed to git). The page never trains anything:
+# a model whose file is missing stays in the list, with a note.
+SENTIMENT_FILES = {
+    "rnn": "sentiment_rnn.pt",
+    "bilstm": "sentiment_bilstm.pt",
+    "gru": "sentiment_gru.pt",
+    "hmm": "sentiment_hmm.pkl",
+}
+INTENT_MODELS = {"zeroshot": "Zero-shot Transformer"}  # the project's only intent model
+TOPIC_MODELS = {"bertopic": "BERTopic Transformer"}  # the project's only topic model
 
-    return rnn.load(file)
+
+def _sentiment_module(name: str):
+    """The code of one sentiment model. All four have the same load(file) and predict(model, texts)."""
+    from mi.sentiment import gru, hmm, lstm, rnn
+
+    return {"rnn": rnn, "bilstm": lstm, "gru": gru, "hmm": hmm}[name]
+
+
+@st.cache_resource(show_spinner="Loading the sentiment model...")
+def _sentiment_model(name: str, file: str, mtime: float):
+    """Load once per model; `mtime` makes Streamlit reload it when the file changes."""
+    return _sentiment_module(name).load(file)
 
 
 @st.cache_resource(show_spinner="Loading the zero-shot model (1.6 GB the first time)...")
 def _zero_shot():
-    from mi.intent import classify  # Nada's own model code
+    from mi.intent import classify
 
     return classify.get_pipeline()
 
 
+def _try_sentiment(text: str) -> None:
+    st.subheader("Sentiment")
+    name = st.selectbox("Sentiment model", SENTIMENT_MODELS, format_func=MODEL_NAMES.get)
+    file_name = SENTIMENT_FILES[name]
+    file = path("models_dir") / file_name
+    if not file.exists():
+        st.info(f"**{MODEL_NAMES[name]}** can't run live on this computer: its trained file `{file_name}` "
+                f"is not in `models/`. Its test scores are on the *Model results* page.")
+    elif text.strip():
+        model = _sentiment_model(name, str(file), file.stat().st_mtime)
+        labels, conf = _sentiment_module(name).predict(model, [text])  # each one lower-cases the text itself
+        note = " (the HMM compares average scores per word, so its confidence is always low)" if name == "hmm" else ""
+        st.metric("Sentiment", labels[0], help=f"confidence {conf[0]:.0%}{note}")
+
+
+def _try_intent(text: str) -> None:
+    from mi.intent import classify
+
+    st.subheader("Intent")
+    st.selectbox("Intent model", list(INTENT_MODELS), format_func=INTENT_MODELS.get)
+    settings = classify.load_settings()  # the v2 settings chosen on the dev labels
+    if st.button("Run the intent model") and text.strip():
+        scores = classify.score([text], settings["template"], pipe=_zero_shot(),
+                                multi_label=settings["multi_label"])[0]
+        # Remember the result: choosing another sentiment model reruns the page.
+        st.session_state["try_intent"] = (text, scores)
+    scored_text, scores = st.session_state.get("try_intent", (None, None))
+    if scored_text != text:  # nothing run yet, or the review was edited since
+        return
+    label, conf = classify.decide([scores], settings["threshold"], settings["rare_threshold"])
+    st.metric("Intent", label[0], help=f"confidence {conf[0]:.0%}")
+    st.caption(f"Each intent is scored on its own; below {settings['threshold']:.0%} for all "
+               "of them, the review counts as \"other\".")
+    bars = pd.DataFrame({"intent": list(scores), "score": list(scores.values())})
+    st.altair_chart(alt.Chart(bars).mark_bar(cornerRadiusEnd=4).encode(
+        y=alt.Y("intent:N", sort="-x", title=None), x=alt.X("score:Q", scale=alt.Scale(domain=[0, 1])),
+        color=alt.Color("intent:N", scale=_scale(INTENT_COLORS), legend=None),
+        tooltip=["intent", alt.Tooltip("score:Q", format=".2f")]), width="stretch")
+
+
+def _try_topic() -> None:
+    """BERTopic groups all reviews at once and its fitted model was not saved, so there is
+    nothing to run on one new review: the button only says where its results are."""
+    st.subheader("Topic")
+    st.selectbox("Topic model", list(TOPIC_MODELS), format_func=TOPIC_MODELS.get)
+    if st.button("Run topic model"):
+        st.info("Not available live. See the topic results in *Brand view*.")
+
+
 def try_it(mock: bool) -> None:
     st.header("Try it")
-    st.caption("Type a review and see what the models say.")
+    st.caption("Type a review, choose a model for each task and see what it says.")
     text = st.text_area("Review", "The screen is great but the battery dies before lunch. "
                                   "I wish it had a bigger battery like my old Galaxy.")
-    c1, c2 = st.columns(2)
+    c1, c2, c3 = st.columns(3)
     with c1:
-        st.subheader("Sentiment (RNN)")
-        model_file = path("models_dir") / "sentiment_rnn.pt"
-        if not model_file.exists():
-            st.info("No trained RNN yet: run `python -m mi.sentiment.rnn` (or the Colab notebook) "
-                    "and put `sentiment_rnn.pt` in `models/`.")
-        elif text.strip():
-            from mi.sentiment import rnn
-
-            model = _rnn_model(str(model_file), model_file.stat().st_mtime)
-            labels, conf = rnn.predict(model, [text])  # rnn.tokenize lower-cases raw text itself
-            st.metric("Sentiment", labels[0], help=f"confidence {conf[0]:.0%}")
+        _try_sentiment(text)
     with c2:
-        st.subheader("Intent (zero-shot)")
-        if st.button("Run the zero-shot model") and text.strip():
-            from mi.intent import classify
-
-            settings = classify.load_settings()  # the v2 settings chosen on the dev labels
-            scores = classify.score([text], settings["template"], pipe=_zero_shot(),
-                                    multi_label=settings["multi_label"])[0]
-            label, conf = classify.decide([scores], settings["threshold"], settings["rare_threshold"])
-            st.metric("Intent", label[0], help=f"confidence {conf[0]:.0%}")
-            st.caption(f"Each intent is scored on its own; below {settings['threshold']:.0%} for all "
-                       "of them, the review counts as \"other\".")
-            bars = pd.DataFrame({"intent": list(scores), "score": list(scores.values())})
-            st.altair_chart(alt.Chart(bars).mark_bar(cornerRadiusEnd=4).encode(
-                y=alt.Y("intent:N", sort="-x", title=None), x=alt.X("score:Q", scale=alt.Scale(domain=[0, 1])),
-                color=alt.Color("intent:N", scale=_scale(INTENT_COLORS), legend=None),
-                tooltip=["intent", alt.Tooltip("score:Q", format=".2f")]), width="stretch")
+        _try_intent(text)
+    with c3:
+        _try_topic()

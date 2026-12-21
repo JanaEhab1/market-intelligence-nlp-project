@@ -44,7 +44,7 @@ def test_page_renders_on_real_results(page):
     assert not at.exception, [e.value for e in at.exception]
 
 
-def test_try_it_zero_shot_uses_saved_settings(monkeypatch):
+def test_try_it_zero_shot_uses_saved_settings(monkeypatch, tmp_path):
     """The Try it page must decide like classify(): with the saved template, multi_label and
     both thresholds (v2), not with older defaults."""
     from mi.intent import classify
@@ -62,6 +62,7 @@ def test_try_it_zero_shot_uses_saved_settings(monkeypatch):
     monkeypatch.setattr(classify, "decide", lambda s, t, r=0.0: calls.update(rare=r) or real_decide(s, t, r))
     from mi.dashboard import views
     monkeypatch.setattr(views, "_zero_shot", lambda: None)
+    monkeypatch.setattr(views, "path", lambda key: tmp_path)  # no sentiment model runs here
 
     at = AppTest.from_string("from mi.dashboard import views\nviews.try_it(False)\n", default_timeout=60).run()
     at.button[0].click().run()
@@ -69,3 +70,64 @@ def test_try_it_zero_shot_uses_saved_settings(monkeypatch):
     assert calls == {"template": "T {}.", "multi_label": True, "rare": 0.9}
     # comparison (0.85) is under the rare threshold 0.9, so complaint (0.6) wins
     assert at.metric[-1].value == "complaint"
+
+    # choosing another sentiment model reruns the page but keeps the intent result
+    at.selectbox[0].select("hmm").run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert at.metric[-1].label == "Intent" and at.metric[-1].value == "complaint"
+    # an edited review has no intent result until the model is run again
+    at.text_area[0].set_value("Gift for my dad.").run()
+    assert "Intent" not in [m.label for m in at.metric]
+
+
+def test_try_it_lists_every_model_without_any_model_file(monkeypatch, tmp_path):
+    """All models can be picked; without a trained file each gives a note, and no model code runs."""
+    from mi.dashboard import views
+
+    def must_not_run(*_):
+        raise AssertionError("a model was run")
+
+    monkeypatch.setattr(views, "path", lambda key: tmp_path)
+    monkeypatch.setattr(views, "_sentiment_module", must_not_run)
+    monkeypatch.setattr(views, "_sentiment_model", must_not_run)
+    at = AppTest.from_string("from mi.dashboard import views\nviews.try_it(False)\n", default_timeout=60).run()
+    assert [len(s.options) for s in at.selectbox] == [4, 1, 1]  # sentiment, intent, topic
+    for name in views.SENTIMENT_MODELS:
+        at.selectbox[0].select(name).run()
+        assert not at.exception, [e.value for e in at.exception]
+        assert views.SENTIMENT_FILES[name] in at.info[0].value
+        assert len(at.info) == 1 and not at.metric  # no topic note before its button is clicked
+    at.button[1].click().run()
+    assert at.button[1].label == "Run topic model"
+    assert "Not available live" in at.info[1].value and not at.metric
+
+
+TINY = pd.DataFrame({
+    "review_clean": ["great phone love it", "terrible phone broke fast", "okay phone nothing special"] * 20,
+    "sentiment_label": ["positive", "negative", "neutral"] * 20})
+
+
+def _tiny_model(name, module):
+    if name == "hmm":
+        return module.train(TINY, vocab_size=15, n_iter=2, verbose=False)
+    return module.train(TINY, TINY, epochs=1)
+
+
+@pytest.mark.parametrize("name", ["rnn", "bilstm", "gru", "hmm"])
+def test_try_it_runs_the_chosen_sentiment_model(monkeypatch, tmp_path, name):
+    """Without its file a model gives a note; with it, the page shows that model's own prediction."""
+    from mi.dashboard import views
+
+    monkeypatch.setattr(views, "path", lambda key: tmp_path)
+    page = "from mi.dashboard import views\nviews.try_it(False)\n"
+    at = AppTest.from_string(page, default_timeout=60).run()
+    at.selectbox[0].select(name).run()
+    assert views.SENTIMENT_FILES[name] in at.info[0].value
+
+    module = views._sentiment_module(name)
+    file = tmp_path / views.SENTIMENT_FILES[name]
+    module.save(_tiny_model(name, module), file)
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert at.metric[0].value == module.predict(module.load(file), [at.text_area[0].value])[0][0]
+

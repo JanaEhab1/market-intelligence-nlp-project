@@ -10,7 +10,7 @@ Pages (mi.dashboard.views):
   3. Competitors    : brands side by side, % negative per topic, opportunities
   4. Intent         : intent mix per brand, intent x sentiment, zero-shot metrics
   5. Model results  : the four sentiment models compared + every other metrics file
-  6. Try it         : type a review -> RNN sentiment + zero-shot intent
+  6. Try it         : type a review and pick the sentiment, intent and topic model (a note if one can't run here)
 """
 import streamlit as st
 
