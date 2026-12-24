@@ -11,6 +11,8 @@ The system answers four questions about each brand:
 
 The answers are combined into a competitor analysis and shown in an interactive Streamlit dashboard.
 
+The code, the trained models and all results are available at https://github.com/JanaEhab1/market-intelligence-nlp-project. The README explains how to download the dataset and run every step.
+
 ## 1.1 Techniques
 
 The course requires the project to apply five sequence-modelling techniques: RNN, LSTM, GRU, HMM and Transformer. Table 1.1 shows where each one is used. RNN, LSTM, GRU and HMM all solve the same task, sentiment classification, on the same training and test data. This is the only task with enough labelled data to train them (117,340 training reviews), and it lets the report compare the four models directly. The Transformer models are used for topics, intent and keywords, where we have few or no labels and therefore rely on pre-trained models.
