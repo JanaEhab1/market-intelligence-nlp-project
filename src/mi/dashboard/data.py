@@ -49,7 +49,7 @@ def result(kind: str, mock: bool) -> pd.DataFrame | None:
     df = _read_csv(str(file), _mtime(file))
     missing = [c for c in columns if c not in df.columns]
     if missing:
-        st.error(f"{name} breaks the contract: missing columns {missing}")
+        st.error(f"{name} does not have the expected columns: missing {missing}")
         return None
     return df[columns]
 
@@ -86,7 +86,7 @@ def joined(mock: bool) -> pd.DataFrame | None:
     df = base.copy()
     sent = result("sentiment", mock)
     if sent is not None:
-        # The contract has one "best" model; if several are present keep the most common one.
+        # The file should hold one "best" model; if several are present keep the most common one.
         sent = sent[sent["model"] == sent["model"].mode().iat[0]]
         df = df.merge(sent[["review_id", "sentiment"]], on="review_id", how="left")
     else:

@@ -25,8 +25,8 @@ The course requires all five of RNN, LSTM, GRU, HMM and Transformer. Jana built 
 
 ## Setup
 ```bash
-git clone https://github.com/JanaEhab1/market-intelligence-nlp.git
-cd market-intelligence-nlp
+git clone https://github.com/JanaEhab1/market-intelligence-nlp-project.git
+cd market-intelligence-nlp-project
 python -m venv .venv
 .venv\Scripts\activate            # Mac/Linux: source .venv/bin/activate
 pip install -r requirements.txt
@@ -63,7 +63,7 @@ pytest
 
 ## Structure
 ```
-configs/        config.yaml: paths, seed, split, label mapping (shared)
+configs/        config.yaml: paths, seed, split, label mapping
 data/raw/       Kaggle download                (git-ignored)
 data/processed/ clean/train/test CSVs          (git-ignored)
 data/sample/    small real sample + hand labels (committed)
@@ -73,6 +73,6 @@ notebooks/      <topic>.ipynb
 models/         trained sentiment models
 results/        predictions + metrics: the hand-off files between modules
 reports/figures confusion matrices and charts
-docs/           report and presentation
+docs/           report (PDF and Markdown sources) and slides
 tests/          pytest
 ```
