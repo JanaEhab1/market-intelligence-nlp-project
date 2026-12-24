@@ -22,7 +22,7 @@ def main() -> None:
     n = load_config()["sample"]["n_rows"]
     seed = load_config()["split"]["random_seed"]
     # Same number of reviews per sentiment class, so the rarer "neutral" class is
-    # well represented for hand-labelling. Columns are checked against the contract.
+    # well represented for hand-labelling. Columns are checked against mi.common.schemas.
     per_class = n // df["sentiment_label"].nunique()
     sample = (
         df.groupby("sentiment_label")

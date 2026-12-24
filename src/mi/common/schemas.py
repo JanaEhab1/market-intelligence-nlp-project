@@ -1,7 +1,7 @@
 """The formats of the data and hand-off files that the modules share.
 
-Every module reads and writes exactly these columns. Changing anything here
-needs a PR approved by the whole team, because it breaks the other modules.
+Every module reads and writes exactly these columns, so a change here affects
+all the modules that use the file.
 """
 
 # data/processed/{clean,train,test}.csv and data/sample/sample.csv
